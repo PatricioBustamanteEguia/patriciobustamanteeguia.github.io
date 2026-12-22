@@ -1901,3 +1901,378 @@ html.case-open {
         animation-duration: 2s !important;
     }
 }
+
+
+/* ==========================================================================
+   MOTION LAYER (dic 2026): cargo rotativo, cascada, lienzo vivo, logo PBE y Weekly Pulse
+   Solo transform/opacity/clip-path. Todo se apaga con reducir movimiento.
+   ========================================================================== */
+:root {
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --stagger-step: 40ms;
+}
+
+/* --- 2. Hero: el cargo rota --- */
+.hero__rotator {
+    display: none;
+}
+
+.js-motion .hero__role-full {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.js-motion .hero__rotator {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    line-height: 1.35;
+}
+
+.hero__rotator-word {
+    display: inline-block;
+    transform: translateY(0);
+    opacity: 1;
+    transition: transform 0.45s var(--ease-out-expo), opacity 0.45s var(--ease-out-expo);
+}
+
+.hero__rotator-word.is-out {
+    transform: translateY(-100%);
+    opacity: 0;
+    transition: transform 0.28s cubic-bezier(0.4, 0, 1, 1), opacity 0.28s cubic-bezier(0.4, 0, 1, 1);
+}
+
+.hero__rotator-word.is-below {
+    transform: translateY(100%);
+    opacity: 0;
+    transition: none;
+}
+
+/* --- 3. Tarjetas en cascada y títulos que suben --- */
+.stagger-item {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.5s var(--ease-out-expo), transform 0.5s var(--ease-out-expo);
+    transition-delay: calc(120ms + var(--stagger-i, 0) * var(--stagger-step));
+}
+
+.reveal--visible .stagger-item {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.js-motion .reveal .section-heading__title,
+.js-motion .reveal .about-me__title,
+.js-motion .reveal .contact-form__title {
+    clip-path: inset(100% 0 0 0);
+    transform: translateY(0.35em);
+    transition: clip-path 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
+}
+
+.js-motion .reveal--visible .section-heading__title,
+.js-motion .reveal--visible .about-me__title,
+.js-motion .reveal--visible .contact-form__title {
+    clip-path: inset(-10% 0 -10% 0);
+    transform: translateY(0);
+}
+
+/* --- 4. Lienzo vivo: hero como lienzo de diseño --- */
+.hero {
+    overflow: clip;
+}
+
+.js-motion .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(15, 23, 42, 0.10) 1px, transparent 1.3px);
+    background-size: 22px 22px;
+    background-position: center;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 25%, transparent 72%);
+    mask-image: radial-gradient(ellipse at center, #000 25%, transparent 72%);
+    pointer-events: none;
+}
+
+.hero__content {
+    position: relative;
+    z-index: 1;
+}
+
+.canvas-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.canvas-frame {
+    position: absolute;
+    border: 1.5px solid var(--accent-primary);
+    border-radius: 2px;
+    clip-path: inset(0 100% 100% 0);
+    transition: clip-path 0.85s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.5s ease;
+}
+
+.canvas-frame.is-drawing {
+    clip-path: inset(-30px -12px -12px -12px);
+}
+
+.canvas-frame__label {
+    position: absolute;
+    left: -1.5px;
+    top: -23px;
+    padding: 4px 7px;
+    border-radius: 3px;
+    background: var(--accent-primary);
+    color: #FFFFFF;
+    font: 600 11px/1 var(--font-body);
+    letter-spacing: 0.01em;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.canvas-frame i,
+.logo-sel i {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--accent-primary);
+}
+
+.canvas-frame i {
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.canvas-frame i:nth-of-type(1), .logo-sel i:nth-of-type(1) { left: -5px; top: -5px; }
+.canvas-frame i:nth-of-type(2), .logo-sel i:nth-of-type(2) { right: -5px; top: -5px; }
+.canvas-frame i:nth-of-type(3), .logo-sel i:nth-of-type(3) { left: -5px; bottom: -5px; }
+.canvas-frame i:nth-of-type(4), .logo-sel i:nth-of-type(4) { right: -5px; bottom: -5px; }
+
+.canvas-frame.is-selected i,
+.canvas-frame.is-selected .canvas-frame__label {
+    opacity: 1;
+}
+
+.canvas-layer.is-settled .canvas-frame,
+.canvas-layer.is-settled .canvas-chip {
+    opacity: 0;
+}
+
+.canvas-chip {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: #0F766E;
+    color: #FFFFFF;
+    font: 600 12px/1 var(--font-body);
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(4px) scale(0.96);
+    transition: opacity 0.3s ease, transform 0.35s var(--ease-out-expo), background-color 0.25s ease;
+}
+
+.canvas-chip.is-on {
+    opacity: 1;
+    transform: none;
+}
+
+.canvas-chip__icon {
+    display: none;
+}
+
+.canvas-chip.is-approved {
+    background: var(--accent-primary);
+}
+
+.canvas-chip.is-approved .canvas-chip__icon {
+    display: inline-flex;
+}
+
+.canvas-cursor {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: flex;
+    align-items: flex-start;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    will-change: transform;
+}
+
+.canvas-cursor span {
+    margin: 15px 0 0 -3px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    color: #FFFFFF;
+    font: 600 11px/1.3 var(--font-body);
+    white-space: nowrap;
+}
+
+.canvas-cursor--human { color: var(--accent-primary); }
+.canvas-cursor--human span { background: var(--accent-primary); }
+.canvas-cursor--ai { color: #0F766E; }
+.canvas-cursor--ai span { background: #0F766E; }
+
+.canvas-layer.is-on .canvas-cursor {
+    opacity: 1;
+}
+
+.canvas-layer .canvas-cursor.is-gone {
+    opacity: 0;
+}
+
+.canvas-cursor.is-click svg {
+    animation: cursorClick 0.35s ease-out;
+}
+
+@keyframes cursorClick {
+    50% { transform: scale(0.78); }
+}
+
+.hero__role {
+    border-radius: 4px;
+    outline: 1.5px dashed transparent;
+    outline-offset: 6px;
+    transition: outline-color 0.3s ease;
+}
+
+.hero__role.is-suggested {
+    outline-color: rgba(15, 118, 110, 0.7);
+}
+
+.hero__role.is-suggested .hero__rotator-word {
+    opacity: 0.4;
+}
+
+.hero__role.is-typing .hero__rotator-word {
+    opacity: 0.75;
+}
+
+/* --- 5. Logo PBE que se dibuja como vector --- */
+.header-nav__logo {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.logo-svg {
+    display: block;
+    overflow: visible;
+}
+
+.logo-svg__text {
+    font-family: var(--font-heading);
+    font-size: 22px;
+    font-weight: 700;
+    fill: currentColor;
+}
+
+.js-motion .logo-svg__text {
+    fill: transparent;
+    stroke: currentColor;
+    stroke-width: 0.8;
+    stroke-dasharray: 170;
+    stroke-dashoffset: 170;
+    animation: logoDraw 1.6s 0.2s var(--ease-out-expo) forwards, logoFill 0.5s 1.3s ease forwards;
+}
+
+@keyframes logoDraw {
+    to { stroke-dashoffset: 0; }
+}
+
+@keyframes logoFill {
+    to { fill: currentColor; stroke-width: 0; }
+}
+
+.logo-sel {
+    position: absolute;
+    inset: -5px -7px;
+    border: 1px solid var(--accent-primary);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    pointer-events: none;
+}
+
+.logo-sel i {
+    width: 6px;
+    height: 6px;
+    border-width: 1px;
+}
+
+.logo-sel i:nth-of-type(1) { left: -3.5px; top: -3.5px; }
+.logo-sel i:nth-of-type(2) { right: -3.5px; top: -3.5px; }
+.logo-sel i:nth-of-type(3) { left: -3.5px; bottom: -3.5px; }
+.logo-sel i:nth-of-type(4) { right: -3.5px; bottom: -3.5px; }
+
+.header-nav__logo:hover .logo-sel,
+.header-nav__logo:focus-visible .logo-sel {
+    opacity: 1;
+}
+
+/* --- 6. Weekly Pulse: portadas tipográficas claras, sin fotos que se rompan --- */
+.news-card__cover {
+    position: relative;
+    height: 200px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    background: var(--cover, #EEF2FF);
+    color: var(--cover-ink, #1E3A8A);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.news-card__cover::after {
+    content: '';
+    position: absolute;
+    inset: -40%;
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.75), transparent 45%);
+    transition: transform 1.2s var(--ease-out-expo);
+}
+
+.news-card:hover .news-card__cover::after {
+    transform: translate(18%, 14%);
+}
+
+.news-card__cover-source {
+    position: relative;
+    z-index: 1;
+    max-width: 85%;
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.news-card__cover-date {
+    position: relative;
+    z-index: 1;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stagger-item {
+        opacity: 1;
+        transform: none;
+    }
+
+    .js-motion .reveal .section-heading__title,
+    .js-motion .reveal .about-me__title,
+    .js-motion .reveal .contact-form__title {
+        clip-path: none;
+        transform: none;
+    }
+}

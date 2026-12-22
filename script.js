@@ -115,7 +115,7 @@ const translations = {
         // Weekly Pulse
         "pulse.badge": "Actualidad & Tendencias",
         "pulse.title": "Weekly Pulse",
-        "pulse.subtitle": "Selección automatizada semanal con las innovaciones más relevantes en diseño de interacción e IA.",
+        "pulse.subtitle": "Se actualiza sola cada lunes con lo último de Nielsen Norman Group, UX Collective y UX Planet.",
         "pulse.btn": "Leer Artículo ↗",
         "pulse.a1_title": "Psicología Cognitiva y UX: El poder de los Modelos Mentales",
         "pulse.a1_desc": "Cómo entender la estructura del pensamiento humano nos permite diseñar interfaces que se sienten naturales e intuitivas.",
@@ -258,7 +258,7 @@ const translations = {
         // Weekly Pulse
         "pulse.badge": "News & Trends",
         "pulse.title": "Weekly Pulse",
-        "pulse.subtitle": "Curated weekly selection featuring the most relevant innovations in interaction design and AI.",
+        "pulse.subtitle": "Updates itself every Monday with the latest from Nielsen Norman Group, UX Collective and UX Planet.",
         "pulse.btn": "Read Article ↗",
         "pulse.a1_title": "Cognitive Psychology & UX: The Power of Mental Models",
         "pulse.a1_desc": "How understanding human thought structures enables designing interfaces that feel natural and intuitive.",
@@ -567,6 +567,186 @@ contactForm.addEventListener('submit', (e) => {
         });
 });
 
+// ===== MOTION LAYER (dic 2026): cargo rotativo, cascada y lienzo vivo =====
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (!prefersReducedMotion) {
+    document.documentElement.classList.add('js-motion');
+
+    // 2. Cargo que rota en el hero (sale más rápido de lo que entra)
+    const rotatorWord = document.querySelector('.hero__rotator-word');
+    const roles = ['AI Product Designer', 'UX/UI Specialist', 'Design Systems', 'Human-in-the-Loop UX'];
+    let roleIndex = 0;
+    let rotatorStarted = false;
+    function startRotator() {
+        if (!rotatorWord || rotatorStarted) return;
+        rotatorStarted = true;
+        setInterval(() => {
+            if (document.hidden) return;
+            rotatorWord.classList.add('is-out');
+            setTimeout(() => {
+                roleIndex = (roleIndex + 1) % roles.length;
+                rotatorWord.textContent = roles[roleIndex];
+                rotatorWord.classList.remove('is-out');
+                rotatorWord.classList.add('is-below');
+                void rotatorWord.offsetWidth; // fija la posición inicial antes de entrar
+                rotatorWord.classList.remove('is-below');
+            }, 280);
+        }, 2800);
+    }
+
+    // 4. Lienzo vivo: Patricio y la IA arman el hero (Human-in-the-Loop)
+    const canvasText = {
+        es: { frame: 'Hero · Frame', ai: 'IA', suggest: 'IA sugiere', approved: 'Aprobado' },
+        en: { frame: 'Hero · Frame', ai: 'AI', suggest: 'AI suggests', approved: 'Approved' }
+    };
+    const pointerSvg = '<svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M1.5 1.5l14 7.6-6.2 1.6-3.4 6.8-4.4-16z" fill="currentColor" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+    const checkSvg = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+    const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+    function placeAt(el, x, y) {
+        el._pos = { x, y };
+        el.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    function glideTo(el, x, y, ms) {
+        const from = el._pos;
+        el._pos = { x, y };
+        const anim = el.animate(
+            [{ transform: `translate(${from.x}px, ${from.y}px)` }, { transform: `translate(${x}px, ${y}px)` }],
+            { duration: ms, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', fill: 'forwards' }
+        );
+        return anim.finished.then(() => {
+            el.style.transform = `translate(${x}px, ${y}px)`;
+            anim.cancel();
+        });
+    }
+
+    // La IA sigue tu mouse dentro del hero, con calma
+    function followPointer(hero, ai) {
+        if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+            ai.classList.add('is-gone');
+            return;
+        }
+        const rest = { x: ai._pos.x, y: ai._pos.y };
+        let target = rest;
+        let frameId = null;
+        const step = () => {
+            const p = ai._pos;
+            const nx = p.x + (target.x - p.x) * 0.08;
+            const ny = p.y + (target.y - p.y) * 0.08;
+            placeAt(ai, nx, ny);
+            frameId = (Math.abs(target.x - nx) + Math.abs(target.y - ny) > 0.5) ? requestAnimationFrame(step) : null;
+        };
+        const kick = () => { if (!frameId) frameId = requestAnimationFrame(step); };
+        hero.addEventListener('pointermove', (e) => {
+            if (e.pointerType !== 'mouse') return;
+            const h = hero.getBoundingClientRect();
+            target = { x: e.clientX - h.left + 26, y: e.clientY - h.top + 22 };
+            kick();
+        });
+        hero.addEventListener('pointerleave', () => { target = rest; kick(); });
+        window.addEventListener('resize', () => ai.classList.add('is-gone'), { once: true });
+    }
+
+    async function runHeroCanvas() {
+        const hero = document.querySelector('.hero');
+        const title = document.querySelector('.hero__title');
+        const role = document.querySelector('.hero__role');
+        if (!hero || !title || !role || !hero.animate) { startRotator(); return; }
+        const t = canvasText[currentLang] || canvasText.es;
+
+        const layer = document.createElement('div');
+        layer.className = 'canvas-layer';
+        layer.setAttribute('aria-hidden', 'true');
+        layer.innerHTML =
+            `<div class="canvas-frame"><span class="canvas-frame__label">${t.frame}</span><i></i><i></i><i></i><i></i></div>` +
+            `<div class="canvas-chip"><span class="canvas-chip__icon">${checkSvg}</span><span class="canvas-chip__text">${t.suggest}</span></div>` +
+            `<div class="canvas-cursor canvas-cursor--human">${pointerSvg}<span>Patricio</span></div>` +
+            `<div class="canvas-cursor canvas-cursor--ai">${pointerSvg}<span>${t.ai}</span></div>`;
+        hero.appendChild(layer);
+
+        const frame = layer.querySelector('.canvas-frame');
+        const chip = layer.querySelector('.canvas-chip');
+        const chipText = layer.querySelector('.canvas-chip__text');
+        const human = layer.querySelector('.canvas-cursor--human');
+        const ai = layer.querySelector('.canvas-cursor--ai');
+        const box = (el) => {
+            const h = hero.getBoundingClientRect();
+            const r = el.getBoundingClientRect();
+            return { x: r.left - h.left, y: r.top - h.top, w: r.width, h: r.height, W: h.width };
+        };
+
+        role.classList.add('is-suggested');
+        await wait(750); // deja terminar la entrada del hero
+        const tb = box(title);
+        const rb = box(role);
+        const pad = { x: 16, y: 10 };
+        Object.assign(frame.style, {
+            left: `${tb.x - pad.x}px`, top: `${tb.y - pad.y}px`,
+            width: `${tb.w + pad.x * 2}px`, height: `${tb.h + pad.y * 2}px`
+        });
+        const chipX = Math.max(8, Math.min(rb.x + rb.w - 24, tb.W - 150));
+        const chipY = rb.y + rb.h + 8;
+        Object.assign(chip.style, { left: `${chipX}px`, top: `${chipY}px` });
+
+        placeAt(human, tb.x - 90, tb.y + tb.h + 150);
+        placeAt(ai, tb.W - 70, rb.y + 130);
+        layer.classList.add('is-on');
+
+        // Patricio dibuja el marco
+        await glideTo(human, tb.x - pad.x, tb.y - pad.y, 750);
+        frame.classList.add('is-drawing');
+        await glideTo(human, tb.x + tb.w + pad.x, tb.y + tb.h + pad.y, 850);
+        frame.classList.add('is-selected');
+
+        // La IA propone el cargo
+        await glideTo(ai, Math.min(rb.x + rb.w + 4, tb.W - 60), rb.y + rb.h * 0.6, 750);
+        role.classList.add('is-typing');
+        chip.classList.add('is-on');
+        await wait(700);
+
+        // Patricio lo aprueba
+        await glideTo(human, chipX + 14, chipY + 10, 700);
+        human.classList.add('is-click');
+        chip.classList.add('is-approved');
+        chipText.textContent = t.approved;
+        role.classList.remove('is-suggested', 'is-typing');
+        startRotator();
+        await wait(1000);
+
+        layer.classList.add('is-settled');
+        await wait(500);
+        human.classList.add('is-gone');
+        followPointer(hero, ai);
+    }
+
+    runHeroCanvas().catch(startRotator);
+
+    // 3. Tarjetas en cascada (40 ms entre una y otra)
+    const staggerSelector = '.experience-card, .skill-card, .project-card, .cert-card, .credly-badge, .news-card';
+    document.querySelectorAll('.reveal').forEach(section => {
+        const items = section.querySelectorAll(staggerSelector);
+        if (!items.length) return;
+        items.forEach((item, i) => {
+            item.classList.add('stagger-item');
+            item.style.setProperty('--stagger-i', i);
+        });
+        // Al terminar la entrada se quitan las clases para que el hover responda sin retraso
+        const cleanup = new IntersectionObserver((entries, obs) => {
+            if (!entries.some(e => e.isIntersecting)) return;
+            obs.disconnect();
+            setTimeout(() => {
+                items.forEach(item => {
+                    item.classList.remove('stagger-item');
+                    item.style.removeProperty('--stagger-i');
+                });
+            }, 120 + items.length * 40 + 700);
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        cleanup.observe(section);
+    });
+}
+
 // ===== ANIMACIONES DE SCROLL (Intersection Observer) =====
 const revealElements = document.querySelectorAll('.reveal');
 const revealObserver = new IntersectionObserver((entries) => {
@@ -581,55 +761,48 @@ const revealObserver = new IntersectionObserver((entries) => {
 revealElements.forEach(el => revealObserver.observe(el));
 
 
-// ===== TREND HUNTER SKILL (Curated News Radar) =====
+// ===== WEEKLY PULSE (GitHub Actions actualiza data/pulse.json cada lunes) =====
 const newsGrid = document.getElementById('newsGrid');
+// Portadas claras (tema claro fijo): fondo suave y texto oscuro del mismo tono
+const pulseColors = [
+    { bg: '#EEF2FF', ink: '#1E3A8A' },
+    { bg: '#ECFDF5', ink: '#0F766E' },
+    { bg: '#FFF7ED', ink: '#9A3412' }
+];
 
-function fetchWeeklyPulse() {
-    // Hemos pasado a un sistema de Curaduría Editorial para garantizar contenido de alta gama y evitar errores de consola
-    const curatedNews = [
-        {
-            title: "Psicología Cognitiva y UX: El poder de los Modelos Mentales",
-            source: { name: "UX Psychology Weekly" },
-            url: "https://uxdesign.cc/",
-            description: "Cómo entender la estructura del pensamiento humano nos permite diseñar interfaces que se sienten naturales e intuitivas.",
-            urlToImage: "https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=600&h=360&q=80"
-        },
-        {
-            title: "Carga Cognitiva: El enemigo silencioso de la Usabilidad",
-            source: { name: "HCI Labs" },
-            url: "https://lawsofux.com/hicks-law/",
-            description: "Estrategias basadas en la psicología para simplificar la toma de decisiones y mejorar la retención del usuario.",
-            urlToImage: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&h=360&q=80"
-        },
-        {
-            title: "Psicología del Usuario: El puente entre mente y tecnología",
-            source: { name: "Behavioral UX" },
-            url: "https://www.nngroup.com/articles/",
-            description: "Análisis de cómo el trasfondo en ciencias del comportamiento transforma radicalmente la arquitectura de información.",
-            urlToImage: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=600&h=360&q=80"
-        }
-    ];
+function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
 
-    if (newsGrid && newsGrid.children.length === 0) {
-        curatedNews.forEach((news, idx) => {
-            const delay = idx * 0.1;
-            const imgSrc = news.urlToImage;
-            const cardHtml = `
-            <article class="news-card reveal reveal--visible" style="transition-delay: ${delay}s">
-                <div class="news-card__image-wrapper">
-                    <img src="${imgSrc}" alt="${news.title}" class="news-card__image" loading="lazy" width="600" height="360" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                    <div class="news-card__placeholder" style="display:none;">📰 Sin Imagen</div>
+function renderPulse(items) {
+    const locale = currentLang === 'en' ? 'en-US' : 'es-CL';
+    const btn = translations[currentLang]['pulse.btn'];
+    newsGrid.innerHTML = items.slice(0, 3).map((n, i) => {
+        const url = /^https:\/\//.test(n.url) ? n.url : '#';
+        const date = n.date ? new Date(n.date).toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+        return `
+            <article class="news-card">
+                <div class="news-card__cover" style="--cover:${pulseColors[i % pulseColors.length].bg};--cover-ink:${pulseColors[i % pulseColors.length].ink}">
+                    <span class="news-card__cover-source">${escapeHtml(n.source)}</span>
+                    <span class="news-card__cover-date">${escapeHtml(date)}</span>
                 </div>
                 <div class="news-card__content">
-                    <span class="news-card__source">${news.source.name}</span>
-                    <h3 class="news-card__title">${news.title}</h3>
-                    <p class="news-card__summary">${news.description}</p>
-                    <a href="${news.url}" target="_blank" rel="noopener noreferrer" class="news-card__btn">Leer Artículo ↗</a>
+                    <h3 class="news-card__title">${escapeHtml(n.title)}</h3>
+                    <p class="news-card__summary">${n.summary ? escapeHtml(n.summary) : ''}</p>
+                    <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="news-card__btn" data-i18n="pulse.btn">${escapeHtml(btn)}</a>
                 </div>
             </article>`;
-            newsGrid.innerHTML += cardHtml;
-        });
-    }
+    }).join('');
+}
+
+function fetchWeeklyPulse() {
+    if (!newsGrid || !window.fetch) return;
+    fetch('data/pulse.json', { cache: 'no-cache' })
+        .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
+        .then(data => {
+            if (data && Array.isArray(data.items) && data.items.length) renderPulse(data.items);
+        })
+        .catch(() => { /* si falla, quedan las noticias escritas en el HTML */ });
 }
 
 // Inicialización de Skills

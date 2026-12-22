@@ -1,0 +1,26 @@
+{
+  "updated": "2026-12-17T23:45:00.000Z",
+  "items": [
+    {
+      "source": "Nielsen Norman Group",
+      "title": "Top 10 UX Study Guides and Glossaries: 2026 Edition",
+      "url": "https://www.nngroup.com/articles/top-guides-2026/",
+      "date": "2026-12-11T18:00:00.000Z",
+      "summary": "The study guides and glossaries that were most popular in 2026"
+    },
+    {
+      "source": "UX Collective",
+      "title": "Keeping a conversation honest",
+      "url": "https://uxdesign.cc/keeping-a-conversation-honest-1b4a7708dd29",
+      "date": "2026-12-16T22:42:22.000Z",
+      "summary": "I built an AI to remember a Yale symposium. The hard part was stopping it from making things up."
+    },
+    {
+      "source": "UX Planet",
+      "title": "How to Avoid the Vibe-Coded Design Look When Building with Claude",
+      "url": "https://uxplanet.org/how-to-avoid-the-vibe-coded-design-look-when-building-with-claude-a7f05ebdaf0d",
+      "date": "2026-12-17T13:08:49.000Z",
+      "summary": ""
+    }
+  ]
+}
