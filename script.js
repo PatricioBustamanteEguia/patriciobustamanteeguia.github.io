@@ -69,9 +69,18 @@ const translations = {
         "projects.p1_tag": "Investigación UX",
         "projects.p1_title": "Tech Future",
         "projects.p1_desc": "Caso de estudio sobre ecosistemas digitales e innovación estratégica impulsada por IA.",
-        "projects.p2_desc": "E-commerce de moda sostenible enfocado en optimizar el journey del comprador y reducir fricción.",
-        "projects.p3_desc": "Optimización del checkout y rediseño visual para incrementar tasa de conversión en marca urbana.",
-        "projects.p4_desc": "Plataforma interactiva para la trazabilidad y gestión comunitaria de residuos orgánicos.",
+        "projects.p2_desc": "App móvil para arrendar y poner en arriendo vestidos de fiesta, con reserva por fecha y chat entre arrendadora y arrendataria.",
+        "projects.p3_desc": "Rediseño de la navegación de una marca chilena de mochilas a partir de un card sorting con usuarios reales.",
+        "projects.p4_desc": "Rediseño del sitio de una tienda de bokasheras para que encontrar un producto o aprender a compostar sea simple.",
+        "projects.p5_tag": "Proyecto propio · IA",
+        "projects.p5_desc": "App de voz para cocinar con lo que tienes: guía paso a paso, muestra qué hace la IA y ofrece otra salida cuando no entiende.",
+        "projects.open_case": "Ver caso de estudio",
+        "projects.open_label": "Ver caso",
+        "projects.pdf_btn": "PDF ↗",
+        "projects.pdf_aria": "Ver PDF del caso (abre en nueva pestaña)",
+        "case.eyebrow": "Caso de estudio",
+        "case.new_tab": "Abrir en pestaña nueva ↗",
+        "case.close_aria": "Cerrar caso de estudio",
         "projects.p4_badge_sustain": "Sostenibilidad",
 
         // Certificaciones
@@ -201,9 +210,18 @@ const translations = {
         "projects.p1_tag": "UX Research",
         "projects.p1_title": "Tech Future",
         "projects.p1_desc": "Case study on digital ecosystems and strategic innovation driven by AI.",
-        "projects.p2_desc": "Sustainable fashion e-commerce focused on optimizing the buyer journey and reducing friction.",
-        "projects.p3_desc": "Checkout optimization and visual redesign to increase conversion rates for an urban brand.",
-        "projects.p4_desc": "Interactive platform for traceability and community management of organic waste.",
+        "projects.p2_desc": "Mobile app to rent out and rent party dresses, with date-based booking and a chat between lender and renter.",
+        "projects.p3_desc": "Navigation redesign for a Chilean backpack brand, based on a card sorting study with real users.",
+        "projects.p4_desc": "Website redesign for a home-composting bucket store, so finding a product or learning to compost is simple.",
+        "projects.p5_tag": "Personal project · AI",
+        "projects.p5_desc": "Voice app for cooking with what you have: step-by-step guidance, visible AI status and a way out when it does not understand.",
+        "projects.open_case": "View case study (ES)",
+        "projects.open_label": "View case",
+        "projects.pdf_btn": "PDF ↗",
+        "projects.pdf_aria": "View case PDF (opens in a new tab)",
+        "case.eyebrow": "Case study · in Spanish",
+        "case.new_tab": "Open in new tab ↗",
+        "case.close_aria": "Close case study",
         "projects.p4_badge_sustain": "Sustainability",
 
         // Certifications
@@ -382,6 +400,106 @@ function closeModal() {
 modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
 modalClose.addEventListener('click', closeModal);
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+// ===== MODAL DE CASO DE ESTUDIO (ventana emergente con el caso en HTML) =====
+(function () {
+    const dialog = document.getElementById('caseModal');
+    if (!dialog || typeof dialog.showModal !== 'function') return;
+
+    const frame = document.getElementById('caseModalFrame');
+    const titleEl = document.getElementById('caseModalTitle');
+    const newTab = document.getElementById('caseModalNewTab');
+    const closeBtn = document.getElementById('caseModalClose');
+    const panel = dialog.querySelector('.case-modal__panel');
+    const root = document.documentElement;
+    let opener = null;
+    let closing = false;
+
+    const titles = {};
+    document.querySelectorAll('button[data-case][data-case-title]').forEach(b => {
+        titles[b.dataset.case] = b.dataset.caseTitle;
+    });
+
+    function setOrigin(el) {
+        // La ventana crece desde la tarjeta que se pinchó
+        const card = el && el.closest('.project-card');
+        if (!card) { panel.style.removeProperty('--case-origin'); return; }
+        const r = card.getBoundingClientRect();
+        const p = panel.getBoundingClientRect();
+        const x = r.left + r.width / 2 - p.left;
+        const y = r.top + r.height / 2 - p.top;
+        panel.style.setProperty('--case-origin', `${Math.round(x)}px ${Math.round(y)}px`);
+    }
+
+    function openCase(key, trigger) {
+        const src = `casos/${key}/index.html`;
+        opener = trigger || document.activeElement;
+        closing = false;
+        titleEl.textContent = titles[key] || '';
+        frame.title = (titles[key] || '') + ' — ' + (currentLang === 'en' ? 'case study' : 'caso de estudio');
+        newTab.href = src;
+        dialog.classList.remove('is-closing', 'is-loaded');
+        frame.src = src;
+        const gap = window.innerWidth - root.clientWidth;
+        root.classList.add('case-open');
+        if (gap > 0) root.style.paddingRight = gap + 'px';
+        dialog.showModal();
+        setOrigin(trigger);
+        dialog.classList.add('is-opening');
+        closeBtn.focus({ preventScroll: true });
+    }
+
+    function finishClose() {
+        dialog.classList.remove('is-closing', 'is-opening', 'is-loaded');
+        if (dialog.open) dialog.close();
+        frame.src = 'about:blank';
+        root.classList.remove('case-open');
+        root.style.paddingRight = '';
+        closing = false;
+        if (opener && typeof opener.focus === 'function') opener.focus({ preventScroll: true });
+    }
+
+    function closeCase() {
+        if (!dialog.open || closing) return;
+        closing = true;
+        dialog.classList.remove('is-opening');
+        dialog.classList.add('is-closing');
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce) { finishClose(); return; }
+        let done = false;
+        const end = () => { if (!done) { done = true; finishClose(); } };
+        panel.addEventListener('animationend', end, { once: true });
+        setTimeout(end, 450);
+    }
+
+    frame.addEventListener('load', () => {
+        if (!dialog.open || frame.src === 'about:blank') return;
+        dialog.classList.add('is-loaded');
+        try {
+            const doc = frame.contentDocument;
+            // Escape dentro del caso también cierra la ventana
+            doc.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); closeCase(); } });
+            // Enlaces externos del caso se abren en otra pestaña
+            doc.querySelectorAll('a[href]').forEach(a => {
+                const href = a.getAttribute('href');
+                if (href && !href.startsWith('#')) { a.target = '_blank'; a.rel = 'noopener'; }
+            });
+        } catch (e) { /* otro origen: sin cambios */ }
+    });
+
+    document.querySelectorAll('[data-case]').forEach(el => {
+        if (el === dialog) return;
+        el.addEventListener('click', () => {
+            const btn = el.matches('button') ? el : el.closest('.project-card').querySelector('button[data-case]');
+            openCase(el.dataset.case, btn);
+        });
+    });
+
+    closeBtn.addEventListener('click', closeCase);
+    dialog.addEventListener('cancel', e => { e.preventDefault(); closeCase(); });
+    // Clic afuera de la ventana (en el fondo oscurecido)
+    dialog.addEventListener('click', e => { if (e.target === dialog) closeCase(); });
+})();
 
 // ===== FORMULARIO DE CONTACTO (EmailJS) =====
 // ─────────────────────────────────────────────────────────────────

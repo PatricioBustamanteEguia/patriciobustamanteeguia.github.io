@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DressUp!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#FFF7FC,#160F1B);--ink:light-dark(#2B2230,#F4ECF7);--soft:light-dark(#66566E,#C9B8D2);
+--card:light-dark(#FFFFFF,#22172A);--line:light-dark(#F0DDEA,#3A2A44);--tint:light-dark(#F6EAFE,#2A1C33);
+--accent:light-dark(#8A3FC0,#D9A6F5);--pinktext:light-dark(#C0157F,#FF6CCB);--peach:light-dark(#FDE7F4,#3A1F33);
+--violet:#BF6BED;--fuchsia:#F213A7;--night:#2B1A33}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Outfit,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--accent);text-underline-offset:3px}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.08;margin:0;letter-spacing:-0.01em}
+.logo{font-family:"Bodoni Moda",Didot,"Bodoni MT",Georgia,serif;font-weight:700;letter-spacing:0}
+.logo em{font-style:normal;color:var(--fuchsia)}
+h1{font-size:clamp(50px,7vw,84px)}
+.tag{font-size:clamp(20px,2vw,24px);font-weight:600;margin:8px 0 0}
+h2{font-size:clamp(30px,3.6vw,44px);font-weight:700;margin-bottom:14px}
+h3{font-size:20px;font-weight:600;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:clamp(18px,1.6vw,21px);line-height:1.5}
+.step{display:inline-block;font-weight:600;color:var(--accent);margin-bottom:10px;font-size:15px}
+.muted{color:var(--soft)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.tintbox{background:var(--tint);border-radius:20px;padding:22px}
+figure{margin:0}
+.frame{border-radius:18px;border:1px solid var(--line);background:#fff;overflow:hidden}
+.cap{font-size:14px;color:var(--soft);text-align:center;margin-top:10px}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#FBE1F3 0%,#EEDCFB 48%,#D6F2FF 100%);color:#2B2230}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{color:#2B2230}
+.hero .who{font-weight:600;margin-bottom:14px;color:#4A3A52}
+.hero h1{color:#333333}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;margin-top:26px;padding-top:22px;border-top:1px solid rgba(43,34,48,.2)}
+.facts b{display:block;font-size:13.5px;font-weight:600;color:#5A4762}
+.facts span{font-size:15.5px}
+.phones{display:flex;gap:clamp(10px,1.6vw,20px);justify-content:center;align-items:flex-end}
+.phones img{width:calc((100% - 40px)/3);max-width:250px;height:auto;filter:drop-shadow(0 18px 28px rgba(80,30,90,.28))}
+.phones img:nth-child(2){transform:translateY(-28px)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.phones img:nth-child(2){transform:none}}
+@media(max-width:600px){.phones{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-inline:-16px;padding-inline:16px}.phones img{flex:0 0 64vw;width:64vw;max-width:260px;scroll-snap-align:start}.facts{grid-template-columns:1fr}}
+
+.honest{background:var(--peach);border-radius:18px;padding:18px 22px}
+.honest p{margin:0;max-width:none}
+
+/* nav */
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line);white-space:nowrap}
+nav.scroll a{flex:none;padding:9px 14px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--tint)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+
+/* diamond */
+.dd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:22px}
+.dd div{border-radius:14px;padding:14px 14px 12px;background:var(--card);border:1px solid var(--line)}
+.dd b{display:block;font-size:17px}
+.dd small{display:block;font-size:14px;color:var(--soft);line-height:1.4;margin-top:4px}
+.dd i{font-style:normal;display:inline-block;margin-top:10px;font-size:13.5px;font-weight:600;padding:3px 10px;border-radius:999px}
+.ok{background:#EAD7FA;color:#5B1F86}.plan{background:#FFE0F1;color:#8E0F5E}
+@media(max-width:700px){.dd{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dth{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;position:relative}
+.dth::before{content:"";position:absolute;left:4%;right:4%;top:23px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--fuchsia),var(--violet),#13F2CA)}
+.dth li{position:relative}
+.dth a{display:block;text-decoration:none;color:var(--ink);text-align:center;border-radius:16px;padding:0 6px 10px}
+.dth a:hover b,.dth a:focus-visible b{color:var(--accent)}
+.dth a:focus-visible{outline:3px solid var(--fuchsia);outline-offset:2px}
+.dth .n{width:48px;height:48px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:3px solid var(--violet);font-weight:700;font-size:19px;position:relative}
+.dth li:nth-child(1) .n{border-color:var(--fuchsia)}.dth li:nth-child(5) .n{border-color:#13F2CA}
+.dth b{display:block;font-size:19px}
+.dth small{display:block;font-size:14.5px;color:var(--soft);line-height:1.4;margin-top:4px}
+.dtends{display:flex;justify-content:space-between;margin-top:6px;font-weight:600;color:var(--soft);font-size:15px}
+@media(max-width:760px){.dth{grid-template-columns:1fr;gap:4px}.dth::before{left:23px;right:auto;top:10px;bottom:10px;width:3px;height:auto;background:linear-gradient(180deg,var(--fuchsia),var(--violet),#13F2CA)}.dth a{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:14px;text-align:start;padding:6px 0}.dth .n{margin:0;grid-row:span 2}.dth b{align-self:end}.dtends{display:none}}
+
+/* numbers */
+.find{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin-top:20px}
+.find .card{display:flex;flex-direction:column;gap:6px}
+.big{font-size:44px;font-weight:800;line-height:1;color:var(--pinktext)}
+.src{font-size:14px;color:var(--soft);margin:6px 0 0}
+
+/* lists */
+.pr{counter-reset:p}
+.pr .card h3{display:flex;gap:10px;align-items:baseline}
+.pr .card h3::before{counter-increment:p;content:counter(p);flex:none;width:30px;height:30px;border-radius:50%;background:var(--violet);color:#1A1220;display:grid;place-items:center;font-size:15px}
+ul.tight{margin:6px 0 0;padding-left:20px}ul.tight li{margin-bottom:6px;max-width:68ch}
+
+/* persona */
+.persona{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;margin-bottom:12px}
+.persona .av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:20px;background:var(--violet);color:#1A1220}
+.persona .av.f{background:#FBC6EE}
+.persona small{display:block;color:var(--soft);font-size:14.5px}
+
+/* flow */
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+.flow span{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:500;font-size:15px}
+.flow em{font-style:normal;color:var(--soft);font-size:14px}
+.flow .alt2{background:var(--peach);border-color:transparent}
+
+/* swatches */
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:8px}
+.sw div{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.sw u{display:block;height:58px}
+.sw p{margin:0;padding:10px 12px;font-size:14px;line-height:1.35}
+.sw p b{display:block;font-size:15px}
+.spec{background:#FFFFFF;color:#333333;border-radius:20px;padding:26px 24px;border:1px solid var(--line)}
+.spec .w{font-size:clamp(44px,5vw,60px);line-height:1.05}
+.spec p{color:#4A3A52;margin:14px 0 0;font-size:15px}
+
+/* tables */
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:14px}
+.pass{color:var(--accent);font-weight:600}.fail{color:var(--pinktext);font-weight:700}
+.chip{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.15)}
+
+/* carousel */
+.car{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:thin}
+.car figure{flex:0 0 min(72vw,260px);width:min(72vw,260px);scroll-snap-align:start}
+.car figure img{filter:drop-shadow(0 12px 22px rgba(80,30,90,.18))}
+.car figcaption{margin-top:12px;font-size:15px;line-height:1.45}
+.car figcaption b{display:block;font-size:16.5px}
+.carbar{display:flex;gap:10px;justify-content:flex-end;margin-bottom:12px}
+.carbar button{min-width:44px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Outfit,system-ui,sans-serif;padding:0 16px;cursor:pointer}
+.carbar button:focus-visible,nav.scroll a:focus-visible,.car:focus-visible{outline:3px solid var(--fuchsia);outline-offset:2px}
+
+.num{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:16px 0}
+.num div{background:var(--tint);border-radius:16px;padding:16px}
+.num b{display:block;font-size:34px;font-weight:800;line-height:1;color:var(--accent)}
+.num span{font-size:14.5px;color:var(--soft)}
+.alt{background:var(--tint)}
+.alt .card,.alt .num div{background:var(--card)}
+.landing{max-height:560px;overflow-y:auto;border-radius:18px;border:1px solid var(--line);background:#fff}
+footer{background:var(--night);color:#fff}
+footer a{color:#F3D9FF}
+footer p{max-width:none}
+ol.refs{padding-left:20px;margin:0}ol.refs li{margin-bottom:10px;max-width:90ch}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft);font-size:13px}.stack td:empty{display:none}.pair{grid-template-columns:1fr!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <p class="who">Caso de estudio · Patricio Bustamante Eguía · Diseño UX/UI y AI Product Design</p>
+      <h1 class="logo">Dress<em>Up!</em></h1>
+      <p class="tag">Arriendo de vestidos de fiesta</p>
+      <p class="lead" style="margin-top:18px">DressUp! es una app móvil que conecta a mujeres que quieren poner en arriendo sus vestidos de fiesta con mujeres que buscan uno para su próximo evento. Se busca, se reserva por fecha y se coordina la entrega en un chat directo entre las dos.</p>
+      <div class="facts">
+        <div><b>Mi rol</b><span>Proyecto individual: investigación, arquitectura, UX/UI, prototipo y pruebas, de principio a fin</span></div>
+        <div><b>Herramientas</b><span>Figma para wireframes, UI kit y prototipo, y Miro para el proceso</span></div>
+        <div><b>Entregable</b><span>App móvil en alta fidelidad, pruebas de usabilidad y landing page</span></div>
+        <div><b>Contexto</b><span>Proyecto individual · Bootcamp UX/UI, Universidad del Desarrollo · Behance, marzo de 2024</span></div>
+      </div>
+    </div>
+    <div class="phones">
+      <img src="img/2-elegir.webp" alt="Pantalla de bienvenida de DressUp! con dos opciones: Vitrinear vestidos y Arrendar tus vestidos" width="636" height="1422">
+      <img src="img/4-calendario.webp" alt="Pantalla de un vestido con calendario para elegir la fecha, tallas S a XXL, precio de 30.000 pesos y botón Arrendar" width="636" height="1423">
+      <img src="img/6-chat.webp" alt="Pantalla de chat con la arrendadora para coordinar la entrega del vestido" width="635" height="1423">
+    </div>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Secciones">
+  <a href="#empatizar">Empatizar</a><a href="#definir">Definir</a><a href="#idear">Idear</a><a href="#prototipar">Prototipar</a><a href="#testear">Testear</a><a href="#entrega">Landing</a><a href="#iterar">Aprendizajes</a><a href="#fuentes">Fuentes</a>
+</nav>
+
+<section class="band">
+  <div class="wrap">
+    <div class="honest"><p><b>Antes de leer:</b> es el proyecto de varios meses de mi primer bootcamp de UX, que hice solo de principio a fin y publiqué en Behance en marzo de 2024. Todo lo que sigue sale de ese caso, de sus archivos de Figma y de la landing page del proyecto. Donde el caso original no publica un dato, lo digo.</p></div>
+    <h2 style="margin-top:40px">El proceso que seguí: Design Thinking</h2>
+    <p>Trabajé DressUp! con las 5 etapas de Design Thinking, del problema a la solución. El caso sigue ese mismo orden.</p>
+    <ol class="dth" aria-label="Las 5 etapas de Design Thinking">
+      <li><a href="#empatizar"><span class="n">1</span><b>Empatizar</b><small>Encuesta, metas y competencia para entender a las usuarias</small></a></li>
+      <li><a href="#definir"><span class="n">2</span><b>Definir</b><small>User personas, storyboards, tareas y métricas</small></a></li>
+      <li><a href="#idear"><span class="n">3</span><b>Idear</b><small>Arquitectura, flujos, bocetos y moodboard</small></a></li>
+      <li><a href="#prototipar"><span class="n">4</span><b>Prototipar</b><small>Identidad, UI kit y 6 pantallas en alta fidelidad</small></a></li>
+      <li><a href="#testear"><span class="n">5</span><b>Testear</b><small>Pruebas con dos participantes y paso a la versión 2</small></a></li>
+    </ol>
+    <div class="dtends" aria-hidden="true"><span>Problema</span><span>Solución</span></div>
+  </div>
+</section>
+
+<section class="band alt" id="empatizar">
+  <div class="wrap grid2">
+    <div>
+      <span class="step">Etapa 1 · Empatizar</span>
+      <h2>Un vestido de fiesta para una sola noche</h2>
+      <p>En Chile no había una plataforma digital, cómoda y centralizada para arrendar vestidos de fiesta. A las mujeres jóvenes les costaba encontrar opciones elegantes y asequibles para sus eventos, y no tenían una forma sencilla de hablar directo con quien ofrece el vestido.</p>
+      <p>Al mismo tiempo, muchas tienen vestidos que usaron una vez, o que ya no les quedan, y podrían darles un segundo uso.</p>
+      <div class="card" style="margin-top:18px">
+        <h3>Pregunta guía</h3>
+        <p style="margin:0">¿Cómo podríamos conectar a quien tiene vestidos guardados con quien necesita uno, de forma segura, simple y con conversación directa entre ambas?</p>
+      </div>
+    </div>
+    <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))">
+      <div class="card"><h3>Metas del proyecto</h3><ul class="tight"><li>Un catálogo amplio de vestidos actualizados y de calidad</li><li>Interacción directa y valoraciones entre arrendadora y arrendataria</li><li>Moda elegante sin el costo de comprar, y más sostenible</li><li>Coordinar arriendos de forma directa y rápida</li><li>Generar deseo de pertenencia</li></ul></div>
+      <div class="card"><h3>Desafíos del negocio</h3><ul class="tight"><li>Convencer de que arrendar conviene más que comprar</li><li>Mantener calidad y variedad de vestidos</li><li>Proteger los datos de las usuarias</li><li>Diferenciarse en un mercado que recién empieza</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="investigacion">
+  <div class="wrap">
+    <span class="step">Etapa 1 · Empatizar</span>
+    <h2>Lo que dijo la encuesta</h2>
+    <p>Una encuesta a cerca de 30 personas mostró un mercado receptivo, con dos condiciones claras: mucha variedad de vestidos y un proceso de reserva seguro.</p>
+    <div class="find">
+      <div class="card"><div class="big">80%</div><p style="margin:0">estaría dispuesta a usar una plataforma para arrendar vestidos para eventos especiales.</p></div>
+      <div class="card"><div class="big">85%</div><p style="margin:0">dijo que la variedad de vestidos es la característica más importante.</p></div>
+      <div class="card"><div class="big">75%</div><p style="margin:0">cree que un proceso de reserva sencillo y seguro es esencial.</p></div>
+      <div class="card"><div class="big">70%</div><p style="margin:0">valora poder hablar directo con la dueña del vestido.</p></div>
+      <div class="card"><div class="big">50%</div><p style="margin:0">tiene dudas sobre la seguridad de pagar en línea.</p></div>
+    </div>
+    <p class="src">Encuesta del caso DressUp!, 2024, respondida por cerca de 30 personas. El número es aproximado: el caso original no lo publica.</p>
+
+    <h3 style="margin-top:36px">Análisis de competidores</h3>
+    <div class="grid3" style="margin-top:12px">
+      <div class="card"><h3>Instagram</h3><p style="margin:0">Ya se usa para promocionar vestidos en arriendo con fotos, likes y comentarios, pero no tiene funciones propias de arriendo ni de gestión de transacciones.</p></div>
+      <div class="card"><h3>Paris</h3><p style="margin:0">Ofrece una sección de arriendo de vestidos de fiesta y moda circular en su sitio web, con prendas de alta calidad sin necesidad de comprarlas.</p></div>
+      <div class="card"><h3>Sitios especializados</h3><p style="margin:0">Sitios como La Festa ofrecen variedad de estilos para distintas ocasiones y simplifican el arriendo de prendas de alta calidad.</p></div>
+    </div>
+    <div class="card" style="margin-top:14px;background:var(--peach);border-color:transparent">
+      <h3>Lo que haría distinta a DressUp!</h3>
+      <p style="margin:0">Cuatro características únicas: una interfaz intuitiva para arrendar, comunicación directa entre arrendadora y arrendataria, valoraciones y comentarios para decidir con información, y un enfoque sostenible que promueve arrendar en vez de comprar.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="definir">
+  <div class="wrap">
+    <span class="step">Etapa 2 · Definir</span>
+    <h2>Una usuaria, dos roles</h2>
+    <p>La misma persona puede ser arrendataria, cuando busca un vestido, o arrendadora, cuando pone los suyos en arriendo. Esa doble función, común en los marketplaces, ordenó todo el análisis. Construí las dos user personas a partir de dos participantes reales, que más adelante también probaron el prototipo.</p>
+    <div class="grid2" style="margin-top:20px">
+      <div class="card">
+        <div class="persona"><span class="av" aria-hidden="true">V</span><div><h3 style="margin:0">Valentina</h3><small>30 años · Santiago · tripulante de cabina · arrendataria</small></div></div>
+        <p>Activa y aventurera, busca ropa versátil para expresar su estilo en distintas ocasiones. Quiere arrendar rápido y fácil, con su agenda apretada.</p>
+        <ul class="tight"><li><b>Le duele:</b> encontrar opciones que calcen con sus gustos y la falta de tiempo para buscar el vestido perfecto.</li><li><b>Maslow:</b> pertenencia.</li></ul>
+      </div>
+      <div class="card">
+        <div class="persona"><span class="av f" aria-hidden="true">M</span><div><h3 style="margin:0">María Paz</h3><small>30 años · Providencia · esteticista y diseñadora de moda · arrendadora</small></div></div>
+        <p>Independiente, quiere arrendar sus propios diseños y vestidos poco usados. Le preocupa el desperdicio en su clóset y quiere un ingreso extra.</p>
+        <ul class="tight"><li><b>Le duele:</b> no tener dónde ofrecer sus diseños y vestidos poco usados.</li><li><b>Maslow:</b> autorrealización.</li></ul>
+      </div>
+    </div>
+
+    <figure style="margin-top:28px">
+      <img class="frame" src="img/storyboards.webp" alt="Dos storyboards de 6 viñetas: Valentina descubre DressUp, encuentra un vestido y luce increíble; María Paz pone sus vestidos en arriendo y coordina la entrega por chat" width="1600" height="644" loading="lazy">
+      <figcaption class="cap">Storyboards de Valentina y María Paz, uno por rol</figcaption>
+    </figure>
+
+    <h3 style="margin-top:36px">Lo que necesitan las usuarias</h3>
+    <div class="grid2 pr" style="margin-top:12px">
+      <div class="card"><h3>Variedad de opciones</h3><p style="margin:0">Muchos vestidos para distintos gustos y ocasiones, con filtros que funcionen. Filtros pobres y un catálogo desordenado hacen perder el interés.</p></div>
+      <div class="card"><h3>Comunicación directa</h3><p style="margin:0">Un canal rápido entre arrendataria y arrendadora para coordinar y resolver dudas. Sin él baja la confianza en la plataforma.</p></div>
+      <div class="card"><h3>Confianza y seguridad</h3><p style="margin:0">Saber que el vestido es de calidad y que sus datos y pagos están protegidos.</p></div>
+      <div class="card"><h3>Un arriendo sin enredos</h3><p style="margin:0">Pasos claros para buscar, reservar, dejar valoraciones y coordinar la entrega y la devolución.</p></div>
+    </div>
+
+    <h3 style="margin-top:36px">Mapeo de tareas de la arrendataria</h3>
+    <div class="tw" style="margin-top:10px">
+      <table class="stack">
+        <thead><tr><th>Paso</th><th>Desafío</th><th>Urgencia</th><th>Oportunidad de diseño</th></tr></thead>
+        <tbody>
+          <tr><td>1 · Explorar vestidos</td><td>Encontrar uno que calce con su estilo y la ocasión</td><td>Alta</td><td>Mejorar la búsqueda y los filtros</td></tr>
+          <tr><td>2 · Elegir un vestido</td><td>Comparar opciones y decidir con información</td><td>Media</td><td>Una forma de comparar vestidos</td></tr>
+          <tr><td>3 · Coordinar el arriendo</td><td>Acordar detalles y entrega con la arrendadora</td><td>Alta</td><td>Mensajería interna</td></tr>
+          <tr><td>4 · Recoger y usar</td><td>Retirar el vestido y cuidarlo en el evento</td><td>Media</td><td>Guía de cuidado y devolución</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid2" style="margin-top:30px">
+      <div class="card">
+        <h3>Métricas HEART</h3>
+        <p class="muted" style="font-size:15px">Para saber qué medir una vez lanzada la app.</p>
+        <ul class="tight"><li><b>Felicidad:</b> satisfacción al completar tareas y opiniones sobre la app.</li><li><b>Enganche:</b> frecuencia de uso y de interacción con otras usuarias.</li><li><b>Adopción:</b> cuántas completan tareas clave, como publicar o reservar.</li><li><b>Retención y tareas:</b> registros que vuelven y tareas terminadas.</li></ul>
+      </div>
+      <div class="card">
+        <h3>Matriz de Eisenhower</h3>
+        <p class="muted" style="font-size:15px">Para decidir qué hacer primero.</p>
+        <ul class="tight"><li><b>Urgente e importante:</b> diseñar la interfaz móvil, probar con usuarias y corregir errores críticos.</li><li><b>Importante, no urgente:</b> estrategia de lanzamiento y fidelización.</li><li><b>Urgente, no importante:</b> actualizar el logo y las plantillas de correo.</li></ul>
+      </div>
+    </div>
+
+    <h3 style="margin-top:30px">Flujo principal</h3>
+    <div class="flow">
+      <span>Registro</span><em>→</em><span>Bienvenida</span><em>elige →</em><span>Vitrinear</span><em>→</em><span>Ver vestido</span><em>→</em><span>Elegir fechas</span><em>→</em><span>Reserva</span><em>→</em><span>Chat</span>
+    </div>
+    <div class="flow">
+      <em>O bien →</em><span class="alt2">Poner en arriendo</span><em>→</em><span>Subir fotos</span><em>→</em><span>Publicar</span><em>→</em><span>Gestionar reservas</span><em>→</em><span>Entrega y valoración</span>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="idear">
+  <div class="wrap">
+    <span class="step">Etapa 3 · Idear</span>
+    <h2>De la estructura a las primeras pantallas</h2>
+
+    <div class="grid2" style="margin-top:22px;align-items:center">
+      <figure><img class="frame" src="img/arquitectura.webp" alt="Mapa del sitio: Inicio se divide en Perfil, Filtros, Contacto y Menú; Perfil tiene ramas para arrendataria y arrendadora" width="1600" height="943" loading="lazy"><figcaption class="cap">Arquitectura de la información</figcaption></figure>
+      <div>
+        <h3>Un mapa del sitio con card sorting cerrado</h3>
+        <p>El mapa salió de un card sorting cerrado: las participantes ordenaron tarjetas en categorías ya definidas, porque había una idea clara de cómo estructurar la información. Con eso se ajustaron las partes que les parecían confusas.</p>
+        <p>El Perfil separa las dos ramas: la arrendataria vitrinea y ve vestidos, y la arrendadora pone en arriendo y publica.</p>
+      </div>
+    </div>
+
+    <figure style="margin-top:36px">
+      <img class="frame" src="img/flujo.webp" alt="Flow map desde la página principal: registro, bienvenida, vitrinear o poner en arriendo, reserva, chat y entrega exitosa con valoración" width="1600" height="1236" loading="lazy">
+      <figcaption class="cap">Flow map de los dos recorridos, que se juntan en el chat y la reserva</figcaption>
+    </figure>
+
+    <div class="grid2" style="margin-top:44px;align-items:center">
+      <div class="grid2 pair" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+        <figure><img class="frame" src="img/bocetos.webp" alt="Seis bocetos a mano de las pantallas: login, bienvenida, perfil con estrellas, calendario, perfil de arrendadora y chat" width="1600" height="1642" loading="lazy"><figcaption class="cap">Bocetos a mano</figcaption></figure>
+        <figure><img class="frame" src="img/mid.webp" alt="Seis wireframes de fidelidad media en gris de las mismas pantallas" width="1600" height="1933" loading="lazy"><figcaption class="cap">Wireframes de fidelidad media</figcaption></figure>
+      </div>
+      <div>
+        <h3>Del papel a los wireframes</h3>
+        <p>En la ideación prioricé las funciones que más pedían las usuarias y las bajé a bocetos a mano: entrada, elección de rol, perfil con valoraciones, calendario de arriendo, perfil de la arrendadora y chat.</p>
+        <p>Después pasaron a wireframes de fidelidad media en Figma, con las mismas 6 pantallas, antes de sumar color y fotos.</p>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:44px;align-items:center">
+      <div>
+        <h3>Dos estilos en el moodboard</h3>
+        <p>El moodboard probó dos caminos: uno clásico y elegante, con colores pastel, y otro ciberpunk con toques retro, más vivo.</p>
+        <p>El resultado final mezcla los dos: fondo blanco con degradados radiales y desenfoque en azul, verde y lila, y botones lila con texto blanco, la versión que más aceptación tuvo en las pruebas.</p>
+      </div>
+      <figure><img class="frame" src="img/moodboard.webp" alt="Moodboard con dos estilos: vestidos en tonos pastel a la izquierda y fotos ciberpunk en rosado y turquesa a la derecha" width="1600" height="926" loading="lazy"><figcaption class="cap">Moodboard</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="prototipar">
+  <div class="wrap">
+    <span class="step">Etapa 4 · Prototipar</span>
+    <h2>Una identidad de revista de moda</h2>
+    <div class="grid2" style="margin-top:22px;align-items:center">
+      <div class="spec" aria-label="Muestra de la marca">
+        <div class="w logo">Dress<em>Up!</em></div>
+        <p>"Dress" en Bodoni Moda y "Up!" en Bodoni MT Bold, en fucsia #F213A7. El fucsia sobre blanco da 3,9:1, que cumple solo en letra grande como esta.</p>
+      </div>
+      <div>
+        <h3>Un logo Bodoni, como de revista de moda</h3>
+        <p>La Bodoni, con su contraste entre trazos finos y gruesos, recuerda a las revistas de moda. Usé dos versiones de la misma familia: Bodoni Moda para "Dress" y Bodoni MT para "Up!". Así la U no se perdía por lo delgada que es en Bodoni Moda.</p>
+        <p>Para todo el resto elegí Outfit en negro. Se probaron textos de colores, pero con una app tan colorida el texto negro se leía mejor y no cansaba la vista.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:44px">La paleta</h3>
+    <div class="sw">
+      <div><u style="background:#BF6BED"></u><p><b>Violeta</b>#BF6BED · botones</p></div>
+      <div><u style="background:#F213A7"></u><p><b>Fucsia</b>#F213A7 · marca</p></div>
+      <div><u style="background:#FBC6EE"></u><p><b>Rosa</b>#FBC6EE · degradado</p></div>
+      <div><u style="background:#C6A0D7"></u><p><b>Lila</b>#C6A0D7 · degradado</p></div>
+      <div><u style="background:#C3EDFF"></u><p><b>Celeste</b>#C3EDFF · degradado</p></div>
+      <div><u style="background:#13F2CA"></u><p><b>Aguamarina</b>#13F2CA · degradado</p></div>
+      <div><u style="background:#333333"></u><p><b>Texto</b>#333333</p></div>
+      <div><u style="background:#D9D9D9"></u><p><b>Gris</b>#D9D9D9</p></div>
+      <div><u style="background:#FE2424"></u><p><b>Rojo</b>#FE2424 · favoritos</p></div>
+      <div><u style="background:#24FE39"></u><p><b>Verde</b>#24FE39 · confirmación</p></div>
+    </div>
+
+    <div class="grid2" style="margin-top:44px">
+      <div>
+        <h3>Accesibilidad que revisé</h3>
+        <p>Ahora calculé el contraste de los pares de colores de las pantallas con la fórmula de WCAG 2.1. El mínimo es 4,5:1 para texto normal y 3:1 para texto grande.</p>
+        <p>El negro sobre los fondos claros cumple de sobra. Los problemas están en los botones: el texto blanco sobre violeta, como en LOGIN y Arrendar, queda en 3,2:1, y el "Online" verde sobre fondo claro casi no se ve. Los dejo en la lista de arreglos.</p>
+      </div>
+      <div class="tw">
+        <table class="stack">
+          <thead><tr><th>Par de colores</th><th>Contraste</th><th>Resultado</th></tr></thead>
+          <tbody>
+            <tr><td><span class="chip" style="background:#333333"></span>Texto sobre blanco</td><td>12,6:1</td><td class="pass">Cumple AA</td></tr>
+            <tr><td><span class="chip" style="background:#FBC6EE"></span>Texto sobre rosa</td><td>8,7:1</td><td class="pass">Cumple AA</td></tr>
+            <tr><td><span class="chip" style="background:#F213A7"></span>Fucsia del logo sobre blanco</td><td>3,9:1</td><td class="pass">Solo texto grande</td></tr>
+            <tr><td><span class="chip" style="background:#BF6BED"></span>Blanco sobre violeta (botones)</td><td>3,2:1</td><td class="fail">No cumple</td></tr>
+            <tr><td><span class="chip" style="background:#2E94E8"></span>Blanco sobre azul (Seleccionar)</td><td>3,2:1</td><td class="fail">No cumple</td></tr>
+            <tr><td><span class="chip" style="background:#4CE25A"></span>"Online" verde sobre fondo claro</td><td>1,4 a 1,7:1</td><td class="fail">No cumple</td></tr>
+          </tbody>
+        </table>
+        <p class="src">El azul de Seleccionar y el verde de "Online" no están en la paleta, así que los medí sobre las capturas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="sistema">
+  <div class="wrap grid2" style="align-items:center">
+    <div>
+      <span class="step">Etapa 4 · Prototipar</span>
+      <h2>Un UI kit para no improvisar</h2>
+      <p>Armé un UI kit con la tipografía, la paleta, los botones y los elementos que se repiten en las pantallas.</p>
+      <div class="num">
+        <div><b>10</b><span>colores, más el blanco de fondo</span></div>
+        <div><b>5</b><span>estilos de texto, de logo a botones</span></div>
+        <div><b>4</b><span>estados de la barra de navegación</span></div>
+      </div>
+      <p>Los títulos van en Outfit Bold 20, el cuerpo en Outfit Regular 15 y los botones en Outfit Medium 16. Entre los elementos están el buscador, el calendario, los corazones y estrellas de valoración y el aviso de reserva confirmada.</p>
+    </div>
+    <figure>
+      <img class="frame" src="img/ui-kit.webp" alt="UI kit: tipografía Bodoni Moda y Outfit, botones de la barra de navegación, buscador, valoraciones, calendario y avisos de fechas seleccionadas" width="1600" height="1390" loading="lazy">
+      <figcaption class="cap">UI kit en Figma</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band alt" id="prototipo">
+  <div class="wrap">
+    <span class="step">Etapa 4 · Prototipar</span>
+    <h2>Las 6 pantallas en alta fidelidad</h2>
+    <p>El prototipo navegable de Figma recorre los dos roles: entrar, elegir qué hacer, reservar un vestido por fecha y hablar con la arrendadora.</p>
+    <div class="carbar"><button type="button" id="prev" aria-label="Pantalla anterior">Anterior</button><button type="button" id="next" aria-label="Pantalla siguiente">Siguiente</button></div>
+    <div class="car" id="car" tabindex="0" aria-label="Pantallas del prototipo">
+      <figure><img src="img/1-login.webp" alt="Login" width="636" height="1422" loading="lazy"><figcaption><b>1 · Login</b>Entrada con correo o con Facebook, Instagram y Google.</figcaption></figure>
+      <figure><img src="img/2-elegir.webp" alt="Elegir qué hacer" width="636" height="1422" loading="lazy"><figcaption><b>2 · Bienvenida</b>Dos caminos desde el inicio: vitrinear vestidos o arrendar los tuyos.</figcaption></figure>
+      <figure><img src="img/4-calendario.webp" alt="Vestido y calendario" width="636" height="1423" loading="lazy"><figcaption><b>3 · Vestido y fechas</b>Precio, talla, descripción y un calendario para elegir los días del arriendo.</figcaption></figure>
+      <figure><img src="img/3-reserva.webp" alt="Fechas seleccionadas" width="635" height="1422" loading="lazy"><figcaption><b>4 · Fechas confirmadas</b>Confirma la reserva y lleva directo al chat, con un recordatorio de ser respetuosa.</figcaption></figure>
+      <figure><img src="img/5-perfil.webp" alt="Perfil de la arrendadora" width="636" height="1423" loading="lazy"><figcaption><b>5 · Perfil de la arrendadora</b>Foto, comuna, estado en línea, valoración y su galería de vestidos.</figcaption></figure>
+      <figure><img src="img/6-chat.webp" alt="Chat" width="635" height="1423" loading="lazy"><figcaption><b>6 · Chat</b>Conversación directa con llamada y mini mapa para coordinar la entrega.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="testear">
+  <div class="wrap">
+    <span class="step">Etapa 5 · Testear</span>
+    <h2>Dos pruebas, una por rol</h2>
+    <p>Hice pruebas de usabilidad no moderadas con el prototipo junto a dos participantes reales, Valentina y María Paz, una por cada rol. Cada una recibió un guion con la tarea y el link de Figma, sin haber visto antes el prototipo, y luego contó si pudo completarla.</p>
+    <div class="grid2" style="margin-top:18px">
+      <div class="card">
+        <h3>Valentina, como arrendataria</h3>
+        <p>Encontrar un vestido de fiesta para un matrimonio en dos semanas.</p>
+        <ul class="tight"><li>Completó la tarea en menos de 3 minutos.</li><li>Valoró los filtros por categoría y la información de cada vestido.</li><li>Pidió una paleta de colores más simple.</li><li>Pidió juntar los datos de la arrendadora, con teléfono y mini mapa, en una sola página.</li></ul>
+      </div>
+      <div class="card">
+        <h3>María Paz, como arrendadora</h3>
+        <p>Encontrar la sección para arrendar un vestido, subir fotos, escribir la publicación y terminar de publicarla.</p>
+        <ul class="tight"><li>Completó la tarea en alrededor de 4 minutos.</li><li>Encontró la app poco atractiva y también pidió una paleta más simple.</li><li>Pidió simplificar la publicación y destacar más las notificaciones.</li><li>Quería que el chat se pareciera más a una conversación real.</li></ul>
+      </div>
+    </div>
+    <div class="tw" style="margin-top:20px">
+      <table class="stack">
+        <thead><tr><th>Medida</th><th>Valentina</th><th>María Paz</th></tr></thead>
+        <tbody>
+          <tr><td>Tarea completada</td><td>Sí</td><td>Sí</td></tr>
+          <tr><td>Tiempo</td><td>Menos de 3 minutos</td><td>Alrededor de 4 minutos</td></tr>
+          <tr><td>Eficiencia</td><td>Alta</td><td>Media</td></tr>
+          <tr><td>Eficacia</td><td>Alta</td><td>Alta</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src">Valentina y María Paz son personas reales: las user personas del paso 3 se construyeron a partir de ellas, y después probaron el diseño.</p>
+
+    <div class="grid2" style="margin-top:36px;align-items:center">
+      <figure style="max-width:460px;margin-inline:auto"><img src="img/v1-v2.webp" alt="Comparación del login: la versión 1 con fondo de acuarela azul, botón rosado y botones grises, y la versión 2 con fondo blanco degradado y botón lila" width="1081" height="1110" loading="lazy" style="border-radius:18px"><figcaption class="cap">Login en la versión 1 y en la versión 2</figcaption></figure>
+      <div>
+        <h3>De la versión 1 a la versión 2</h3>
+        <p>Las primeras pruebas, con la versión 1, mostraron que había que mejorar el diseño, los colores, la tipografía, el tamaño de los textos de ayuda y los botones.</p>
+        <p>Con esos pedidos y con los comentarios de expertos UX que revisaron la primera propuesta, la versión 2 cambió el fondo de acuarela por blanco con degradados suaves y pasó el botón principal a lila.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="entrega">
+  <div class="wrap grid2" style="align-items:center">
+    <div>
+      <span class="step">Después de testear · Presentarla</span>
+      <h2>Una landing page para presentarla</h2>
+      <p>Además de la app, diseñé una landing page para dar a conocer DressUp!: "Arrienda vestidos que van contigo", colecciones, devoluciones fáciles, por qué elegir DressUp! y cómo funciona en 3 pasos.</p>
+      <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin-top:16px">
+        <div class="card"><h3>Listo</h3><ul class="tight"><li>Prototipo navegable en Figma</li><li>UI kit con paleta y estilos</li><li>Landing page de escritorio</li></ul></div>
+        <div class="card"><h3>Falta definir</h3><ul class="tight"><li>Cómo se paga y cómo se protege el pago</li><li>Qué pasa si el vestido vuelve dañado</li><li>Textos reales en lugar de lorem ipsum</li></ul></div>
+      </div>
+    </div>
+    <figure>
+      <div class="landing" tabindex="0" aria-label="Landing page completa, se puede desplazar"><img src="img/landing-completa.webp" alt="Landing page de DressUp!: portada Arrienda vestidos que van contigo, colecciones, Sé parte de nuestra tribu, por qué elegir DressUp y cómo funciona en 3 pasos" width="700" height="2261" loading="lazy"></div>
+      <figcaption class="cap">Landing page completa, desplázala para verla entera</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band" id="iterar">
+  <div class="wrap">
+    <span class="step">Iterar y aprender</span>
+    <h2>Lo que ya cambié y lo que viene</h2>
+    <div class="grid2" style="margin-top:18px">
+      <div class="card">
+        <h3>Iteraciones hechas</h3>
+        <ul class="tight">
+          <li>Pasé el fondo de acuarela a blanco con degradados suaves, después de las pruebas de la versión 1.</li>
+          <li>Unifiqué los botones en lila y el texto en negro Outfit.</li>
+          <li>Separé el logo en dos Bodoni para que la U no se perdiera.</li>
+          <li>Ajusté la arquitectura donde el card sorting mostró confusión.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Siguientes pasos para llevarlo más lejos</h3>
+        <ul class="tight">
+          <li>Llevar los botones violeta a un contraste AA, con texto oscuro o un violeta más profundo.</li>
+          <li>Darle al estado "Online" un verde que se lea a primera vista.</li>
+          <li>Sumar el botón Seleccionar y la talla elegida a la paleta de la marca.</li>
+          <li>Escribir los textos finales del vestido y del perfil.</li>
+          <li>Reunir los datos de la arrendadora en una sola página, como pidieron las pruebas.</li>
+          <li>Pulir la landing: botones con los colores de la marca, títulos legibles sobre las fotos, un ritmo de espacios más parejo y un borde para el botón secundario.</li>
+          <li>Revisar las tildes de la landing y de la app: "Sé parte", "¿Por qué elegir…?", "Cómo funciona", "Tu moda", "Descripción" y "Galería".</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card" style="margin-top:20px">
+      <h3>Lo que aprendí</h3>
+      <p>DressUp! fue mi primer proyecto UX completo, y lo hice de principio a fin. Las decisiones, los aciertos y también lo que hoy mejoraría fueron míos, y de todo eso aprendí. La lista de siguientes pasos es justamente lo que este proyecto me enseñó a mirar.</p>
+      <p>Diseñar un marketplace es diseñar para dos personas a la vez. La misma usuaria busca un vestido un día y publica los suyos otro, y cada rol necesita su propio camino sin que la app se sienta como dos apps. Las pruebas también me mostraron que el color atrae, pero una paleta recargada cansa: menos color hizo que todo se leyera mejor.</p>
+      <ul class="tight">
+        <li><b>Empatizar:</b> armar, enviar y analizar una encuesta me dio las prioridades antes de dibujar nada. Variedad de vestidos, una reserva segura y hablar directo con la dueña se volvieron las funciones centrales, y revisar a la competencia me mostró dónde diferenciarme.</li>
+        <li><b>Definir:</b> construir las user personas a partir de Valentina y María Paz, contar su historia en storyboards y mapear sus tareas me enseñó a diseñar para personas concretas. Las métricas HEART y la matriz de Eisenhower me ayudaron a decidir qué hacer primero y qué medir.</li>
+        <li><b>Idear:</b> con el card sorting y el flow map aprendí a ordenar el contenido como lo piensan las usuarias y a ver dónde se juntan los dos roles. Los bocetos a mano y el moodboard me dejaron resolver la estructura primero y el estilo después.</li>
+        <li><b>Prototipar:</b> fue mi primera vez usando Figma a fondo en un proyecto así de grande: wireframes, UI kit y un prototipo navegable. También trabajé en Miro y otras plataformas que se usan en el proceso UX.</li>
+        <li><b>Testear:</b> probar con guion y tareas concretas, escuchar a las participantes y a los expertos, y pasar de la versión 1 a la 2, me mostró que el diseño mejora cada vez que se vuelve a probar. Design Thinking no termina en el testeo: vuelve a empezar con lo aprendido.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="band" id="fuentes">
+  <div class="wrap">
+    <h2>Fuentes</h2>
+    <ol class="refs">
+      <li>Bustamante Eguía, P. (2024). <a href="https://www.behance.net/gallery/194313561/Aplicacion-DressUp-ARRIENDO-DE-VESTIDOS-DE-FIESTA">Aplicación DressUp! Arriendo de vestidos de fiesta</a>. Caso original en Behance, Bootcamp UX/UI UDD.</li>
+      <li>Bustamante Eguía, P. (2024). <a href="https://patriciobustamanteeguia.github.io/documentos/caso-dressup.pdf">Caso de estudio DressUp</a> y <a href="https://patriciobustamanteeguia.github.io/documentos/DressUp%20Landing%20page.pdf">DressUp landing page</a>, en su portafolio web.</li>
+      <li>W3C. <a href="https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum">Understanding success criterion 1.4.3: Contrast (minimum)</a>.</li>
+      <li>Google Fonts. <a href="https://fonts.google.com/specimen/Bodoni+Moda">Bodoni Moda</a> y <a href="https://fonts.google.com/specimen/Outfit">Outfit</a>, tipografías gratis de la identidad.</li>
+    </ol>
+    <p style="margin-top:28px;opacity:.85">DressUp! · Patricio Bustamante Eguía · Diseño UX/UI y AI Product Design · Caso original de 2024, ordenado en diciembre de 2026</p>
+  </div>
+</footer>
+
+<script>
+{
+  const car = document.getElementById('car');
+  const step = dir => {
+    const f = car.querySelector('figure');
+    const w = f ? f.getBoundingClientRect().width + 22 : 300;
+    car.scrollBy({left: dir * w, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  };
+  document.getElementById('prev').addEventListener('click', () => step(-1));
+  document.getElementById('next').addEventListener('click', () => step(1));
+  car.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+  });
+}
+</script>
+</body>
+</html>

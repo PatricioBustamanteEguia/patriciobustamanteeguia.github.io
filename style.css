@@ -1585,3 +1585,319 @@ section {
         scroll-behavior: auto !important;
     }
 }
+
+/* ==========================================================================
+   TARJETAS DE CASO: acciones
+   ========================================================================== */
+.project-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+button.project-card__btn {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.project-card__btn--ghost {
+    color: var(--text-primary);
+    border: 1px solid transparent;
+    background: transparent;
+}
+
+.project-card__btn--ghost:hover {
+    color: var(--text-heading);
+    border-color: var(--border-strong);
+}
+
+.project-card__btn:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-offset);
+}
+
+.project-card__image-container--case {
+    cursor: pointer;
+}
+
+.project-card__open-label {
+    color: #FFFFFF;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    padding: 0.55rem 1.1rem;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: var(--radius-pill);
+    transform: translateY(6px);
+    transition: transform var(--transition-base);
+}
+
+.project-card:hover .project-card__open-label {
+    transform: translateY(0);
+}
+
+/* ==========================================================================
+   MODAL DE CASO DE ESTUDIO
+   ========================================================================== */
+html.case-open {
+    overflow: hidden;
+}
+
+.case-modal {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    width: min(1120px, calc(100vw - 3rem));
+    height: calc(100vh - 3rem);
+    height: calc(100dvh - 3rem);
+    max-width: none;
+    max-height: none;
+    margin: auto;
+    overflow: visible;
+    color: var(--text-primary);
+}
+
+.case-modal::backdrop {
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.case-modal.is-opening::backdrop {
+    animation: case-backdrop-in 0.35s ease both;
+}
+
+.case-modal.is-closing::backdrop {
+    animation: case-backdrop-out 0.3s ease both;
+}
+
+.case-modal__panel {
+    --case-origin: 50% 50%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    background: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 30px 60px -20px rgba(2, 6, 23, 0.45);
+    overflow: hidden;
+    transform-origin: var(--case-origin);
+}
+
+.case-modal.is-opening .case-modal__panel {
+    animation: case-panel-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.case-modal.is-closing .case-modal__panel {
+    animation: case-panel-out 0.3s cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+.case-modal__bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem 0.85rem 0.85rem 1.5rem;
+    border-bottom: 1px solid var(--border-subtle);
+    background: var(--surface-card);
+    flex-shrink: 0;
+}
+
+.case-modal__heading {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+}
+
+.case-modal__eyebrow {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+}
+
+.case-modal__title {
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--text-heading);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.case-modal__newtab {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-decoration: none;
+    padding: 0.5rem 0.85rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    white-space: nowrap;
+    transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.case-modal__newtab:hover {
+    color: var(--text-heading);
+    border-color: var(--border-strong);
+}
+
+.case-modal__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-card);
+    color: var(--text-heading);
+    cursor: pointer;
+    transition: background-color var(--transition-fast), transform var(--transition-base);
+}
+
+.case-modal__close:hover {
+    background: var(--surface-muted);
+    transform: rotate(90deg);
+}
+
+.case-modal__newtab:focus-visible,
+.case-modal__close:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-offset);
+}
+
+.case-modal__body {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    background: var(--surface-muted);
+}
+
+.case-modal__frame {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #FFFFFF;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.45s ease 0.1s, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.1s;
+}
+
+.case-modal.is-loaded .case-modal__frame {
+    opacity: 1;
+    transform: none;
+}
+
+.case-modal__loader {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.case-modal.is-loaded .case-modal__loader {
+    opacity: 0;
+}
+
+.case-modal__loader span {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 3px solid var(--border-subtle);
+    border-top-color: var(--accent-primary);
+    animation: case-spin 0.8s linear infinite;
+}
+
+@keyframes case-panel-in {
+    from { opacity: 0; transform: scale(0.82) translateY(24px); border-radius: 28px; }
+    60%  { opacity: 1; }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes case-panel-out {
+    from { opacity: 1; transform: none; }
+    to   { opacity: 0; transform: scale(0.92) translateY(16px); }
+}
+
+@keyframes case-backdrop-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes case-backdrop-out {
+    from { opacity: 1; }
+    to   { opacity: 0; }
+}
+
+@keyframes case-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Celular: hoja que sube desde abajo, casi a pantalla completa */
+@media (max-width: 640px) {
+    .case-modal {
+        width: 100vw;
+        height: calc(100vh - 0.75rem);
+        height: calc(100dvh - 0.75rem);
+        margin: auto 0 0 0;
+    }
+
+    .case-modal__panel {
+        border-radius: 18px 18px 0 0;
+        border-bottom: 0;
+    }
+
+    .case-modal.is-opening .case-modal__panel {
+        animation-name: case-sheet-in;
+    }
+
+    .case-modal.is-closing .case-modal__panel {
+        animation-name: case-sheet-out;
+    }
+
+    .case-modal__bar {
+        padding: 0.6rem 0.6rem 0.6rem 1.1rem;
+        gap: 0.5rem;
+    }
+
+    .case-modal__newtab {
+        display: none;
+    }
+}
+
+@keyframes case-sheet-in {
+    from { transform: translateY(100%); }
+    to   { transform: none; }
+}
+
+@keyframes case-sheet-out {
+    from { transform: none; }
+    to   { transform: translateY(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .case-modal.is-opening .case-modal__panel,
+    .case-modal.is-closing .case-modal__panel {
+        animation: none;
+    }
+
+    .case-modal__frame {
+        transform: none;
+    }
+
+    .case-modal__loader span {
+        animation-duration: 2s !important;
+    }
+}

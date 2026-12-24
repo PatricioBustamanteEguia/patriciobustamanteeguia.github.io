@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nonna IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#FFF8EE,#0F1A10);--ink:light-dark(#2B2B2B,#F3EDE3);--soft:light-dark(#6B6157,#BFB6A8);
+--card:light-dark(#FFFFFF,#182818);--line:light-dark(#EADFCF,#2C402C);--mint:light-dark(#EAF5E4,#1D331E);
+--green:#2F7D32;--leaf:light-dark(#2F7D32,#7CC47F);--orange:#FFB55A;--tomato:#E5533D;--peach:light-dark(#FFE9CF,#3A2A17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--leaf);text-underline-offset:3px}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.08;margin:0;letter-spacing:-0.01em}
+h1{font-family:Fraunces,Georgia,serif;font-size:clamp(44px,6.4vw,72px);font-weight:600;letter-spacing:-0.01em}
+.tag{font-size:clamp(20px,2vw,24px);font-weight:600;margin:6px 0 0}
+.spec{background:var(--green);color:#fff;border-radius:20px;padding:26px 24px}
+.spec .w{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(40px,5vw,56px);line-height:1.05}
+.spec .s{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:22px;margin-top:14px;opacity:.95}
+.spec p{color:#fff;margin:14px 0 0;font-size:15px;opacity:.9}
+h2{font-size:clamp(30px,3.6vw,44px);font-weight:800;margin-bottom:14px}
+h3{font-size:20px;font-weight:700;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:clamp(18px,1.6vw,21px);line-height:1.5}
+.step{display:inline-block;font-weight:600;color:var(--leaf);margin-bottom:10px;font-size:15px}
+.muted{color:var(--soft)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.mint{background:var(--mint);border-radius:20px;padding:22px}
+
+/* hero */
+.hero{background:var(--green);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{color:#fff}
+.hero .who{font-weight:600;opacity:.92;margin-bottom:14px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;margin-top:26px;padding-top:22px;border-top:1px solid rgba(255,255,255,.3)}
+.facts b{display:block;font-size:13.5px;font-weight:600;opacity:.85}
+.facts span{font-size:15.5px}
+.phones{display:flex;gap:clamp(10px,1.6vw,20px);justify-content:center;align-items:flex-end}
+.phones img{width:calc((100% - 40px)/3);max-width:250px;height:auto;filter:drop-shadow(0 18px 28px rgba(0,0,0,.28))}
+.phones img:nth-child(2){transform:translateY(-28px)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.phones img:nth-child(2){transform:none}}
+@media(max-width:600px){.phones{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-inline:-16px;padding-inline:16px}.phones img{flex:0 0 64vw;width:64vw;max-width:260px;scroll-snap-align:start}.pair{grid-template-columns:1fr!important}}
+
+.honest{background:var(--peach);border-radius:18px;padding:18px 22px;margin-top:0}
+.honest p{margin:0;max-width:none}
+
+/* nav */
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line);white-space:nowrap}
+nav.scroll a{flex:none;padding:9px 14px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--mint)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+
+/* diamond */
+.dd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:22px}
+.dd div{border-radius:14px;padding:14px 14px 12px;background:var(--card);border:1px solid var(--line)}
+.dd b{display:block;font-size:17px}
+.dd small{display:block;font-size:14px;color:var(--soft);line-height:1.4;margin-top:4px}
+.dd i{font-style:normal;display:inline-block;margin-top:10px;font-size:13.5px;font-weight:600;padding:3px 10px;border-radius:999px}
+.ok{background:#DDEFD9;color:#1E5A21}.plan{background:#FFE9CF;color:#7A3D0D}
+@media(max-width:700px){.dd{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* findings */
+.find{display:grid;gap:14px}
+.find .card{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;align-items:start}
+.big{font-size:34px;font-weight:800;line-height:1;color:var(--leaf)}
+.big small{display:block;font-size:13.5px;font-weight:500;color:var(--soft);margin-top:6px;line-height:1.3}
+.src{font-size:14px;color:var(--soft);margin:6px 0 0}
+
+/* principles */
+.pr{counter-reset:p}
+.pr .card h3{display:flex;gap:10px;align-items:baseline}
+.pr .card h3::before{counter-increment:p;content:counter(p);flex:none;width:30px;height:30px;border-radius:50%;background:var(--orange);color:#2B2B2B;display:grid;place-items:center;font-size:15px}
+.pr .from{font-size:14px;color:var(--soft);margin:8px 0 0}
+
+/* flow */
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+.flow span{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:500;font-size:15px}
+.flow em{font-style:normal;color:var(--soft);font-size:14px}
+.flow .err{background:var(--peach);border-color:transparent}
+
+/* screen pair with grid */
+.shot{position:relative;max-width:300px;margin:0 auto}
+.shot img{filter:drop-shadow(0 12px 22px rgba(0,0,0,.14))}
+.cols{position:absolute;inset:0;pointer-events:none;border-radius:8% / 3.8%;overflow:hidden}
+.cols i{position:absolute;top:0;bottom:0;width:18.59%;background:rgba(229,83,61,.16);border-inline:1px solid rgba(229,83,61,.35)}
+.cap{font-size:14px;color:var(--soft);text-align:center;margin-top:10px}
+
+/* swatches */
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:8px}
+.sw div{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.sw u{display:block;height:64px}
+.sw p{margin:0;padding:10px 12px;font-size:14px;line-height:1.35}
+.sw p b{display:block;font-size:15px}
+
+/* tables */
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:14px}
+.pass{color:var(--leaf);font-weight:600}.fail{color:var(--tomato);font-weight:700}
+.chip{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.15)}
+
+/* carousel */
+.car{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:thin}
+.car figure{flex:0 0 min(72vw,270px);width:min(72vw,270px);scroll-snap-align:start;margin:0}
+.car figure img{filter:drop-shadow(0 12px 22px rgba(0,0,0,.14))}
+.car figcaption{margin-top:12px;font-size:15px;line-height:1.45}
+.car figcaption b{display:block;font-size:16.5px}
+.carbar{display:flex;gap:10px;justify-content:flex-end;margin-bottom:12px}
+.carbar button{min-width:44px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,system-ui,sans-serif;padding:0 16px;cursor:pointer}
+.carbar button:focus-visible,nav.scroll a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+
+/* states */
+.states{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.states div{border-radius:16px;padding:16px;background:var(--card);border:1px solid var(--line)}
+.states b{display:block;font-size:17px;margin-bottom:4px}
+.states q{display:block;font-weight:600;color:var(--leaf);margin-bottom:6px;quotes:"“" "”"}
+
+ul.tight{margin:6px 0 0;padding-left:20px}ul.tight li{margin-bottom:6px;max-width:68ch}
+.num{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:16px 0}
+.num div{background:var(--mint);border-radius:16px;padding:16px}
+.num b{display:block;font-size:34px;font-weight:800;line-height:1;color:var(--leaf)}
+.num span{font-size:14.5px;color:var(--soft)}
+.alt{background:var(--mint)}
+.alt .card,.alt .num div{background:var(--card)}
+footer{background:var(--green);color:#fff}
+footer a{color:#fff}
+footer p{max-width:none}
+ol.refs{padding-left:20px;margin:0}ol.refs li{margin-bottom:10px;max-width:90ch}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft);font-size:13px}.stack td:empty{display:none}.find .card{grid-template-columns:1fr}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <p class="who">Caso de estudio · Patricio Bustamante Eguía · Diseño UX/UI y AI Product Design</p>
+      <h1>Nonna IA</h1>
+      <p class="tag">Tu asistente de cocina</p>
+      <p class="lead" style="margin-top:18px">Nonna IA es una app de voz para cocinar con lo que tienes, sin soltar el cuchillo. Te guía un paso a la vez, muestra siempre en qué está la IA y, cuando no te entiende, lo dice y te da otra salida.</p>
+      <div class="facts">
+        <div><b>Mi rol</b><span>Dirección de diseño, investigación de escritorio, UX/UI y sistema de diseño</span></div>
+        <div><b>Herramientas</b><span>Figma: variables, auto layout, componentes con variantes y prototipo</span></div>
+        <div><b>Entregable</b><span>5 pantallas móviles en alta fidelidad y un prototipo navegable</span></div>
+        <div><b>Fecha y estado</b><span>Diciembre 2026 · concepto, aún sin pruebas con usuarios</span></div>
+      </div>
+    </div>
+    <div class="phones">
+      <img src="img/1-inicio.webp" alt="Pantalla de inicio con la marca Nonna IA: ¿Qué cocinamos hoy?, tres sugerencias y un micrófono naranjo grande" width="731" height="1582">
+      <img src="img/4-receta.webp" alt="Pantalla de receta: paso 2 de 6 en letra grande, temporizador de 5 minutos y botones Anterior y Siguiente" width="731" height="1582">
+      <img src="img/5-no-te-entendi.webp" alt="Pantalla No te entendí bien, con las opciones Repetir, Escribir y Ver ideas" width="731" height="1582">
+    </div>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Secciones">
+  <a href="#alcance">Alcance</a><a href="#investigacion">Investigación</a><a href="#analisis">Análisis</a><a href="#diseno">Diseño</a><a href="#sistema">Sistema de diseño</a><a href="#prototipo">Prototipo</a><a href="#prueba">Prueba</a><a href="#entrega">Entrega</a><a href="#iterar">Iterar</a><a href="#fuentes">Fuentes</a>
+</nav>
+
+<section class="band">
+  <div class="wrap">
+    <div class="honest"><p><b>Antes de leer:</b> es un proyecto propio y conceptual. La investigación es de escritorio, con estudios publicados que cito al final. No hice entrevistas ni pruebas con usuarios todavía, así que la persona es una proto-persona basada en supuestos y la etapa de prueba es un plan.</p></div>
+    <h2 style="margin-top:40px">El proceso que seguí</h2>
+    <p>Usé los 8 pasos del proceso de diseño UX que describe la Interaction Design Foundation, agrupados en las 4 fases del doble diamante. Lo verde está hecho; lo naranjo es lo que viene.</p>
+    <div class="dd">
+      <div><b>Descubrir</b><small>Alcance e investigación</small><i class="ok">Hecho</i></div>
+      <div><b>Definir</b><small>Análisis, principios y flujo</small><i class="ok">Hecho</i></div>
+      <div><b>Desarrollar</b><small>Diseño, sistema y prototipo</small><i class="ok">Hecho</i></div>
+      <div><b>Entregar</b><small>Prueba, entrega e iteración</small><i class="plan">Plan</i></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="alcance">
+  <div class="wrap grid2">
+    <div>
+      <span class="step">Paso 1 · Definir el proyecto y el alcance</span>
+      <h2>Cocinar ocupa las manos y los ojos</h2>
+      <p>Cuando cocinas tienes las manos mojadas o con grasa y la atención en la olla. Tocar el celular para avanzar una receta interrumpe y ensucia la pantalla. La voz parece la respuesta, pero los asistentes de voz fallan seguido y casi nunca dicen por qué.</p>
+      <div class="mint" style="margin-top:18px;background:var(--card)">
+        <h3>Pregunta guía</h3>
+        <p style="margin:0">¿Cómo podríamos ayudar a alguien a cocinar con lo que tiene en casa, sin soltar lo que está haciendo, y que siempre sepa qué está pasando con el asistente?</p>
+      </div>
+    </div>
+    <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))">
+      <div class="card"><h3>Dentro del alcance</h3><ul class="tight"><li>Pedir una receta por voz con lo que hay en el refri</li><li>Seguirla paso a paso con temporizador</li><li>Los 4 momentos de la IA: escucha, piensa, responde y se equivoca</li><li>Móvil de 390 px, que se adapte a otros anchos</li></ul></div>
+      <div class="card"><h3>Fuera, por ahora</h3><ul class="tight"><li>Cuenta, perfil y recetas guardadas</li><li>Lista de compras</li><li>Modo oscuro</li><li>Errores del sistema, como sin conexión</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="investigacion">
+  <div class="wrap">
+    <span class="step">Paso 2 · Investigación UX</span>
+    <h2>Lo que dicen los estudios sobre cocinar con voz</h2>
+    <p>Revisé dos estudios de laboratorio de asistentes de cocina, uno de usabilidad de asistentes de voz y la guía de Google para diseñar conversaciones. Estos son los hallazgos que cambiaron el diseño.</p>
+    <div class="find" style="margin-top:22px">
+      <div class="card"><div class="big">40%<small>de las frases entendidas</small></div><div><h3>La voz falla seguido, y eso pesa</h3><p>En un piloto de Microsoft Research con 8 personas cocinando, el asistente entendió cerca del 40% de lo que le dijeron. Todas dijeron que los fallos dañaron su experiencia. Lo más pedido fue la cantidad de un ingrediente (20%) y moverse entre pasos (13,5%).</p><p class="src">Nouri, Fourney, Sim y White, 2019</p></div></div>
+      <div class="card"><div class="big">12<small>personas cocinando una ensalada</small></div><div><h3>Mucha información de una vez se olvida</h3><p>En un estudio publicado en CSCW con un asistente basado en un modelo de lenguaje, las personas preguntaban el paso siguiente mientras picaban. Cuando el asistente nombraba varios ingredientes juntos, los olvidaban, y una persona sintió que hablaba muy rápido. También pedían que confirmara antes de seguir y no sabían bien qué podía hacer.</p><p class="src">Chan y otros, 2025</p></div></div>
+      <div class="card"><div class="big">17<small>usuarios de Alexa, Siri y Google</small></div><div><h3>Sin estado visible, la gente se pierde</h3><p>Nielsen Norman Group vio que a las personas les costaba recuperarse de un error y que muchas veces repetían todo el pedido. No siempre sabían si el asistente los había oído o en qué modo estaba, una falla de visibilidad del estado del sistema. Cuando el asistente reconocía con honestidad que no sabía algo, lo valoraban.</p><p class="src">Budiu y Laubheimer, 2018</p></div></div>
+      <div class="card"><div class="big">3<small>errores seguidos como máximo</small></div><div><h3>Ante un error, ayuda más en cada intento</h3><p>La guía de Google recomienda que el primer reintento sea corto, que el segundo agregue opciones o ejemplos, y no dejar que alguien vea más de 3 errores seguidos: ahí se cierra explicando otra forma de lograrlo.</p><p class="src">Google, Conversation design: errors</p></div></div>
+    </div>
+    <div class="card" style="margin-top:14px;background:var(--peach);border-color:transparent">
+      <h3>Lo que no hice y haría antes de construir</h3>
+      <p style="margin:0">Entrevistas a 5 o 6 personas que cocinan de semana, observación en su cocina mientras siguen una receta, y un análisis de competencia con apps de recetas y asistentes de voz que ya existen.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="analisis">
+  <div class="wrap">
+    <span class="step">Paso 3 · Analizar y planear</span>
+    <h2>Cuatro principios para el diseño</h2>
+    <p>Convertí los hallazgos en principios que usé para decidir cada pantalla.</p>
+    <div class="grid2 pr" style="margin-top:20px">
+      <div class="card"><h3>Mostrar siempre en qué está la IA</h3><p style="margin:0">Cada momento tiene su pantalla y su frase: escucha, piensa, responde o no entendió. Lo que dices aparece escrito mientras hablas.</p><p class="from">Viene de: Nielsen Norman Group, estado del sistema</p></div>
+      <div class="card"><h3>Un paso a la vez, legible de lejos</h3><p style="margin:0">El paso actual va en letra de 32 px con su avance, así se lee con el celular apoyado a un brazo de distancia.</p><p class="from">Viene de: Chan y otros, exceso de información</p></div>
+      <div class="card"><h3>Voz y toque, nunca solo uno</h3><p style="margin:0">Todo lo que se dice también se puede tocar, con botones grandes. La ayuda "También puedes decir siguiente" enseña los comandos.</p><p class="from">Viene de: Nouri y otros, la pantalla para ver el progreso</p></div>
+      <div class="card"><h3>Fallar con honestidad y dar salida</h3><p style="margin:0">Cuando no entiende, lo dice, explica la causa probable y ofrece repetir, escribir o ver ideas.</p><p class="from">Viene de: Google, manejo de errores</p></div>
+    </div>
+
+    <div class="grid2" style="margin-top:28px">
+      <div class="card">
+        <h3>Proto-persona: cocina de semana</h3>
+        <p class="muted" style="font-size:14px">Basada en supuestos, por validar con entrevistas.</p>
+        <p>Trabaja todo el día y cocina de noche con lo que queda en el refri. No quiere planear un menú: quiere una idea rápida que pueda seguir sin lavarse las manos cada vez que toca el celular.</p>
+        <ul class="tight"><li><b>Quiere:</b> recetas con lo que tiene y en poco tiempo</li><li><b>Le frustra:</b> pantallas que se apagan, letra chica y asistentes que no entienden con ruido</li></ul>
+      </div>
+      <div class="card">
+        <h3>Historias de usuario</h3>
+        <ul class="tight">
+          <li>Como persona cocinando, quiero decir qué ingredientes tengo para recibir una receta que pueda hacer ahora.</li>
+          <li>Como persona con las manos ocupadas, quiero avanzar al paso siguiente con la voz para no tocar la pantalla.</li>
+          <li>Como persona en una cocina ruidosa, quiero saber cuándo no me entendió y tener otra forma de seguir.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin-top:30px">Flujo principal</h3>
+    <div class="flow">
+      <span>Inicio</span><em>toca el micrófono →</em><span>Escuchando</span><em>termina de hablar →</em><span>Pensando</span><em>→</em><span>Receta paso a paso</span>
+    </div>
+    <div class="flow">
+      <em>Si no entendió →</em><span class="err">No te entendí</span><em>→</em><span>Repetir</span><em>o</em><span>Escribir</span><em>o</em><span>Ver ideas</span>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="diseno">
+  <div class="wrap">
+    <span class="step">Paso 4 · Diseño</span>
+    <h2>Decisiones de diseño, una por una</h2>
+
+    <div class="grid2" style="margin-top:22px;align-items:center">
+      <div>
+        <h3>De una pantalla oscura a colores de cocina</h3>
+        <p>La primera versión era oscura, con naranjo como acento. Al revisarla se veía fría y lejana del mundo de la comida, así que la cambié por una paleta tomada de la cocina: crema de fondo, verde de las verduras para las acciones, naranjo claro para hablar y tomate para detener.</p>
+        <p>El crema es más cálido y menos brillante que el blanco puro. La franja verde de arriba da color y separa el estado de la IA del contenido.</p>
+      </div>
+      <div class="sw">
+        <div><u style="background:#FFF8EE"></u><p><b>Fondo</b>#FFF8EE · crema</p></div>
+        <div><u style="background:#2F7D32"></u><p><b>Verde</b>#2F7D32 · acciones</p></div>
+        <div><u style="background:#FFB55A"></u><p><b>Naranjo</b>#FFB55A · hablar</p></div>
+        <div><u style="background:#E5533D"></u><p><b>Tomate</b>#E5533D · detener</p></div>
+        <div><u style="background:#EAF5E4"></u><p><b>Sugerencia</b>#EAF5E4</p></div>
+        <div><u style="background:#2B2B2B"></u><p><b>Texto</b>#2B2B2B</p></div>
+      </div>
+    </div>
+
+
+    <div class="grid2" style="margin-top:44px;align-items:center">
+      <div class="spec" aria-label="Muestra de la marca">
+        <div class="w">Nonna IA</div>
+        <div class="s">Tu asistente de cocina</div>
+        <p>Fraunces SemiBold, en blanco sobre el verde de la app: contraste de 5,1:1.</p>
+      </div>
+      <div>
+        <h3>Un nombre con abuela: Nonna IA</h3>
+        <p>"Nonna" es abuela en italiano. El nombre le da al asistente una personalidad cálida, la de alguien que cocina contigo y no te juzga si se te pasa la sal.</p>
+        <p>Para el nombre elegí Fraunces, una letra gratis de Google Fonts con remates suaves, inspirada en tipografías de comienzos del siglo XX como Windsor y Cooper. Sus formas redondeadas recuerdan un recetario antiguo o el letrero de una trattoria, y eso calza con una abuela italiana.</p>
+        <p>Sigue siendo legible en el celular porque solo la uso para el nombre, en 28 px o más, donde sus detalles se ven limpios. Todo el resto de la interfaz queda en Inter, que se lee mejor en tamaños chicos. Así la marca se distingue sin cansar la lectura.</p>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:44px;align-items:center">
+      <div class="grid2 pair" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+        <figure style="margin:0"><div class="shot"><img src="img/1-inicio.webp" alt="Inicio con la grilla de 4 columnas encima" width="731" height="1582"><div class="cols" aria-hidden="true"><i style="left:8.205%"></i><i style="left:29.872%"></i><i style="left:51.538%"></i><i style="left:73.205%"></i></div></div><figcaption class="cap">Inicio</figcaption></figure>
+        <figure style="margin:0"><div class="shot"><img src="img/4-receta.webp" alt="Receta con la grilla de 4 columnas encima" width="731" height="1582"><div class="cols" aria-hidden="true"><i style="left:8.205%"></i><i style="left:29.872%"></i><i style="left:51.538%"></i><i style="left:73.205%"></i></div></div><figcaption class="cap">Receta paso a paso</figcaption></figure>
+      </div>
+      <div>
+        <h3>Una grilla de 4 columnas que se justifica</h3>
+        <p>En 390 px usé 4 columnas, margen de 32 y separación de 12. Todo arranca y termina en el margen, y los botones Anterior y Siguiente ocupan 2 columnas cada uno.</p>
+        <div class="num" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+          <div><b>4</b><span>columnas</span></div><div><b>32</b><span>margen en px</span></div><div><b>12</b><span>separación en px</span></div>
+        </div>
+        <p>Cada pantalla es auto layout vertical, con los bloques en "Fill". La probé a 360 px y todo se ajusta sin romperse.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:44px">Los cuatro estados de la IA, con su propia voz</h3>
+    <div class="states" style="margin-top:12px">
+      <div><b>Escucha</b><q>Te escucho…</q><span class="muted">Onda verde y naranja y tu frase escrita en vivo. El botón pasa a tomate para detener.</span></div>
+      <div><b>Piensa</b><q>Armando tu receta…</q><span class="muted">Tres puntos y una tarjeta de carga, para que la espera se note como avance.</span></div>
+      <div><b>Responde</b><q>Paso 2 de 6</q><span class="muted">Barra de avance, un paso grande y el temporizador justo cuando el paso lo pide.</span></div>
+      <div><b>Se equivoca</b><q>No te entendí bien</q><span class="muted">Dice la causa probable, el ruido, y ofrece tres salidas en vez de un error mudo.</span></div>
+    </div>
+
+    <div class="grid2" style="margin-top:44px">
+      <div>
+        <h3>Accesibilidad que revisé</h3>
+        <p>Calculé el contraste de cada par de colores con la fórmula de WCAG 2.1. El mínimo es 4,5:1 para texto normal y 3:1 para texto grande. Los botones miden 56 px de alto y el micrófono 104, sobre el mínimo de 48 que recomienda Google.</p>
+        <p>Encontré un par que no cumple: el estado Presionado del botón, texto blanco sobre verde hoja, queda en 3,2:1 con letra de 18 px. Está en la lista de arreglos.</p>
+      </div>
+      <div class="tw">
+        <table class="stack">
+          <thead><tr><th>Par de colores</th><th>Contraste</th><th>Resultado</th></tr></thead>
+          <tbody>
+            <tr><td><span class="chip" style="background:#2B2B2B"></span>Texto sobre crema</td><td>13,4:1</td><td class="pass">Cumple AA</td></tr>
+            <tr><td><span class="chip" style="background:#6B6157"></span>Texto secundario sobre crema</td><td>5,7:1</td><td class="pass">Cumple AA</td></tr>
+            <tr><td><span class="chip" style="background:#2F7D32"></span>Blanco sobre verde</td><td>5,1:1</td><td class="pass">Cumple AA</td></tr>
+            <tr><td><span class="chip" style="background:#FFB55A"></span>Ícono oscuro sobre naranjo</td><td>8,1:1</td><td class="pass">Cumple AA</td></tr>
+            <tr><td><span class="chip" style="background:#3FA34D"></span>Blanco sobre verde hoja (presionado)</td><td>3,2:1</td><td class="fail">No cumple</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="sistema">
+  <div class="wrap grid2" style="align-items:center">
+    <div>
+      <span class="step">Paso 4 · Sistema de diseño</span>
+      <h2>Un sistema pequeño, listo para crecer</h2>
+      <p>Armé el sistema dentro del mismo archivo, con variables enlazadas a cada color y espacio de las pantallas. Así, cambiar un verde lo cambia en todas partes.</p>
+      <div class="num">
+        <div><b>24</b><span>variables: 15 de color y 9 de espacio y radio</span></div>
+        <div><b>13</b><span>estilos de texto: 12 en Inter y 1 de marca en Fraunces</span></div>
+        <div><b>5</b><span>componentes, 2 con variantes</span></div>
+      </div>
+      <p>El Botón tiene 3 tipos (primario, secundario y terciario) y 3 estados (normal, deshabilitado y presionado). El Micrófono tiene reposo y escuchando, y la Marca guarda el nombre Nonna IA. Todos los botones de las pantallas son instancias.</p>
+    </div>
+    <figure style="margin:0">
+      <img src="img/componentes.webp" alt="Página de componentes: variantes del botón, micrófono en reposo y escuchando, sugerencia, tarjeta de temporizador y la marca Nonna IA" width="990" height="613" style="border-radius:18px;border:1px solid var(--line)">
+      <figcaption class="cap">Página Componentes en Figma</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band" id="prototipo">
+  <div class="wrap">
+    <span class="step">Paso 5 · Prototipo</span>
+    <h2>Las 5 pantallas del prototipo</h2>
+    <p>El prototipo de Figma arranca en Inicio y tiene 11 interacciones, con transiciones Smart animate. Escuchando avanza sola a Pensando en 2,5 segundos, y Pensando a la receta en 2. Lo probé completo después de cada cambio.</p>
+    <div class="carbar"><button type="button" id="prev" aria-label="Pantalla anterior">Anterior</button><button type="button" id="next" aria-label="Pantalla siguiente">Siguiente</button></div>
+    <div class="car" id="car" tabindex="0" aria-label="Pantallas del prototipo">
+      <figure><img src="img/1-inicio.webp" alt="Inicio" width="731" height="1582" loading="lazy"><figcaption><b>1 · Inicio</b>Tres sugerencias para empezar sin pensar y un micrófono grande al alcance del pulgar.</figcaption></figure>
+      <figure><img src="img/2-escuchando.webp" alt="Escuchando" width="731" height="1582" loading="lazy"><figcaption><b>2 · Escuchando</b>Tu frase aparece mientras hablas, lo ya entendido en blanco y lo que sigue en verde claro.</figcaption></figure>
+      <figure><img src="img/3-pensando.webp" alt="Pensando" width="731" height="1582" loading="lazy"><figcaption><b>3 · Pensando</b>Repite lo que entendió, así puedes cancelar si escuchó mal.</figcaption></figure>
+      <figure><img src="img/4-receta.webp" alt="Receta paso a paso" width="731" height="1582" loading="lazy"><figcaption><b>4 · Receta paso a paso</b>Un paso grande, el avance arriba y el temporizador dentro del paso.</figcaption></figure>
+      <figure><img src="img/5-no-te-entendi.webp" alt="No te entendí" width="731" height="1582" loading="lazy"><figcaption><b>5 · No te entendí</b>Explica la causa y ofrece repetir, escribir o ver ideas.</figcaption></figure>
+    </div>
+    <p class="muted" style="font-size:14px">En el prototipo, Siguiente lleva a la pantalla de error para poder mostrarla. En el producto avanzaría al paso 3.</p>
+  </div>
+</section>
+
+<section class="band alt" id="prueba">
+  <div class="wrap grid2">
+    <div>
+      <span class="step">Paso 6 · Prueba (plan)</span>
+      <h2>Cómo lo validaría</h2>
+      <p>Haría una prueba de usabilidad con 5 personas en su propia cocina, siguiendo una receta real con el prototipo en el celular. Mediría lo que los estudios dicen que más falla.</p>
+      <ul class="tight">
+        <li>Cuántas personas terminan la receta sin ayuda</li>
+        <li>Cuántas veces tocan la pantalla con las manos ocupadas</li>
+        <li>Si se recuperan de un error sin repetir todo el pedido</li>
+        <li>Puntaje de la escala de usabilidad de voz (VUS) que usó el estudio de Chan y otros</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Hipótesis a probar</h3>
+      <ul class="tight">
+        <li>Si la frase se escribe mientras la persona habla, repetirá menos.</li>
+        <li>Si el paso se muestra solo y grande, olvidará menos ingredientes.</li>
+        <li>Si el error dice la causa y da salidas, menos personas abandonarán.</li>
+      </ul>
+      <h3 style="margin-top:18px">Lo que sí revisé</h3>
+      <p style="margin:0">El recorrido completo del prototipo, el ajuste a 360 px y el contraste de todos los colores.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="entrega">
+  <div class="wrap grid2">
+    <div>
+      <span class="step">Paso 7 · Lanzamiento y entrega</span>
+      <h2>Qué queda listo para desarrollo</h2>
+      <p>Las variables se pueden pasar a tokens de código, los componentes tienen variantes y nombres claros, y cada texto usa un estilo. Antes de construir faltaría especificar el comportamiento de la voz.</p>
+    </div>
+    <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))">
+      <div class="card"><h3>Listo</h3><ul class="tight"><li>24 variables con nombre</li><li>12 estilos de texto</li><li>Componentes con estados</li><li>Pantallas con auto layout</li></ul></div>
+      <div class="card"><h3>Falta especificar</h3><ul class="tight"><li>Cuándo deja de escuchar</li><li>Estado sin voz: no escuchó nada</li><li>Errores de conexión</li><li>Lector de pantalla</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="iterar">
+  <div class="wrap">
+    <span class="step">Paso 8 · Iterar</span>
+    <h2>Lo que ya cambié y lo que mejoraría</h2>
+    <div class="grid2" style="margin-top:18px">
+      <div class="card">
+        <h3>Iteraciones hechas</h3>
+        <ul class="tight">
+          <li>Pasé de la paleta oscura a colores de cocina, más cálidos y vivos.</li>
+          <li>La franja verde tapaba sugerencias y subtítulos; la acorté al título más 12 px.</li>
+          <li>Pasé los botones sueltos a instancias de un solo componente con estados.</li>
+          <li>Apliqué estilos de texto a todos los textos de las pantallas.</li>
+          <li>Le di nombre al producto, Nonna IA, y lo puse en Inicio como un componente.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Próximos arreglos</h3>
+        <ul class="tight">
+          <li>Subir el contraste del botón presionado, que hoy queda en 3,2:1.</li>
+          <li>Pensando y No te entendí tienen un bloque verde grande y vacío arriba; lo achicaría.</li>
+          <li>Diseñar la lista de ingredientes y el temporizador corriendo.</li>
+          <li>Agregar el estado cuando no escucha nada y la ayuda que crece en el segundo error.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card" style="margin-top:20px">
+      <h3>Lo que aprendí</h3>
+      <p style="margin:0">En un producto con IA el diseño no termina en la respuesta correcta. Lo que más pesa es qué pasa cuando la IA se equivoca, y que la persona siempre sepa si la están escuchando. Diseñar el error primero me ordenó todo lo demás.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="band" id="fuentes">
+  <div class="wrap">
+    <h2>Fuentes</h2>
+    <ol class="refs">
+      <li>Interaction Design Foundation. <a href="https://ixdf.org/literature/topics/ux-design-processes">UX design processes</a>. Guía de los pasos y procesos usada para ordenar este caso.</li>
+      <li>Nouri, E., Fourney, A., Sim, R. y White, R. W. (2019). <a href="https://microsoft.com/en-us/research/uploads/prod/2019/02/NouriTI2019.pdf">Supporting complex tasks using multiple devices</a>. Task Intelligence Workshop, WSDM 2019.</li>
+      <li>Chan, S. y otros (2025). <a href="https://arxiv.org/pdf/2310.05853">"Mango Mango, How to Let The Lettuce Dry Without A Spinner?": Exploring user perceptions of using an LLM-based conversational assistant toward cooking partner</a>. Proceedings of the ACM on Human-Computer Interaction, CSCW.</li>
+      <li>Budiu, R. y Laubheimer, P. (2018). <a href="https://www.nngroup.com/articles/intelligent-assistant-usability/">Intelligent assistants have poor usability: A user study of Alexa, Google Assistant, and Siri</a>. Nielsen Norman Group.</li>
+      <li>Google. <a href="https://developers.google.com/assistant/conversation-design/errors">Conversation design: errors</a>.</li>
+      <li>W3C. <a href="https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum">Understanding success criterion 1.4.3: Contrast (minimum)</a>.</li>
+      <li>Google. <a href="https://support.google.com/accessibility/android/answer/7101858">Touch target size</a>.</li>
+      <li>Undercase Type. <a href="https://github.com/undercasetype/Fraunces">Fraunces</a>. Tipografía gratis con licencia SIL Open Font License, disponible en Google Fonts.</li>
+    </ol>
+    <p style="margin-top:28px;opacity:.85">Nonna IA · Patricio Bustamante Eguía · Diseño UX/UI y AI Product Design · Diciembre 2026</p>
+  </div>
+</footer>
+
+<script>
+{
+  const car = document.getElementById('car');
+  const step = dir => {
+    const f = car.querySelector('figure');
+    const w = f ? f.getBoundingClientRect().width + 22 : 300;
+    car.scrollBy({left: dir * w, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  };
+  document.getElementById('prev').addEventListener('click', () => step(-1));
+  document.getElementById('next').addEventListener('click', () => step(1));
+  car.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+  });
+}
+</script>
+</body>
+</html>
