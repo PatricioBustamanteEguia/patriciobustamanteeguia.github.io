@@ -795,7 +795,7 @@ section {
    ========================================================================== */
 .projects__grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
     gap: 2rem;
 }
 
@@ -1395,6 +1395,7 @@ section {
 
 .contact-form__btn {
     align-self: flex-start;
+    max-width: 100%;
     padding: 0.85rem 2rem;
     border-radius: var(--radius-sm);
     background-color: var(--accent-slate);
@@ -2405,9 +2406,10 @@ html.case-open {
 
 /* --- Cifras de "Sobre mí" --- */
 .about-stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.25rem 2.5rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem 1.5rem;
+    max-width: 30rem;
     margin: 1.75rem 0 0;
     padding: 0;
     list-style: none;
@@ -2884,4 +2886,108 @@ button:hover .btn-arrow[data-dir="right"] { transform: translateX(4px); }
     .about-stats__label {
         font-size: 0.78rem;
     }
+}
+
+/* ==========================================================================
+   PANTALLAS DE TODO TAMAÑO (dic 2026): teléfono girado, tablets y pantallas bajas
+   ========================================================================== */
+html {
+    scroll-padding-top: 76px;
+}
+
+section[id],
+header[id] {
+    scroll-margin-top: 76px;
+}
+
+.header-nav__link,
+.lang-toggle {
+    white-space: nowrap;
+}
+
+/* Medido: el menú completo en español ocupa ~860 px con logo e idioma. Bajo 1024 px va la hamburguesa */
+@media (max-width: 1023px) {
+    .header-nav {
+        padding: 1rem 6%;
+    }
+
+    .header-nav--scrolled {
+        padding: 0.7rem 6%;
+    }
+
+    .header-nav__hamburger {
+        display: flex;
+    }
+
+    .header-nav__list {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 75%;
+        max-width: 320px;
+        height: 100vh;
+        height: 100dvh;
+        overflow-y: auto;
+        background-color: var(--surface-card);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 5rem 2rem 2rem 2rem;
+        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
+        transition: right var(--transition-base);
+        z-index: 105;
+        margin: 0;
+    }
+
+    .header-nav__list--open {
+        right: 0;
+    }
+}
+
+/* Entre 1024 y 1300 px el menú completo entra en una línea con menos aire */
+@media (min-width: 1024px) and (max-width: 1300px) {
+    .header-nav {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .header-nav__list {
+        gap: 1.5rem;
+    }
+}
+
+/* Pantallas bajas (teléfono girado): barra más delgada y menú lateral compacto */
+@media (max-height: 520px) {
+    html {
+        scroll-padding-top: 60px;
+    }
+
+    section[id],
+    header[id] {
+        scroll-margin-top: 60px;
+    }
+
+    .header-nav,
+    .header-nav--scrolled {
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+    }
+
+    .header-nav__list {
+        gap: 0.9rem;
+        padding: 3.5rem 1.75rem 1.5rem;
+    }
+
+    .hero {
+        padding-top: 5rem;
+        padding-bottom: 2.5rem;
+    }
+
+    .intro__logo {
+        width: min(30vh, 180px);
+    }
+}
+
+/* Las tarjetas de casos nunca son más anchas que la pantalla (360 px) */
+.project-card {
+    min-width: 0;
 }
