@@ -15,7 +15,7 @@ const translations = {
         // Hero
         "hero.badge": "Disponible para nuevos proyectos / Consultoría",
         "hero.badge_aria": "Estado: Disponible para nuevos proyectos o consultoría",
-        "hero.role": "AI Product Designer & UX/UI Specialist",
+        "hero.role": "AI Product Designer & UX/UI Designer",
         "hero.desc": "Diseño productos digitales interactivos e interfaces inteligentes, conectando metodologías centradas en las personas con capacidades de IA generativa para dar vida a nuevas ideas.",
         "hero.cta_projects": "Ver Casos de Estudio ↓",
         "hero.cta_cv": "Ver CV en PDF ↗",
@@ -174,7 +174,7 @@ const translations = {
         // Hero
         "hero.badge": "Available for new projects / Consulting",
         "hero.badge_aria": "Status: Available for new projects or consulting",
-        "hero.role": "AI Product Designer & UX/UI Specialist",
+        "hero.role": "AI Product Designer & UX/UI Designer",
         "hero.desc": "I design interactive digital products and intelligent interfaces, connecting human-centered methodologies with generative AI capabilities to bring new ideas to life.",
         "hero.cta_projects": "View Case Studies ↓",
         "hero.cta_cv": "View Resume (PDF) ↗",
@@ -641,7 +641,12 @@ if (!prefersReducedMotion) {
 
     // 2. Cargo que rota en el hero (sale más rápido de lo que entra)
     const rotatorWord = document.querySelector('.hero__rotator-word');
-    const roles = ['AI Product Designer', 'UX/UI Specialist', 'Design Systems', 'Human-in-the-Loop UX'];
+    // Los mismos cargos de su CV y LinkedIn, en el idioma del selector
+    const rolesByLang = {
+        es: ['AI Product Designer', 'Diseñador UX/UI & Product Specialist', 'Diseñador Multimedia'],
+        en: ['AI Product Designer', 'UX/UI Designer & Product Specialist', 'Multimedia Designer']
+    };
+    const rolesNow = () => rolesByLang[currentLang] || rolesByLang.es;
     let roleIndex = 0;
     let rotatorStarted = false;
     function startRotator() {
@@ -651,6 +656,7 @@ if (!prefersReducedMotion) {
             if (document.hidden) return;
             rotatorWord.classList.add('is-out');
             setTimeout(() => {
+                const roles = rolesNow();
                 roleIndex = (roleIndex + 1) % roles.length;
                 rotatorWord.textContent = roles[roleIndex];
                 rotatorWord.classList.remove('is-out');
@@ -660,6 +666,10 @@ if (!prefersReducedMotion) {
             }, 360);
         }, 3400);
     }
+
+    document.addEventListener('langchange', () => {
+        if (rotatorWord) rotatorWord.textContent = rolesNow()[roleIndex % rolesNow().length];
+    });
 
     // 4. Lienzo vivo: Patricio y la IA arman el hero (Human-in-the-Loop)
     const canvasText = {

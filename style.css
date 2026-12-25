@@ -2845,3 +2845,43 @@ button:hover .btn-arrow[data-dir="right"] { transform: translateX(4px); }
 .js-motion .hero.is-lit::after {
     opacity: 1;
 }
+
+/* --- Cifras y cargo en pantallas angostas --- */
+.js-motion .hero__rotator {
+    white-space: nowrap;
+    max-width: 100%;
+}
+
+@media (max-width: 860px) {
+    .about-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.5rem;
+        max-width: 26rem;
+        margin-inline: auto;
+    }
+
+    .about-stats li {
+        align-items: center;
+        text-align: center;
+    }
+
+    .about-stats__label {
+        font-size: 0.8125rem;
+        line-height: 1.35;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero__role {
+        font-size: 0.98rem;
+    }
+
+    .about-stats__num {
+        font-size: 1.75rem;
+    }
+
+    .about-stats__label {
+        font-size: 0.78rem;
+    }
+}
