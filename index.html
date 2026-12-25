@@ -75,7 +75,7 @@
 
     <!-- ====== NAVEGACIÓN ====== -->
     <nav class="header-nav" id="header-nav" aria-label="Navegación principal">
-        <a href="#inicio" class="header-nav__logo" aria-label="Ir al inicio de Patricio Bustamante"><svg class="logo-svg" width="54" height="28" viewBox="0 0 54 28" aria-hidden="true"><text class="logo-svg__text" x="1" y="21">PBE</text></svg><span class="logo-sel" aria-hidden="true"><i></i><i></i><i></i><i></i></span></a>
+        <a href="#inicio" class="header-nav__logo" aria-label="Ir al inicio de Patricio Bustamante"><svg class="logo-svg" width="50" height="28" viewBox="0 0 50 28" aria-hidden="true"><path pathLength="1" d="M3 24V4h7a5.5 5.5 0 0 1 0 11H3"/><path pathLength="1" d="M19 24V4h6.5a5 5 0 0 1 0 10H19m6.5 0a5 5 0 0 1 0 10H19"/><path pathLength="1" d="M47 4H37v20h10M37 14h8"/></svg><span class="logo-sel" aria-hidden="true"><i></i><i></i><i></i><i></i></span></a>
         <ul class="header-nav__list" id="navList">
             <li class="header-nav__item"><a href="#inicio" class="header-nav__link" data-i18n="nav.home">Inicio</a></li>
             <li class="header-nav__item"><a href="#sobre-mi" class="header-nav__link" data-i18n="nav.about">Sobre Mí</a></li>
@@ -158,11 +158,55 @@
                     <span class="section-badge" data-i18n="about.badge">Perfil Profesional</span>
                     <h2 class="about-me__title" data-i18n="about.title">Sobre Mí</h2>
                     <p class="about-me__description" data-i18n="about.desc">Diseñador UX/UI enfocado en conceptualizar y construir productos tecnológicos desde la idea hasta el prototipo funcional. Con base en psicología y diseño multimedia, integro investigación de usuarios, arquitectura de información y herramientas de IA generativa para resolver problemas reales mediante interfaces claras, humanas e intuitivas.</p>
+                    <ul class="about-stats">
+                        <li><span class="about-stats__num" data-count="6">6</span><span class="about-stats__label" data-i18n="about.stat1">casos de estudio</span></li>
+                        <li><span class="about-stats__num" data-count="8">8</span><span class="about-stats__label" data-i18n="about.stat2">credenciales verificadas</span></li>
+                        <li><span class="about-stats__num" data-count="388">388</span><span class="about-stats__label" data-i18n="about.stat3">horas de formación UX/UI</span></li>
+                    </ul>
                 </div>
                 <div class="about-me__photo-wrapper">
                     <img src="assets/patricio-bustamante.jpg" alt="Patricio Bustamante — AI Product Designer &amp; UX/UI Specialist"
                         class="about-me__photo" loading="lazy" width="120" height="120">
                 </div>
+            </div>
+        </section>
+
+        <!-- ====== PROCESO: DESIGN THINKING ====== -->
+        <section class="process reveal" id="proceso" aria-labelledby="proceso-titulo">
+            <div class="section-heading">
+                <span class="section-heading__badge" data-i18n="process.badge">Mi Proceso</span>
+                <h2 class="section-heading__title" id="proceso-titulo" data-i18n="process.title">Cómo Diseño</h2>
+                <p class="section-heading__subtitle" data-i18n="process.subtitle">Las 5 etapas de Design Thinking que sigo en cada caso de estudio.</p>
+            </div>
+            <div class="dt">
+                <div class="dt__rail" aria-hidden="true"><span class="dt__fill"></span></div>
+                <ol class="dt__steps">
+                    <li class="dt-step">
+                        <span class="dt-step__node" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>
+                        <h3 class="dt-step__name" data-i18n="process.s1_name">Empatizar</h3>
+                        <p class="dt-step__desc" data-i18n="process.s1_desc">Escucho a las personas con entrevistas, observación y encuestas.</p>
+                    </li>
+                    <li class="dt-step">
+                        <span class="dt-step__node" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8"/></svg></span>
+                        <h3 class="dt-step__name" data-i18n="process.s2_name">Definir</h3>
+                        <p class="dt-step__desc" data-i18n="process.s2_desc">Convierto lo que encontré en un problema claro y medible.</p>
+                    </li>
+                    <li class="dt-step">
+                        <span class="dt-step__node" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span>
+                        <h3 class="dt-step__name" data-i18n="process.s3_name">Idear</h3>
+                        <p class="dt-step__desc" data-i18n="process.s3_desc">Exploro muchas soluciones, como en un Crazy 8’s, antes de elegir.</p>
+                    </li>
+                    <li class="dt-step">
+                        <span class="dt-step__node" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M4 4h16v16H4zM4 9h16M9 9v11"/></svg></span>
+                        <h3 class="dt-step__name" data-i18n="process.s4_name">Prototipar</h3>
+                        <p class="dt-step__desc" data-i18n="process.s4_desc">Bajo la idea a wireframes y prototipos navegables en Figma.</p>
+                    </li>
+                    <li class="dt-step">
+                        <span class="dt-step__node" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M8 12.5l2.7 2.7L16 9.8"/></svg></span>
+                        <h3 class="dt-step__name" data-i18n="process.s5_name">Testear</h3>
+                        <p class="dt-step__desc" data-i18n="process.s5_desc">La pruebo con usuarios reales y ajusto lo que no funciona.</p>
+                    </li>
+                </ol>
             </div>
         </section>
 

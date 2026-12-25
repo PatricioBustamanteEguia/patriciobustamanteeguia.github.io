@@ -45,6 +45,22 @@ const translations = {
         "exp.r3_b3": "Discovery de usuarios, wireframing y prototipado interactivo de flujos complejos.",
 
         // Habilidades
+        "about.stat1": "casos de estudio",
+        "about.stat2": "credenciales verificadas",
+        "about.stat3": "horas de formación UX/UI",
+        "process.badge": "Mi Proceso",
+        "process.title": "Cómo Diseño",
+        "process.subtitle": "Las 5 etapas de Design Thinking que sigo en cada caso de estudio.",
+        "process.s1_name": "Empatizar",
+        "process.s1_desc": "Escucho a las personas con entrevistas, observación y encuestas.",
+        "process.s2_name": "Definir",
+        "process.s2_desc": "Convierto lo que encontré en un problema claro y medible.",
+        "process.s3_name": "Idear",
+        "process.s3_desc": "Exploro muchas soluciones, como en un Crazy 8’s, antes de elegir.",
+        "process.s4_name": "Prototipar",
+        "process.s4_desc": "Bajo la idea a wireframes y prototipos navegables en Figma.",
+        "process.s5_name": "Testear",
+        "process.s5_desc": "La pruebo con usuarios reales y ajusto lo que no funciona.",
         "skills.badge": "Capacidades Clave",
         "skills.title": "Áreas de Expertise",
         "skills.subtitle": "Metodologías, herramientas y estándares para crear productos digitales centrados en las personas.",
@@ -188,6 +204,22 @@ const translations = {
         "exp.r3_b3": "User discovery, wireframing, and interactive prototyping of complex user flows.",
 
         // Skills
+        "about.stat1": "case studies",
+        "about.stat2": "verified credentials",
+        "about.stat3": "hours of UX/UI training",
+        "process.badge": "My Process",
+        "process.title": "How I Design",
+        "process.subtitle": "The 5 Design Thinking stages I follow in every case study.",
+        "process.s1_name": "Empathize",
+        "process.s1_desc": "I listen to people through interviews, observation and surveys.",
+        "process.s2_name": "Define",
+        "process.s2_desc": "I turn what I found into a clear, measurable problem.",
+        "process.s3_name": "Ideate",
+        "process.s3_desc": "I explore many solutions, like a Crazy 8’s, before choosing.",
+        "process.s4_name": "Prototype",
+        "process.s4_desc": "I bring the idea to wireframes and clickable Figma prototypes.",
+        "process.s5_name": "Test",
+        "process.s5_desc": "I test it with real users and fix what doesn’t work.",
         "skills.badge": "Core Competencies",
         "skills.title": "Areas of Expertise",
         "skills.subtitle": "Methodologies, tools, and standards to build human-centered digital products.",
@@ -339,6 +371,8 @@ function setLanguage(lang) {
             el.setAttribute('aria-label', translations[lang][key]);
         }
     });
+
+    document.dispatchEvent(new Event('langchange'));
 }
 
 // Inicialización de evento para el botón de traducción
@@ -573,6 +607,38 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
 if (!prefersReducedMotion) {
     document.documentElement.classList.add('js-motion');
 
+    // 6. Intro: el logo PBE se dibuja trazo a trazo (solo la primera visita; clic, Esc o "Saltar")
+    const pbePaths = '<path pathLength="1" d="M3 24V4h7a5.5 5.5 0 0 1 0 11H3"/><path pathLength="1" d="M19 24V4h6.5a5 5 0 0 1 0 10H19m6.5 0a5 5 0 0 1 0 10H19"/><path pathLength="1" d="M47 4H37v20h10M37 14h8"/>';
+    const introDone = (() => {
+        let seen = false;
+        try { seen = localStorage.getItem('pbe_intro_seen') === '1'; localStorage.setItem('pbe_intro_seen', '1'); } catch (e) { seen = true; }
+        if (seen || !document.body) return Promise.resolve();
+        const intro = document.createElement('div');
+        intro.className = 'intro';
+        intro.innerHTML =
+            `<div class="intro__mark"><svg class="intro__logo" viewBox="0 0 50 28" aria-hidden="true">${pbePaths}</svg>` +
+            '<span class="intro__sel" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>' +
+            `<button type="button" class="intro__skip">${currentLang === 'en' ? 'Skip intro' : 'Saltar intro'}</button>`;
+        document.documentElement.classList.add('intro-on');
+        document.body.appendChild(intro);
+        return new Promise(resolve => {
+            let closed = false;
+            const onKey = (e) => { if (e.key === 'Escape') close(); };
+            function close() {
+                if (closed) return;
+                closed = true;
+                removeEventListener('keydown', onKey);
+                intro.classList.add('is-out');
+                document.documentElement.classList.remove('intro-on');
+                setTimeout(() => intro.remove(), 500);
+                resolve();
+            }
+            intro.addEventListener('click', close);
+            addEventListener('keydown', onKey);
+            setTimeout(close, 2300);
+        });
+    })();
+
     // 2. Cargo que rota en el hero (sale más rápido de lo que entra)
     const rotatorWord = document.querySelector('.hero__rotator-word');
     const roles = ['AI Product Designer', 'UX/UI Specialist', 'Design Systems', 'Human-in-the-Loop UX'];
@@ -591,8 +657,8 @@ if (!prefersReducedMotion) {
                 rotatorWord.classList.add('is-below');
                 void rotatorWord.offsetWidth; // fija la posición inicial antes de entrar
                 rotatorWord.classList.remove('is-below');
-            }, 280);
-        }, 2800);
+            }, 360);
+        }, 3400);
     }
 
     // 4. Lienzo vivo: Patricio y la IA arman el hero (Human-in-the-Loop)
@@ -654,6 +720,7 @@ if (!prefersReducedMotion) {
         const title = document.querySelector('.hero__title');
         const role = document.querySelector('.hero__role');
         if (!hero || !title || !role || !hero.animate) { startRotator(); return; }
+        await introDone;
         const t = canvasText[currentLang] || canvasText.es;
 
         const layer = document.createElement('div');
@@ -745,6 +812,161 @@ if (!prefersReducedMotion) {
         }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
         cleanup.observe(section);
     });
+
+    // ===== MOTION V3 (dic 2026): títulos, cifras, Design Thinking, dispositivos, botones y fondo vivo =====
+
+    // 7. Títulos que se revelan palabra por palabra, línea a línea
+    const titleSel = '.section-heading__title, .about-me__title, .contact-form__title';
+    const titleObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            obs.unobserve(entry.target);
+            entry.target.querySelectorAll(titleSel).forEach(el => {
+                const orig = el.textContent.trim();
+                const words = orig.split(/\s+/);
+                el.innerHTML = words.map((w, i) => `<span class="w"><span style="--wi:${i}">${escapeHtml(w)}</span></span>`).join(' ');
+                el.classList.add('title-split');
+                requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('is-in')));
+                // Al terminar vuelve a ser texto simple, para que el cambio de idioma siga funcionando
+                setTimeout(() => {
+                    if (el.querySelector('.w')) el.textContent = orig;
+                    el.classList.remove('title-split', 'is-in');
+                }, 1000 + words.length * 70);
+            });
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(section => {
+        if (section.querySelector(titleSel)) titleObserver.observe(section);
+    });
+
+    // 8. Cifras que cuentan desde 0 al aparecer
+    const countObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            obs.unobserve(entry.target);
+            const el = entry.target;
+            const target = parseInt(el.dataset.count, 10) || 0;
+            const t0 = performance.now();
+            const dur = 1300;
+            const tick = (now) => {
+                const k = Math.min(1, (now - t0) / dur);
+                el.textContent = String(Math.round(target * (1 - Math.pow(1 - k, 3))));
+                if (k < 1) requestAnimationFrame(tick);
+            };
+            el.textContent = '0';
+            requestAnimationFrame(tick);
+        });
+    }, { threshold: 0.6 });
+    document.querySelectorAll('[data-count]').forEach(el => countObserver.observe(el));
+
+    // 9. Design Thinking: la línea y las etapas se arman al bajar (y se desarman al subir)
+    const dt = document.querySelector('.dt');
+    if (dt) {
+        const steps = Array.from(dt.querySelectorAll('.dt-step'));
+        let dtTicking = false;
+        const dtUpdate = () => {
+            dtTicking = false;
+            const r = dt.getBoundingClientRect();
+            const vh = window.innerHeight;
+            const p = Math.min(1, Math.max(0, (vh * 0.8 - r.top) / (r.height + vh * 0.3)));
+            dt.style.setProperty('--p', p.toFixed(3));
+            steps.forEach((s, i) => s.classList.toggle('is-on', p >= (i / (steps.length - 1)) * 0.94 + 0.03));
+        };
+        const dtOnScroll = () => { if (!dtTicking) { dtTicking = true; requestAnimationFrame(dtUpdate); } };
+        dt.classList.add('is-live');
+        addEventListener('scroll', dtOnScroll, { passive: true });
+        addEventListener('resize', dtOnScroll);
+        dtUpdate();
+    }
+
+    // 10. Portadas vivas: la pantalla del caso se desliza dentro de un celular o un notebook
+    const devices = {
+        '8brains': { kind: 'laptop', shots: ['inicio', 'proyectos', 'mapa'] },
+        'nonna-ia': { kind: 'phone', ar: '731 / 1582', shots: ['1-inicio', '2-escuchando', '4-receta'] },
+        'dressup': { kind: 'phone', ar: '636 / 1422', shots: ['2-elegir', '3-reserva', '6-chat'] },
+        'coyote-bags': { kind: 'laptop', shots: ['inicio', 'tienda', 'detalle'] },
+        'sr-compost': { kind: 'phone', ar: '749 / 1620', shots: ['m1-home', 'm2-productos', 'm3-compra'] },
+        'tech-future': { kind: 'laptop', shots: ['alta-escritorio'] }
+    };
+    const liveBoxes = [];
+    document.querySelectorAll('.project-card__image-container--case').forEach(box => {
+        const key = box.dataset.case;
+        const d = devices[key];
+        if (!d) return;
+        const dev = document.createElement('div');
+        dev.className = `device device--${d.kind}`;
+        dev.setAttribute('aria-hidden', 'true');
+        if (d.ar) dev.style.setProperty('--ar', d.ar);
+        dev.innerHTML = `<div class="device__screen"><div class="device__track">${d.shots.map(s => `<img alt="" decoding="async" data-src="casos/${key}/img/${s}.webp">`).join('')}</div></div>`;
+        box.insertBefore(dev, box.querySelector('.project-card__overlay'));
+        box.classList.add('has-device');
+        const screen = dev.querySelector('.device__screen');
+        let woken = false;
+        const wake = () => {
+            if (!woken) {
+                woken = true;
+                dev.querySelectorAll('img[data-src]').forEach(img => { img.src = img.dataset.src; img.removeAttribute('data-src'); });
+            }
+            dev.style.setProperty('--sh', `${screen.clientHeight}px`);
+        };
+        const on = () => { wake(); box.classList.add('is-live'); };
+        const off = () => box.classList.remove('is-live');
+        const card = box.closest('.project-card') || box;
+        card.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') on(); });
+        card.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') off(); });
+        card.addEventListener('focusin', on);
+        card.addEventListener('focusout', (e) => { if (!card.contains(e.relatedTarget)) off(); });
+        liveBoxes.push({ box, on, off, wake });
+    });
+    addEventListener('resize', () => liveBoxes.forEach(b => { if (b.box.classList.contains('is-live')) b.wake(); }));
+    if (window.matchMedia('(hover: none)').matches && liveBoxes.length) {
+        // En celular el dispositivo aparece solo cuando la tarjeta está a la vista
+        const touchObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                const item = liveBoxes.find(b => b.box === entry.target);
+                if (item) (entry.isIntersecting ? item.on : item.off)();
+            });
+        }, { threshold: 0.65 });
+        liveBoxes.forEach(b => touchObserver.observe(b.box));
+    }
+
+    // 11. Botones: la flecha avanza (rebote y brillo van en CSS)
+    const arrowDir = { '↓': 'down', '↗': 'up', '→': 'right' };
+    const wrapArrows = (root) => {
+        (root || document).querySelectorAll('.hero__btn span, .news-card__btn, .contact-form__btn').forEach(el => {
+            if (el.querySelector('.btn-arrow') || el.children.length) return;
+            const m = el.textContent.match(/^(.*?)\s*([↓↗→])\s*$/);
+            if (!m) return;
+            el.innerHTML = `${escapeHtml(m[1])} <span class="btn-arrow" data-dir="${arrowDir[m[2]]}" aria-hidden="true">${m[2]}</span>`;
+        });
+    };
+    window.pbeWrapArrows = wrapArrows;
+    wrapArrows();
+    document.addEventListener('langchange', () => wrapArrows());
+
+    // 12. Fondo del inicio que responde al mouse o al dedo
+    const heroEl = document.querySelector('.hero');
+    if (heroEl) {
+        let mx = -999, my = -999, litFrame = null, litTimer = null;
+        const paint = () => {
+            litFrame = null;
+            heroEl.style.setProperty('--mx', `${mx}px`);
+            heroEl.style.setProperty('--my', `${my}px`);
+        };
+        const moveTo = (x, y) => {
+            const r = heroEl.getBoundingClientRect();
+            mx = x - r.left;
+            my = y - r.top;
+            heroEl.classList.add('is-lit');
+            if (!litFrame) litFrame = requestAnimationFrame(paint);
+        };
+        heroEl.addEventListener('pointermove', (e) => moveTo(e.clientX, e.clientY));
+        heroEl.addEventListener('pointerdown', (e) => moveTo(e.clientX, e.clientY));
+        heroEl.addEventListener('touchmove', (e) => { const t = e.touches[0]; if (t) moveTo(t.clientX, t.clientY); }, { passive: true });
+        const dim = () => { clearTimeout(litTimer); litTimer = setTimeout(() => heroEl.classList.remove('is-lit'), 600); };
+        heroEl.addEventListener('pointerleave', dim);
+        heroEl.addEventListener('touchend', dim, { passive: true });
+    }
 }
 
 // ===== ANIMACIONES DE SCROLL (Intersection Observer) =====
@@ -793,6 +1015,7 @@ function renderPulse(items) {
                 </div>
             </article>`;
     }).join('');
+    if (window.pbeWrapArrows) window.pbeWrapArrows(newsGrid);
 }
 
 function fetchWeeklyPulse() {
