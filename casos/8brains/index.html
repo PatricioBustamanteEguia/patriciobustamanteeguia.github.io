@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8Brains</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F6FA;--ink:#0F1220;--soft:#555B6E;--card:#FFFFFF;--line:#E3E5EC;--night:#0B0E1A;--lime:#C6F432;--blue:#3F45E6;--blue-ink:#2E33C9;--tint:#EEF0FF;--red:#C2362F}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--blue-ink);text-underline-offset:3px}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.1;margin:0;letter-spacing:-0.015em}
+h1,h2{font-family:"Space Grotesk",Inter,system-ui,sans-serif}
+h1{font-size:clamp(46px,6.6vw,78px);font-weight:700}
+h2{font-size:clamp(28px,3.4vw,42px);font-weight:700;margin-bottom:14px}
+h3{font-size:19px;font-weight:700;margin-bottom:6px}
+p{margin:0 0 12px;max-width:70ch}
+.lead{font-size:clamp(18px,1.6vw,21px);line-height:1.5}
+.step{display:inline-block;font-weight:700;color:var(--blue-ink);margin-bottom:10px;font-size:13.5px;letter-spacing:.06em;text-transform:uppercase}
+.muted{color:var(--soft)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.tint{background:var(--tint);border-radius:18px;padding:22px}
+.alt{background:#ECEEF5}
+.alt .card{background:var(--card)}
+
+/* hero */
+.hero{background:radial-gradient(60% 80% at 85% 0%,#2A31C9 0%,rgba(42,49,201,0) 70%),radial-gradient(50% 60% at 0% 100%,#3E6B12 0%,rgba(62,107,18,0) 70%),var(--night);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{color:#E6E8F2}
+.brand{display:inline-flex;align-items:center;gap:8px;color:var(--lime);font-weight:700;font-size:17px;margin-bottom:14px}
+.who{font-weight:600;opacity:.9;margin-bottom:12px;font-size:15px}
+.sub{font-family:"Space Grotesk",Inter,sans-serif;font-size:clamp(21px,2.2vw,27px);font-weight:600;margin:10px 0 18px;color:#fff;line-height:1.25}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.22)}
+.facts b{display:block;font-size:13px;font-weight:600;color:var(--lime)}
+.facts span{font-size:15px;color:#E6E8F2}
+.hero figure{margin:0}
+.hero figure img{border-radius:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.12)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.facts{grid-template-columns:1fr}}
+
+.honest{background:#FFF6D6;border-radius:16px;padding:16px 20px}
+.honest p{margin:0;max-width:none}
+
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line);white-space:nowrap}
+nav.scroll a{flex:none;padding:9px 14px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--tint)}
+nav.scroll a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+
+.num{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin:18px 0 0}
+.num div{background:var(--night);color:#fff;border-radius:16px;padding:18px}
+.num b{display:block;font-family:"Space Grotesk",Inter,sans-serif;font-size:36px;font-weight:700;line-height:1;color:var(--lime)}
+.num span{font-size:14.5px;color:#D5D8E5;display:block;margin-top:8px}
+
+.fig{margin:0}
+.fig img{border-radius:12px;border:1px solid var(--line);background:#fff;box-shadow:0 14px 30px -18px rgba(15,18,32,.35)}
+.fig a{display:block}
+.cap{font-size:14px;color:var(--soft);margin-top:10px}
+.src{font-size:14px;color:var(--soft);margin:10px 0 0}
+.pages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:700px){.pages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15.5px;background:var(--card);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:13.5px;background:#FAFBFD}
+tr:last-child td{border-bottom:0}
+td b{font-weight:600}
+
+ul.tight{margin:6px 0 0;padding-left:20px}ul.tight li{margin-bottom:6px;max-width:68ch}
+ol.learn{counter-reset:l;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+ol.learn li{counter-increment:l;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px}
+ol.learn li::before{content:counter(l);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--lime);color:var(--night);font-weight:700;margin-bottom:10px}
+ol.learn b{display:block;margin-bottom:4px}
+
+.chain{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin-top:16px}
+.chain div{flex:1 1 180px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.chain b{display:block}
+.chain small{color:var(--soft);font-size:14px}
+.chain .on{background:var(--night);color:#fff;border-color:var(--night)}
+.chain .on small{color:#D5D8E5}
+
+blockquote{margin:0;border-left:4px solid var(--lime);background:var(--night);color:#fff;border-radius:0 14px 14px 0;padding:18px 20px;font-size:18px;font-weight:500}
+blockquote p{margin:0}
+
+footer{background:var(--night);color:#E6E8F2}
+footer h2{color:#fff}
+footer p{max-width:none}
+ol.refs{padding-left:20px;margin:0}ol.refs li{margin-bottom:10px;max-width:90ch}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:600px){
+  table{font-size:14px}
+  .stack thead{display:none}
+  .stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+  .stack tr:last-child{border-bottom:0}
+  .stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:calc(8em + 14px)}
+  .stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--soft);font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero band">
+  <div class="wrap">
+    <div>
+      <p class="who">Caso de estudio · Patricio Bustamante Eguía · AI Product Designer y UX/UI</p>
+      <span class="brand" aria-hidden="true">∞ 8Brains</span>
+      <h1>8Brains</h1>
+      <p class="sub">De un disco dañado a un SaaS de IA para diseñadores UX/UI</p>
+      <p class="lead">8Brains toma el briefing de un proyecto de diseño y lo convierte en investigación UX, arquitectura de información, design system con wireframes y un dossier en PDF para presentar. El diseñador revisa y aprueba cada paso. Es todo lo que va antes de abrir Figma.</p>
+      <div class="facts">
+        <div><b>Mi rol</b><span>Product designer y dueño del producto: alcance, flujo, experiencia y criterio de diseño</span></div>
+        <div><b>Para quién</b><span>Diseñadores UX/UI freelance y agencias pequeñas</span></div>
+        <div><b>Entregable</b><span>App web en desarrollo, de la versión 1.1 a la 1.3</span></div>
+        <div><b>Fecha y estado</b><span>17 al 23 de diciembre de 2026 · en desarrollo, aún privada</span></div>
+      </div>
+    </div>
+    <figure class="fig">
+      <img src="img/inicio.webp" alt="Inicio de 8Brains versión 1.2: menú lateral oscuro, el caso en curso RitmoHíbrido con 3 de 4 pasos aprobados y las etapas del caso" width="1536" height="695">
+    </figure>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Secciones">
+  <a href="#contexto">Contexto</a>
+  <a href="#problema">Problema</a>
+  <a href="#investigacion">Investigación</a>
+  <a href="#definicion">Definición</a>
+  <a href="#v11">Versión 1.1</a>
+  <a href="#pruebas">Pruebas</a>
+  <a href="#iteraciones">Iteraciones</a>
+  <a href="#v12">Versión 1.2</a>
+  <a href="#v13">Versión 1.3</a>
+  <a href="#resultados">Resultados</a>
+  <a href="#aprendizajes">Aprendizajes</a>
+</nav>
+
+<main>
+
+<section class="band">
+  <div class="wrap">
+    <div class="honest"><p><b>Antes de leer:</b> es un proyecto propio que sigue en desarrollo. La app todavía es privada mientras la pulo, así que lo muestro con capturas reales de cada versión. Aún no la prueban otras personas: todos los casos de prueba los corrí yo, en rubros distintos.</p></div>
+    <h2 style="margin-top:32px">En una página</h2>
+    <div class="grid3">
+      <div class="card"><h3>El producto</h3><p>Una app que acompaña al diseñador desde el briefing hasta un dossier listo para presentar al cliente, con cada decisión explicada.</p></div>
+      <div class="card"><h3>El reto</h3><p>La primera versión se perdió por un disco dañado y nunca quedó terminada. Había que reconstruirla desde cero y dejar algo que se pudiera mostrar.</p></div>
+      <div class="card"><h3>Mi rol</h3><p>Definí el alcance, el flujo, la experiencia y el criterio de diseño, probé cada entrega con casos reales y aprobé cada paso.</p></div>
+    </div>
+    <div class="num">
+      <div><b>13</b><span>casos de prueba en salud, moda, finanzas, trabajo y educación</span></div>
+      <div><b>3</b><span>versiones publicadas en 7 días</span></div>
+      <div><b>9 de 9</b><span>combinaciones de color que cumplen AA en el caso ReViste</span></div>
+      <div><b>25</b><span>páginas en el dossier de DressUp, con arquitectura y 9 pantallas</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="contexto">
+  <div class="wrap grid2">
+    <div>
+      <span class="step">01 · Contexto</span>
+      <h2>La idea venía de antes</h2>
+      <p>8Brains nació en mayo de 2026 como UX 8Bits, un equipo de especialistas de IA para preparar proyectos de diseño, y se presentó al USAII Global AI Hackathon.</p>
+      <p>La propuesta para el diseñador: recibir un reporte de nivel senior que puede ofrecer a su cliente como consultoría inicial, o usar como plano antes de diseñar.</p>
+    </div>
+    <div class="card">
+      <h3>Lo que pasó</h3>
+      <p>El disco donde estaba el código se dañó. Lo único que quedó fue una bitácora del proyecto en Drive y un cuaderno de NotebookLM con 14 fuentes.</p>
+      <p style="font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;color:var(--red);margin:6px 0 0">0 líneas de código recuperadas</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="problema">
+  <div class="wrap">
+    <span class="step">02 · El problema</span>
+    <h2>Por qué la primera versión no alcanzaba para mostrarse</h2>
+    <p>Leer la bitácora mostró que el problema no era solo el disco: la versión original tenía fallas de fondo que había que evitar al reconstruir.</p>
+    <div class="tw" style="margin-top:16px">
+      <table class="stack">
+        <thead><tr><th>Lo que registró la bitácora</th><th>Qué causaba</th><th>Qué decidí hacer distinto</th></tr></thead>
+        <tbody>
+          <tr><td>Muchas partes a la vez y ninguna terminada de punta a punta</td><td>Nada se podía mostrar completo</td><td>Empezar solo con lo esencial y sumar el resto de a una parte</td></tr>
+          <tr><td>Respuestas que llegaban incompletas</td><td>Datos perdidos y un PDF que se rompía</td><td>Revisar cada entrega antes de mostrarla</td></tr>
+          <tr><td>Texto de relleno, como "¡Claro! Aquí tienes…"</td><td>El reporte final se veía hecho por un chat</td><td>Un tono profesional en todo lo que ve el cliente</td></tr>
+          <tr><td>Código solo en un disco local</td><td>Se perdió todo</td><td>Repositorio en la nube desde el primer día</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src">Fuente: bitácora del proyecto, 4 de mayo de 2026, y las fuentes del cuaderno de NotebookLM.</p>
+  </div>
+</section>
+
+<section class="band alt" id="investigacion">
+  <div class="wrap">
+    <span class="step">03 · Investigación</span>
+    <h2>Rescatar lo que quedaba</h2>
+    <div class="grid2">
+      <div>
+        <p>Antes de diseñar nada leí completo el cuaderno de NotebookLM: 14 fuentes entre especificaciones, bitácoras, conversaciones y papers.</p>
+        <ul class="tight">
+          <li>No había código, solo lo que se dijo haber hecho. Partía de cero, pero con un buen plano.</li>
+          <li>El flujo original ya tenía la idea clave: el diseñador revisa y aprueba cada resultado antes de seguir.</li>
+          <li>Una parte generaba código, algo que un diseñador no necesita antes de Figma. Quedó fuera.</li>
+        </ul>
+      </div>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Fuentes revisadas</th><th>Cantidad</th></tr></thead>
+          <tbody>
+            <tr><td>Especificación, bitácoras y diccionario del proyecto</td><td>9</td></tr>
+            <tr><td>Papers sobre razonamiento con IA</td><td>3</td></tr>
+            <tr><td>Agentes y hackathons</td><td>2</td></tr>
+            <tr><td>Notas sueltas del panel</td><td>6</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h2 style="margin-top:48px">¿Alguien ya lo hace?</h2>
+    <p>Revisé herramientas de diseño con IA para ver dónde podía ganar 8Brains y dónde no.</p>
+    <div class="tw" style="margin-top:14px">
+      <table class="stack">
+        <thead><tr><th>Herramienta</th><th>Qué hace bien</th><th>Qué le falta frente a 8Brains</th></tr></thead>
+        <tbody>
+          <tr><td><b>Google Stitch</b></td><td>Pantallas de alta fidelidad, gratis</td><td>No investiga ni justifica las decisiones</td></tr>
+          <tr><td><b>Figma Make / Claude Design</b></td><td>Prototipos rápidos dentro de su herramienta</td><td>Parten del diseño, no del problema</td></tr>
+          <tr><td><b>Design Genie</b></td><td>Investigación, personas y prototipos</td><td>No arma un documento para aprobar</td></tr>
+          <tr><td><b>UXMagic</b></td><td>Flujos, wireframes y tokens desde un documento</td><td>Parte de un PRD ya escrito</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid2" style="margin-top:20px">
+      <div class="card"><h3>Oportunidad</h3><p>Ningún producto revisado cubría el camino completo: briefing, investigación, design system y wireframes, y un documento para aprobar. Ese es el espacio de 8Brains: el porqué antes del diseño.</p></div>
+      <div class="card"><h3>Riesgo</h3><p>Stitch y Figma Make hacen mejores pantallas. Si suman investigación, la diferencia se diluye. Por eso 8Brains exporta lo que diseña para seguir en esas herramientas, en vez de competir con ellas.</p></div>
+    </div>
+    <p class="src">Fuente: análisis de competencia y FODA, 20 de diciembre de 2026.</p>
+  </div>
+</section>
+
+<section class="band" id="definicion">
+  <div class="wrap">
+    <span class="step">04 · Definición</span>
+    <h2>Las decisiones, y por qué</h2>
+    <p>Validé cada decisión grande en conversación antes de construir. Así no hubo que rehacer pantallas por un cambio de alcance.</p>
+    <div class="tw" style="margin-top:14px">
+      <table class="stack">
+        <thead><tr><th>Decisión</th><th>Alternativa descartada</th><th>Por qué</th></tr></thead>
+        <tbody>
+          <tr><td><b>Empezar con investigación, design system y revisión final</b></td><td>Todo lo de la versión original</td><td>Pocas partes terminadas valen más que muchas a medias. El resto se ve en pantalla como "próximamente" y se suma de a una.</td></tr>
+          <tr><td><b>Una pantalla con pasos (1.1)</b></td><td>Dashboard con barra lateral</td><td>El flujo es en orden y, con un solo proyecto, el menú quedaba vacío. El dashboard quedó para cuando hubiera varios proyectos.</td></tr>
+          <tr><td><b>Briefing de 4 campos</b></td><td>Los 6 campos originales</td><td>Menos fricción para empezar; competidores y objetivo podían esperar.</td></tr>
+          <tr><td><b>Aprobar en cada paso</b></td><td>Correr todo de una vez</td><td>El diseñador decide. Es lo que lo separa de un chat cualquiera.</td></tr>
+          <tr><td><b>Mostrar el avance en vivo</b></td><td>Una barra de carga</td><td>La espera pasa del minuto. Ver qué está pasando da confianza.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="v11">
+  <div class="wrap">
+    <span class="step">05 · Solución · Versión 1.1</span>
+    <h2>Una pantalla con 4 pasos</h2>
+    <p>Del 17 al 19 de diciembre. Arriba, las etapas del proyecto; debajo, el paso a paso: briefing, investigación UX, design system con wireframes y dossier.</p>
+    <figure class="fig" style="margin-top:16px">
+      <a href="img/briefing.webp"><img src="img/briefing.webp" alt="Paso 1 de 4: briefing del proyecto ReViste con nombre, público objetivo y tipo de producto" width="1600" height="747" loading="lazy"></a>
+      <figcaption class="cap">Paso 1: el briefing de 4 campos más la plataforma. Caso ReViste, ropa de segunda mano.</figcaption>
+    </figure>
+
+    <div class="grid2" style="margin-top:40px">
+      <div>
+        <h3>El design system y las pantallas</h3>
+        <p>El paso de diseño entrega colores por rol con su porqué, contraste medido, tipografía, componentes con sus estados y wireframes por plataforma. En ReViste, las 9 combinaciones de color cumplen AA.</p>
+        <p>Cada resultado se puede editar antes de aprobarlo o volver a pedir.</p>
+        <figure class="fig" style="margin-top:14px">
+          <a href="img/componentes.webp"><img src="img/componentes.webp" alt="Componentes con sus estados: botón principal normal, presionado, deshabilitado y cargando, y campo de correo con error" width="1227" height="721" loading="lazy"></a>
+          <figcaption class="cap">Componentes con sus estados.</figcaption>
+        </figure>
+      </div>
+      <figure class="fig">
+        <a href="img/wireframes-11.webp"><img src="img/wireframes-11.webp" alt="Wireframes de celular de ReViste con las decisiones de diseño numeradas" width="1455" height="1042" loading="lazy"></a>
+        <figcaption class="cap">Wireframes de celular con las decisiones numeradas.</figcaption>
+      </figure>
+    </div>
+
+    <h3 style="margin-top:40px">El dossier para presentar</h3>
+    <p>La revisión final comprueba que todo calce con el briefing y arma el PDF. En ReViste concluyó "Coherente con ajustes": faltaban las versiones de escritorio de publicar y pagar.</p>
+    <div class="pages" style="margin-top:14px">
+      <figure class="fig"><a href="img/dossier-1.webp"><img src="img/dossier-1.webp" alt="Portada del dossier con el briefing y el veredicto" width="910" height="1287" loading="lazy"></a><figcaption class="cap">Portada con briefing y veredicto.</figcaption></figure>
+      <figure class="fig"><a href="img/dossier-2.webp"><img src="img/dossier-2.webp" alt="Página de hallazgos del dossier, cada uno marcado como dato del briefing o hipótesis" width="910" height="1287" loading="lazy"></a><figcaption class="cap">Hallazgos: dato del briefing o hipótesis.</figcaption></figure>
+      <figure class="fig"><a href="img/dossier-3.webp"><img src="img/dossier-3.webp" alt="Página del sistema visual y el contraste medido" width="910" height="1287" loading="lazy"></a><figcaption class="cap">Sistema visual y contraste.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="pruebas">
+  <div class="wrap">
+    <span class="step">06 · Pruebas</span>
+    <h2>Probar con casos reales de rubros distintos</h2>
+    <p>Los datos de ejemplo escondían problemas. Cada caso nuevo, en otro rubro, mostró uno distinto.</p>
+    <div class="tw" style="margin-top:14px">
+      <table class="stack">
+        <thead><tr><th>Caso</th><th>Rubro</th><th>Qué reveló</th></tr></thead>
+        <tbody>
+          <tr><td><b>Agenda Consultorio</b></td><td>Salud pública</td><td>La investigación cuestionaba el briefing, pero luego el diseño borraba lo que el briefing pedía.</td></tr>
+          <tr><td><b>NómadeCare</b></td><td>Salud para nómadas digitales</td><td>Textos del caso anterior se colaban en otro proyecto.</td></tr>
+          <tr><td><b>ReViste</b></td><td>Ropa de segunda mano</td><td>Flujo completo de punta a punta; faltaban las pantallas de escritorio.</td></tr>
+          <tr><td><b>DressUp</b></td><td>Arriendo de vestidos, mi proyecto del bootcamp</td><td>Con mi propio design system, los colores de mi marca cambiaban.</td></tr>
+          <tr><td><b>Cuadra</b></td><td>Cobranza para pymes</td><td>Sin colores dados, todo salía azul con letra Inter: el look de siempre.</td></tr>
+          <tr><td><b>Toma a Tiempo</b></td><td>Remedios para adultos mayores</td><td>Un caso móvil desde cero, sin colores ni letra.</td></tr>
+          <tr><td><b>RitmoHíbrido</b></td><td>Trabajo híbrido</td><td>Caso completo publicado en la versión 1.2.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="iteraciones">
+  <div class="wrap">
+    <span class="step">07 · Iteraciones</span>
+    <h2>Lo que falló y cómo se arregló</h2>
+    <p>Cada falla tuvo su causa encontrada antes de arreglarla.</p>
+    <div class="tw" style="margin-top:14px">
+      <table class="stack">
+        <thead><tr><th>Problema</th><th>Causa</th><th>Arreglo</th></tr></thead>
+        <tbody>
+          <tr><td><b>Textos de otro caso</b></td><td>Ejemplos de un caso quedaron fijos en el diseño</td><td>Cada caso parte de cero</td></tr>
+          <tr><td><b>Todo salía para celular</b></td><td>Faltaba saber la plataforma</td><td>Campo Plataforma en el briefing</td></tr>
+          <tr><td><b>Casos que no quedaban guardados</b></td><td>Solo vivían en el navegador</td><td>Proyectos guardados en la cuenta</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 style="margin-top:48px">De wireframes genéricos a diseño con criterio</h2>
+    <blockquote><p>Mi feedback fue directo: "se ve horrible".</p></blockquote>
+    <p style="margin-top:14px">Usé mi caso DressUp de Behance como vara de calidad y pedí que todos los proyectos cobren vida, no solo ese. Lo que cambió: una dirección visual propia para cada caso y wireframes con la identidad del proyecto.</p>
+    <figure class="fig" style="margin-top:16px">
+      <a href="img/dressup-antes-despues.webp"><img src="img/dressup-antes-despues.webp" alt="DressUp antes, con cajas grises, y después, con imágenes del rubro, una protagonista por pantalla, tallas y precio" width="1600" height="727" loading="lazy"></a>
+      <figcaption class="cap">DressUp, antes y después, con los mismos datos.</figcaption>
+    </figure>
+
+    <div class="grid2" style="margin-top:40px">
+      <div>
+        <h3>Un diseño propio para cada rubro</h3>
+        <p>En Cuadra, cobranza para pymes y sin colores dados, ya no salió azul con Inter: cifras con jerarquía y un gráfico en vez de una caja con una X.</p>
+      </div>
+      <figure class="fig">
+        <a href="img/cuadra-antes-despues.webp"><img src="img/cuadra-antes-despues.webp" alt="Cuadra antes y después con los mismos datos: de cajas vacías a un tablero con cifras y gráfico" width="1600" height="530" loading="lazy"></a>
+        <figcaption class="cap">Cuadra, antes y después.</figcaption>
+      </figure>
+    </div>
+
+    <h3 style="margin-top:40px">Respetar la marca del diseñador</h3>
+    <p>Cuando el briefing trae su propia identidad, 8Brains la toma como base. Probé con mi design system de DressUp: los colores de marca quedan exactos y marcados "de marca".</p>
+    <div class="grid2" style="margin-top:14px">
+      <figure class="fig"><a href="img/paleta-dressup.webp"><img src="img/paleta-dressup.webp" alt="Paleta de colores de DressUp usada como insumo" width="1326" height="840" loading="lazy"></a><figcaption class="cap">Mi paleta de DressUp, el insumo.</figcaption></figure>
+      <figure class="fig"><a href="img/tipografia-dressup.webp"><img src="img/tipografia-dressup.webp" alt="Tipografía Bodoni Moda y Outfit, y botones píldora de DressUp" width="1580" height="586" loading="lazy"></a><figcaption class="cap">Mi tipografía y mis botones píldora.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="v12">
+  <div class="wrap">
+    <span class="step">08 · Rediseño · Versión 1.2</span>
+    <h2>Por qué pasar de pasos a dashboard</h2>
+    <div class="grid2">
+      <div>
+        <p>El 17 de diciembre elegí pasos porque había un solo proyecto. El 21, con varios proyectos guardados por persona, ya no alcanzaba.</p>
+        <blockquote><p>"Necesito y quiero que el SaaS de 8Brains sea tipo dashboard, no genérico, con tutorial de uso."</p></blockquote>
+      </div>
+      <div class="card">
+        <h3>Qué cambió</h3>
+        <ul class="tight">
+          <li>Menú lateral con el inicio, el caso en curso, los proyectos y las notas de cada caso.</li>
+          <li>Inicio tipo bento: el caso en curso y sus etapas de un vistazo.</li>
+          <li>Proyectos guardados en la cuenta, cada uno con su paso a paso y su PDF.</li>
+          <li>Tutorial de 8 pasos la primera vez, que se puede saltar y volver a abrir.</li>
+          <li>Design system propio: tinta oscura con lima, un color por etapa, foco visible y movimiento reducido.</li>
+        </ul>
+        <p class="src">Se hizo en una vista previa aparte y se publicó el 22 de diciembre, después de probarlo con mi cuenta.</p>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:32px">
+      <figure class="fig"><a href="img/tutorial.webp"><img src="img/tutorial.webp" alt="Tutorial de primer uso, paso 1 de 8, sobre el inicio" width="1536" height="695" loading="lazy"></a><figcaption class="cap">Un tutorial de 8 pasos cortos para el primer uso. Se salta con Esc y se vuelve a abrir desde el menú.</figcaption></figure>
+      <figure class="fig"><a href="img/proyectos.webp"><img src="img/proyectos.webp" alt="Pantalla Proyectos con el avance de cada caso y los botones Abrir y Descargar avance PDF" width="1536" height="695" loading="lazy"></a><figcaption class="cap">Proyectos guardados en la cuenta: resolvió un problema que reporté, "no quedan guardados los casos".</figcaption></figure>
+    </div>
+
+    <h3 style="margin-top:40px">El diseño en la 1.2</h3>
+    <p>DressUp con la dirección "Elegancia Confiable", y Cuadra, un rubro opuesto a la moda, en escritorio y sin colores dados.</p>
+    <div class="grid3" style="margin-top:14px">
+      <figure class="fig"><a href="img/dressup-12-a.webp"><img src="img/dressup-12-a.webp" alt="DressUp: buscar vestidos y detalle del vestido con la identidad de la marca" width="810" height="695" loading="lazy"></a><figcaption class="cap">DressUp: buscar y detalle del vestido.</figcaption></figure>
+      <figure class="fig"><a href="img/dressup-12-b.webp"><img src="img/dressup-12-b.webp" alt="DressUp: arriendo con depósito y seguro" width="810" height="695" loading="lazy"></a><figcaption class="cap">Arriendo con depósito y seguro, como pedí en las notas del caso.</figcaption></figure>
+      <figure class="fig"><a href="img/cuadra-escritorio.webp"><img src="img/cuadra-escritorio.webp" alt="Cuadra en escritorio: resumen de salud financiera de la empresa" width="810" height="639" loading="lazy"></a><figcaption class="cap">Cuadra: "Bento Financiero Chile", 12 columnas en escritorio.</figcaption></figure>
+    </div>
+
+    <h3 style="margin-top:40px">Versión 1.1 frente a 1.2</h3>
+    <div class="tw" style="margin-top:10px">
+      <table class="stack">
+        <thead><tr><th></th><th>1.1 · pasos</th><th>1.2 · dashboard</th></tr></thead>
+        <tbody>
+          <tr><td><b>Proyectos</b></td><td>Uno a la vez, en el navegador</td><td>Varios, guardados en la cuenta</td></tr>
+          <tr><td><b>Primer uso</b></td><td>Sin guía</td><td>Tutorial de 8 pasos</td></tr>
+          <tr><td><b>Wireframes</b></td><td>Cajas grises iguales para todos</td><td>Con la identidad de cada caso</td></tr>
+          <tr><td><b>PDF</b></td><td>6 páginas</td><td>Hasta 16, con índice y pantallas a tamaño completo</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="v13">
+  <div class="wrap">
+    <span class="step">09 · Versión 1.3</span>
+    <h2>Una etapa nueva: arquitectura de información</h2>
+    <p>El diseño dibujaba pantallas sin un mapa: cada caso inventaba qué pantallas había y se saltaba otras. Faltaba el paso que un equipo de UX nunca se salta: decidir la estructura antes del diseño.</p>
+    <div class="chain">
+      <div><b>Investigación</b><small>Qué problema y para quién</small></div>
+      <div class="on"><b>Arquitectura</b><small>Qué pantallas y en qué orden</small></div>
+      <div><b>Diseño</b><small>Cómo se ven</small></div>
+      <div><b>Dossier</b><small>Revisión y PDF</small></div>
+    </div>
+    <div class="grid2" style="margin-top:24px">
+      <div class="card">
+        <h3>Qué entrega</h3>
+        <ul class="tight">
+          <li>Mapa del sitio con pantallas principales y secundarias, incluidas las de siempre, como iniciar sesión, ayuda y términos, o el porqué de las que no van.</li>
+          <li>Navegación: qué va en el menú y qué queda como acceso secundario.</li>
+          <li>2 o 3 flujos clave, paso a paso, con qué pasa si algo falla.</li>
+          <li>Contenido por pantalla, en orden de importancia, con su acción principal.</li>
+          <li>El ciclo completo del servicio, también lo que pasa después de pagar.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Por qué va antes del diseño</h3>
+        <p>Las pantallas se dibujan desde el mapa. Así ningún flujo queda sin pantalla y nada se inventa en el dibujo.</p>
+        <p>Si una pantalla queda sin boceto, el dossier la marca como "Sin boceto" a propósito, con su contenido en la arquitectura.</p>
+      </div>
+    </div>
+
+    <figure class="fig" style="margin-top:32px">
+      <a href="img/mapa.webp"><img src="img/mapa.webp" alt="Mapa del sitio de un caso de clases particulares: pantallas principales en color y secundarias con borde punteado" width="1536" height="695" loading="lazy"></a>
+      <figcaption class="cap">El mapa del sitio de un caso de clases particulares: principales en color y secundarias con borde punteado.</figcaption>
+    </figure>
+    <div class="grid2" style="margin-top:24px">
+      <figure class="fig"><a href="img/flujos.webp"><img src="img/flujos.webp" alt="Flujo del tutor para gestionar una cancelación y contenido por pantalla" width="1536" height="695" loading="lazy"></a><figcaption class="cap">Flujo del tutor: gestionar una cancelación sin perder ingresos, el dolor central del briefing.</figcaption></figure>
+      <figure class="fig"><a href="img/ciclo.webp"><img src="img/ciclo.webp" alt="Ciclo completo del servicio por persona, con cancelar, calificar y cobrar" width="1536" height="695" loading="lazy"></a><figcaption class="cap">El ciclo completo: cancelar, calificar y cobrar también tienen pantalla.</figcaption></figure>
+    </div>
+
+    <h2 style="margin-top:56px">Probar DressUp de punta a punta, en serio</h2>
+    <p>El 23 de diciembre pedí una prueba exigente con mi caso del bootcamp, desde cero: cada pantalla del mapa, depósito y seguro, mi design system y el PDF. Encontró 8 fallas. La regla fue arreglarlas para cualquier producto, no solo para DressUp.</p>
+    <div class="tw" style="margin-top:14px">
+      <table class="stack">
+        <thead><tr><th>Lo que falló</th><th>Arreglo general</th></tr></thead>
+        <tbody>
+          <tr><td>El diseño ignoraba mis letras, Bodoni y Outfit, y mis botones píldora</td><td>La marca del briefing manda sobre el estilo elegido</td></tr>
+          <tr><td>Faltaban el depósito, la confirmación y la dueña aceptando solicitudes</td><td>Cada flujo dibuja su entrada y su desenlace</td></tr>
+          <tr><td>Afirmaba leyes y el SERNAC sin fuente</td><td>Toda mención legal sin respaldo queda marcada para verificar</td></tr>
+          <tr><td>Pedía ser mayor de edad con un público desde los 15 años</td><td>Con menores, autorización de un adulto responsable</td></tr>
+          <tr><td>Parte del texto aparecía en inglés</td><td>Todo se muestra en español</td></tr>
+          <tr><td>Responsive sin pantalla de escritorio</td><td>Si falta un dispositivo, se agrega una pantalla</td></tr>
+          <tr><td>Texto blanco sobre lila: contraste de 2,2:1</td><td>El texto del botón cambia a un tono que se lee; el color de marca no se toca</td></tr>
+          <tr><td>Mapa con 16 pantallas principales y 8 niveles</td><td>Tope de 12 principales y 4 niveles</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:40px">DressUp después de los arreglos</h3>
+    <p>Pantalla propia de depósito y términos, autorización del apoderado, y la dueña acepta solicitudes y libera el depósito. Mis letras, mis botones píldora y contraste correcto. Los montos de ejemplo van marcados "(ej.)".</p>
+    <div class="grid2" style="margin-top:14px">
+      <figure class="fig"><a href="img/dressup-13-a.webp"><img src="img/dressup-13-a.webp" alt="DressUp: explorar vestidos y pantalla de depósito y términos" width="1536" height="695" loading="lazy"></a><figcaption class="cap">Explorar, y Depósito y términos.</figcaption></figure>
+      <figure class="fig"><a href="img/dressup-13-b.webp"><img src="img/dressup-13-b.webp" alt="DressUp: Mis vestidos y gestión de arriendos para aceptar solicitudes y liberar el depósito" width="1536" height="695" loading="lazy"></a><figcaption class="cap">Mis vestidos y Gestión de arriendos.</figcaption></figure>
+    </div>
+
+    <div class="grid2" style="margin-top:32px">
+      <div>
+        <h3>Otro rubro, de punta a punta</h3>
+        <p>Clases particulares para estudiantes de 14 a 18 años, sus apoderados y tutores. Sin colores dados, el diseño eligió una dirección propia y las 9 combinaciones cumplen AA. La revisión final dio "Coherente", con cada paso de cada flujo.</p>
+        <figure class="fig" style="margin-top:14px"><a href="img/clases.webp"><img src="img/clases.webp" alt="Caso de clases particulares: reservar clase y aprobación parental" width="1536" height="695" loading="lazy"></a><figcaption class="cap">Reservar clase y aprobación parental.</figcaption></figure>
+      </div>
+      <div>
+        <h3>El PDF ahora trae la arquitectura</h3>
+        <p>El dossier suma una sección de arquitectura de información con el mapa, los flujos y el contenido de cada pantalla.</p>
+        <figure class="fig" style="margin-top:14px"><a href="img/pdf-arquitectura.webp"><img src="img/pdf-arquitectura.webp" alt="Página del dossier en PDF con el mapa del sitio" width="816" height="695" loading="lazy"></a><figcaption class="cap">Mapa del sitio dentro del PDF.</figcaption></figure>
+      </div>
+    </div>
+
+    <h3 style="margin-top:40px">Lo que encontré al documentar, y su arreglo</h3>
+    <p>Al tomar las capturas para este caso aparecieron 7 fallas más. Las arreglé con la misma regla: para cualquier producto.</p>
+    <div class="grid2" style="margin-top:14px">
+      <div class="tw">
+        <table class="stack">
+          <thead><tr><th>Lo que encontré</th><th>Arreglo general</th></tr></thead>
+          <tbody>
+            <tr><td>La pregunta "¿Qué estuvo mal?" salía al elegir otra dirección</td><td>Solo pregunta al volver a pedir un resultado entregado</td></tr>
+            <tr><td>Webpay y Khipu aparecían sin venir del briefing</td><td>Un proveedor que nadie nombró queda como ejemplo por confirmar</td></tr>
+            <tr><td>Un "98% de respuesta" inventado</td><td>Los porcentajes sin fuente se marcan (ej.)</td></tr>
+            <tr><td>Colores "de marca" en un caso sin marca</td><td>Sin marca en el briefing, ningún color dice "de marca"</td></tr>
+            <tr><td>Falsa alarma cuando el ciclo terminaba en un reembolso</td><td>Devolver, reembolsar o calificar cuentan como cierre</td></tr>
+            <tr><td>El dossier decía "Wireframe 1/4/6"</td><td>Nombra las pantallas</td></tr>
+            <tr><td>En escritorio, la barra decía "Navegación" y la paginación salía como lista</td><td>Nombre del producto y paginación en fila</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="fig"><a href="img/dressup-escritorio.webp"><img src="img/dressup-escritorio.webp" alt="DressUp en escritorio después del arreglo, con el nombre del producto arriba y las páginas en fila" width="780" height="560" loading="lazy"></a><figcaption class="cap">DressUp en escritorio después del arreglo. Probado de punta a punta en un caso nuevo de feria libre.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="resultados">
+  <div class="wrap">
+    <span class="step">10 · Resultados</span>
+    <h2>Dónde quedó</h2>
+    <div class="num">
+      <div><b>1.3</b><span>publicada el 23 de diciembre de 2026, privada mientras la pulo</span></div>
+      <div><b>4</b><span>etapas de punta a punta, con aprobación en cada paso</span></div>
+      <div><b>25</b><span>páginas en el dossier de DressUp, con arquitectura y 9 pantallas</span></div>
+      <div><b>13</b><span>casos de prueba en 5 rubros</span></div>
+    </div>
+    <div class="grid2" style="margin-top:24px">
+      <div class="card">
+        <h3>Abierto por ahora</h3>
+        <ul class="tight">
+          <li>Los títulos salen en la letra del logo y no en la del texto.</li>
+          <li>Con un solo flujo corto, el diseño puede dibujar solo 4 pantallas: todas las del flujo, pero no el resto del mapa.</li>
+          <li>Las pruebas con otras personas, hasta que todo esté pulido.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Lo que viene</h3>
+        <ul class="tight">
+          <li>Un PDF para presentar a un lead UX o a un gerente.</li>
+          <li>Personas y journey map en la investigación.</li>
+          <li>Sumar el resto de las etapas, de a una.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="aprendizajes">
+  <div class="wrap">
+    <span class="step">11 · Aprendizajes</span>
+    <h2>Lo que me llevo</h2>
+    <ol class="learn">
+      <li><b>Recortar es diseñar.</b>Empezar solo con lo esencial fue lo que permitió mostrar algo terminado.</li>
+      <li><b>Validar antes de construir.</b>Cada decisión grande se conversó primero, y eso evitó rehacer.</li>
+      <li><b>Los casos reales mandan.</b>Cada rubro nuevo mostró un sesgo que los datos de ejemplo escondían.</li>
+      <li><b>La IA propone, la app verifica.</b>Lo que se puede medir, como el contraste, no se deja a la IA.</li>
+      <li><b>Una decisión se puede cambiar con razones.</b>Los pasos eran lo correcto con un proyecto; el dashboard, con varios.</li>
+      <li><b>El diseñador decide.</b>Aprobar cada paso es lo que separa a 8Brains de un chat.</li>
+      <li><b>Guardar en la nube desde el día uno.</b>Perder la primera versión fue la mejor lección del proyecto.</li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <h2>Fuentes</h2>
+    <ol class="refs">
+      <li>Bitácora del proyecto 8Brains, versión 1.6, 4 de mayo de 2026, y cuaderno de NotebookLM con 14 fuentes.</li>
+      <li>Análisis de competencia y FODA de 8Brains, 20 de diciembre de 2026.</li>
+      <li>Capturas tomadas por mí en las versiones 1.1, 1.2 y 1.3, del 19 al 23 de diciembre de 2026.</li>
+    </ol>
+    <p class="src" style="color:#B9BDCC;margin-top:24px">8Brains · Patricio Bustamante Eguía · AI Product Designer y UX/UI · Proyecto propio en desarrollo · Diciembre de 2026</p>
+  </div>
+</footer>
+
+<script>
+for(const t of document.querySelectorAll('table.stack')){const h=[...t.querySelectorAll('thead th')].map(th=>th.textContent);for(const r of t.querySelectorAll('tbody tr'))[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||'')}
+</script>
+</body>
+</html>
