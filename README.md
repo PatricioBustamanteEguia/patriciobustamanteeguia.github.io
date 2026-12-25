@@ -34,10 +34,9 @@ Portafolio_Patricio/
 │   ├── srcompost.svg
 │   └── techfuture.svg
 └── documentos/         # PDFs de CV y casos de estudio
-    ├── CV Patricio Bustamante Eguía ES.pdf
-    ├── Caso de estudio DressUp.pdf
-    ├── CoyoteBags.pdf
-    └── Sr_Compost.pdf
+    ├── cv-patricio-bustamante.pdf
+    ├── casos/              # PDF de cada caso (botón Descargar PDF)
+    └── estudios-antiguos/  # Versiones originales de los casos, de respaldo
 ```
 
 ---
