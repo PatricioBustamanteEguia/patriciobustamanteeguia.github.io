@@ -24,7 +24,7 @@ a{color:var(--accent);text-underline-offset:3px}
 h1,h2,h3{line-height:1.12;margin:0}
 h1,h2,.logo{font-family:Orbitron,"Segoe UI",sans-serif;letter-spacing:.01em}
 h1{font-size:clamp(38px,6vw,72px);font-weight:800}
-h1 em,.logo em{font-style:normal;color:var(--magenta)}
+h1 em,.logo em{font-style:normal;color:#C2107F}
 h2{font-size:clamp(26px,3.2vw,38px);font-weight:700;margin-bottom:14px}
 h3{font-size:20px;font-weight:700;margin-bottom:6px}
 p{margin:0 0 12px;max-width:70ch}
@@ -42,13 +42,14 @@ figure{margin:0}
 section+section{border-top:1px solid var(--line)}
 
 /* hero */
-.hero{background:radial-gradient(120% 120% at 85% 10%,#3B2A8F 0%,#1B1450 45%,#100C26 100%);color:#F1EEFF}
+.hero{background:radial-gradient(60% 80% at 88% 12%,#FFDDF1 0%,rgba(255,221,241,0) 70%),radial-gradient(55% 70% at 70% 100%,#DCE0FF 0%,rgba(220,224,255,0) 70%),#F6F3FF;color:#17142E}
+.hero img{filter:drop-shadow(0 18px 30px rgba(40,30,110,.22))}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero p{color:#E4DFFA}
-.hero .who{font-weight:700;margin-bottom:16px;color:#C9C3E6}
-.hero .tag{font-size:clamp(19px,1.8vw,23px);font-weight:700;margin:14px 0 0;color:#FFFFFF}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;margin-top:26px;padding-top:22px;border-top:1px solid rgba(241,238,255,.2)}
-.facts b{display:block;font-size:13.5px;font-weight:700;color:#FF8BDD;letter-spacing:.03em}
+.hero p{color:#3F3A5C}
+.hero .who{font-weight:700;margin-bottom:16px;color:#55506E}
+.hero .tag{font-size:clamp(19px,1.8vw,23px);font-weight:700;margin:14px 0 0;color:#17142E}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;margin-top:26px;padding-top:22px;border-top:1px solid rgba(23,20,46,.14)}
+.facts b{display:block;font-size:13.5px;font-weight:700;color:#B80E7E;letter-spacing:.03em}
 .facts span{font-size:15.5px}
 @media(max-width:820px){.hero .wrap{grid-template-columns:1fr}}
 @media(max-width:560px){.facts{grid-template-columns:1fr}}
