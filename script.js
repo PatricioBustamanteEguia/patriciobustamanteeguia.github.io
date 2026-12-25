@@ -879,35 +879,81 @@ if (!prefersReducedMotion) {
         dtUpdate();
     }
 
-    // 10. Portadas vivas: la pantalla del caso se desliza dentro de un celular o un notebook
-    const devices = {
-        '8brains': { kind: 'laptop', shots: ['inicio', 'proyectos', 'mapa'] },
-        'nonna-ia': { kind: 'phone', ar: '731 / 1582', shots: ['1-inicio', '2-escuchando', '4-receta'] },
-        'dressup': { kind: 'phone', ar: '636 / 1422', shots: ['2-elegir', '3-reserva', '6-chat'] },
-        'coyote-bags': { kind: 'laptop', shots: ['inicio', 'tienda', 'detalle'] },
-        'sr-compost': { kind: 'phone', ar: '749 / 1620', shots: ['m1-home', 'm2-productos', 'm3-compra'] },
-        'tech-future': { kind: 'laptop', shots: ['alta-escritorio'] }
+    // 10. Portadas vivas: la pantalla del caso se desliza dentro de un celular o un notebook.
+    // Para cambiar una portada basta con editar esta lista:
+    //   kind: 'laptop' o 'phone'
+    //   motion: 'scroll' (baja continuo), 'steps' (pasa pantalla por pantalla hacia arriba) o 'slide' (pasa hacia el lado)
+    //   shots: imágenes de casos/<caso>/img/ (steps y slide usan 3), o page: una página HTML viva del caso
+    //   ar: proporción de la pantalla del celular (ancho / alto)
+    const covers = {
+        '8brains': [{ kind: 'laptop', motion: 'scroll', shots: ['inicio', 'proyectos', 'mapa'] }],
+        'nonna-ia': [{ kind: 'phone', motion: 'slide', ar: '731 / 1582', shots: ['1-inicio', '2-escuchando', '4-receta'] }],
+        'dressup': [
+            { kind: 'laptop', motion: 'scroll', shots: ['landing-completa'] },
+            { kind: 'phone', motion: 'slide', ar: '636 / 1422', shots: ['2-elegir', '3-reserva', '6-chat'] }
+        ],
+        'coyote-bags': [{ kind: 'laptop', motion: 'scroll', shots: ['inicio', 'tienda', 'detalle'] }],
+        'sr-compost': [
+            { kind: 'laptop', motion: 'scroll', shots: ['despues-productos'] },
+            { kind: 'phone', motion: 'slide', ar: '749 / 1620', shots: ['m1-home', 'm2-productos', 'm3-compra'] }
+        ],
+        'tech-future': [
+            { kind: 'laptop', motion: 'scroll', page: 'casos/tech-future/rediseno/index.html', vw: 1280 },
+            { kind: 'phone', motion: 'scroll', ar: '9 / 19.5', page: 'casos/tech-future/rediseno/index.html', vw: 390 }
+        ]
     };
     const liveBoxes = [];
     document.querySelectorAll('.project-card__image-container--case').forEach(box => {
         const key = box.dataset.case;
-        const d = devices[key];
-        if (!d) return;
-        const dev = document.createElement('div');
-        dev.className = `device device--${d.kind}`;
-        dev.setAttribute('aria-hidden', 'true');
-        if (d.ar) dev.style.setProperty('--ar', d.ar);
-        dev.innerHTML = `<div class="device__screen"><div class="device__track">${d.shots.map(s => `<img alt="" decoding="async" data-src="casos/${key}/img/${s}.webp">`).join('')}</div></div>`;
-        box.insertBefore(dev, box.querySelector('.project-card__overlay'));
+        const list = covers[key];
+        if (!list) return;
+        const made = list.map(d => {
+            const dev = document.createElement('div');
+            dev.className = `device device--${d.kind} device--${d.motion}`;
+            dev.setAttribute('aria-hidden', 'true');
+            if (d.ar) dev.style.setProperty('--ar', d.ar);
+            const inner = d.page
+                ? `<div class="device__track device__track--page"><iframe tabindex="-1" title="" data-src="${d.page}" style="width:${d.vw}px"></iframe></div>`
+                : `<div class="device__track">${d.shots.map(s => `<img alt="" decoding="async" data-src="casos/${key}/img/${s}.webp">`).join('')}</div>`;
+            dev.innerHTML = `<div class="device__screen">${inner}</div>`;
+            box.insertBefore(dev, box.querySelector('.project-card__overlay'));
+            return { dev, d, screen: dev.querySelector('.device__screen') };
+        });
         box.classList.add('has-device');
-        const screen = dev.querySelector('.device__screen');
+        if (made.length > 1) box.classList.add('has-device--duo');
         let woken = false;
+        // Una página viva se dibuja a su ancho real y se achica para caber en la pantalla
+        const fitPage = (m) => {
+            const frame = m.dev.querySelector('iframe');
+            if (!frame) return;
+            const s = m.screen.clientWidth / m.d.vw;
+            let h = Number(frame.dataset.h) || 3600;
+            if (frame.dataset.loaded) {
+                try {
+                    const real = frame.contentDocument.documentElement.scrollHeight;
+                    if (real > 600) h = Math.min(9000, real);
+                } catch (e) { /* si el navegador no deja medirla, queda el alto por defecto */ }
+                frame.dataset.h = h;
+            }
+            frame.style.height = `${h}px`;
+            frame.style.transform = `scale(${s})`;
+            frame.parentElement.style.height = `${Math.round(h * s)}px`;
+        };
         const wake = () => {
             if (!woken) {
                 woken = true;
-                dev.querySelectorAll('img[data-src]').forEach(img => { img.src = img.dataset.src; img.removeAttribute('data-src'); });
+                made.forEach(m => {
+                    m.dev.querySelectorAll('[data-src]').forEach(el => {
+                        if (el.tagName === 'IFRAME') el.addEventListener('load', () => { el.dataset.loaded = '1'; setTimeout(() => fitPage(m), 300); });
+                        el.src = el.dataset.src;
+                        el.removeAttribute('data-src');
+                    });
+                });
             }
-            dev.style.setProperty('--sh', `${screen.clientHeight}px`);
+            made.forEach(m => {
+                m.dev.style.setProperty('--sh', `${m.screen.clientHeight}px`);
+                fitPage(m);
+            });
         };
         const on = () => { wake(); box.classList.add('is-live'); };
         const off = () => box.classList.remove('is-live');

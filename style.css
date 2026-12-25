@@ -2614,6 +2614,10 @@ html.case-open {
 .device__track {
     display: flex;
     flex-direction: column;
+    animation-duration: 13s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
     animation-play-state: paused;
 }
 
@@ -2625,6 +2629,21 @@ html.case-open {
     display: block;
     width: 100%;
     height: auto;
+}
+
+/* Página viva (iframe) achicada a la pantalla */
+.device__track--page {
+    position: relative;
+    overflow: hidden;
+}
+
+.device__track--page iframe {
+    position: absolute;
+    left: 0;
+    top: 0;
+    border: 0;
+    transform-origin: 0 0;
+    pointer-events: none;
 }
 
 /* Notebook claro: pantalla 16:10 y base plateada */
@@ -2650,27 +2669,11 @@ html.case-open {
     box-shadow: 0 0 0 1px #CBD5E1;
 }
 
-.device--laptop .device__track {
-    animation: deviceScroll 13s ease-in-out infinite alternate;
-    animation-play-state: paused;
-}
-
-.is-live .device--laptop .device__track {
-    animation-play-state: running;
-}
-
-@keyframes deviceScroll {
-    0%, 8% { transform: translateY(0); }
-    92%, 100% { transform: translateY(calc(-100% + var(--sh, 160px))); }
-}
-
-/* Celular claro: tres pantallas que pasan una tras otra */
-.device--phone {
-    width: 92px;
-    bottom: 8px;
-}
-
+/* Celular claro */
 .device--phone .device__screen {
+    box-sizing: content-box;
+    width: 84px;
+    aspect-ratio: var(--ar, 731 / 1582);
     border: 4px solid #F8FAFC;
     border-radius: 16px;
     box-shadow: 0 0 0 1px #CBD5E1, 0 14px 30px rgba(15, 23, 42, 0.2);
@@ -2679,21 +2682,32 @@ html.case-open {
 .device--phone .device__track img {
     aspect-ratio: var(--ar, 731 / 1582);
     object-fit: cover;
+    object-position: top;
 }
 
-.device--phone .device__screen {
-    box-sizing: content-box;
-    width: 84px;
-    aspect-ratio: var(--ar, 731 / 1582);
+/* Movimientos: scroll (baja continuo), steps (sube pantalla por pantalla), slide (pasa hacia el lado) */
+.device--scroll .device__track { animation-name: deviceScroll; }
+
+.device--steps .device__track {
+    animation-name: deviceSteps;
+    animation-duration: 8s;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-.device--phone .device__track {
-    animation: deviceSteps 8s cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;
-    animation-play-state: paused;
+.device--slide .device__track {
+    flex-direction: row;
+    animation-name: deviceSlide;
+    animation-duration: 8s;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-.is-live .device--phone .device__track {
-    animation-play-state: running;
+.device--slide .device__track img {
+    flex: 0 0 100%;
+}
+
+@keyframes deviceScroll {
+    0%, 8% { transform: translateY(0); }
+    92%, 100% { transform: translateY(calc(-100% + var(--sh, 160px))); }
 }
 
 @keyframes deviceSteps {
@@ -2702,13 +2716,36 @@ html.case-open {
     68%, 100% { transform: translateY(-66.666%); }
 }
 
+@keyframes deviceSlide {
+    0%, 24% { transform: translateX(0); }
+    34%, 58% { transform: translateX(-100%); }
+    68%, 100% { transform: translateX(-200%); }
+}
+
+/* Dúo: notebook a la izquierda y celular adelante a la derecha */
+.has-device--duo .device--laptop {
+    left: 42%;
+    width: min(66%, 260px);
+}
+
+.has-device--duo .device--phone {
+    left: 81%;
+    bottom: 8px;
+    z-index: 2;
+    transition-delay: 0.08s;
+}
+
+.has-device--duo .device--phone .device__screen {
+    width: 72px;
+}
+
 /* La etiqueta "Ver caso" no tapa el dispositivo */
 .has-device .project-card__overlay {
     background: transparent;
     align-items: flex-start;
     justify-content: flex-end;
     padding: 0.75rem;
-    z-index: 2;
+    z-index: 3;
 }
 
 .has-device .project-card__open-label {
