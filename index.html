@@ -415,29 +415,31 @@
                 </article>
 
                 <!-- Tech Future -->
-                <div class="project-card">
-                    <div class="project-card__image-container"
-                        onclick="openModal('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80', 'Tech Future')"
-                        aria-label="Ver imagen de Tech Future en grande" tabindex="0">
-                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80"
-                            alt="Tech Future — Innovación Tecnológica" class="project-card__image" loading="lazy">
-                        <div class="project-card__overlay" aria-hidden="true">
-                            <span class="project-card__zoom-icon">🔍</span>
+                <article class="project-card">
+                    <div class="project-card__image-container project-card__image-container--case" data-case="tech-future" aria-hidden="true">
+                        <img src="assets/casos/tech-future.webp" alt="La landing de TechFuture en una tablet y dos teléfonos" class="project-card__image" loading="lazy" width="800" height="460">
+                        <div class="project-card__overlay">
+                            <span class="project-card__open-label" data-i18n="projects.open_label">Ver caso</span>
                         </div>
                     </div>
                     <div class="project-card__content">
-                        <span class="project-card__bootcamp" data-i18n="projects.p1_tag">Investigación UX</span>
+                        <span class="project-card__bootcamp" data-i18n="projects.p1_tag">Talento Digital</span>
                         <h3 class="project-card__title" data-i18n="projects.p1_title">Tech Future</h3>
-                        <p class="project-card__description" data-i18n="projects.p1_desc">Caso de estudio sobre ecosistemas digitales e innovación estratégica impulsada por IA.</p>
+                        <p class="project-card__description" data-i18n="projects.p1_desc">Landing de una conferencia híbrida de tecnología, con un rediseño 2026 funcional: agenda para agendar, inscripción simple y grid responsive.</p>
                         <div class="project-card__tags">
-                            <span class="project-card__tag">UX Strategy</span>
-                            <span class="project-card__tag">Product Design</span>
-                            <span class="project-card__tag">Gen AI</span>
+                            <span class="project-card__tag">UX Research</span>
+                            <span class="project-card__tag">Landing page</span>
+                            <span class="project-card__tag">Rediseño 2026</span>
                         </div>
-                        <a href="documentos/TechFuture.pdf" target="_blank" rel="noopener"
-                            class="project-card__btn project-card__btn--primary" data-i18n="projects.view_btn">Ver Caso PDF ↗</a>
+                        <div class="project-card__actions">
+                            <button type="button" class="project-card__btn project-card__btn--primary" data-case="tech-future"
+                                data-case-title="Tech Future" data-i18n="projects.open_case">Ver caso de estudio</button>
+                            <a href="documentos/TechFuture.pdf" target="_blank" rel="noopener"
+                                class="project-card__btn project-card__btn--ghost" data-i18n="projects.pdf_btn"
+                                data-i18n-aria="projects.pdf_aria" aria-label="Ver PDF del caso (abre en nueva pestaña)">PDF ↗</a>
+                        </div>
                     </div>
-                </div>
+                </article>
             </div>
         </section>
 

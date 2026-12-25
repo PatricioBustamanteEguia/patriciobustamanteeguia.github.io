@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>TechFuture · Conferencia de tecnología (rediseño)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* ===== Tokens (solo tema claro) ===== */
+:root{color-scheme:light only;
+--bg:#FFFFFF;--surface:#F6F5FB;--ink:#17142E;--soft:#55506E;--line:#E4E1F0;
+--primary:#4338CA;--primary-dark:#3730A3;--brand:#B80E7E;--brand-tint:#FFE8F6;--indigo-tint:#EEF0FF;
+--teal:#0F766E;--teal-tint:#E6F7F4;--error:#B42318;
+--r-sm:8px;--r-md:16px;--r-lg:24px;
+/* Grid: 12 columnas, 1200 px, gutter 24, margen 32 */
+--cols:12;--gutter:24px;--margin:32px;--max:1200px;
+--shadow:0 1px 2px rgba(23,20,46,.06),0 8px 24px rgba(23,20,46,.06)}
+@media (max-width:1024px){:root{--cols:8;--gutter:24px;--margin:24px}}
+@media (max-width:640px){:root{--cols:4;--gutter:16px;--margin:16px}}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Lato,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img,svg{display:block;max-width:100%}
+a{color:var(--primary);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--primary);outline-offset:3px;border-radius:6px}
+h1,h2,h3{margin:0;line-height:1.12;letter-spacing:-.01em}
+h1{font-size:clamp(36px,5.4vw,64px);font-weight:900}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:900}
+h3{font-size:20px;font-weight:900}
+p{margin:0}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;z-index:50}
+.skip:focus{left:8px}
+
+/* ===== Grid ===== */
+.container{max-width:calc(var(--max) + var(--margin)*2);margin:0 auto;padding-inline:max(var(--margin),env(safe-area-inset-left,0px)) max(var(--margin),env(safe-area-inset-right,0px))}
+.grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--gutter);row-gap:var(--gutter)}
+.full{grid-column:1/-1}
+.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}
+@media (max-width:1024px){.s4{grid-column:span 4}.s5,.s6,.s7,.s8{grid-column:1/-1}.t4{grid-column:span 4}}
+@media (max-width:640px){.s4,.t4{grid-column:1/-1}}
+section{padding-block:clamp(56px,8vw,104px)}
+.eyebrow{font-family:Orbitron,Lato,sans-serif;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--brand)}
+.head{margin-bottom:40px}
+.head h2{margin-top:8px}
+.head p{color:var(--soft);font-size:19px;margin-top:12px;max-width:62ch}
+.surface{background:var(--surface)}
+
+/* ===== Botones ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:999px;font:900 16px/1 Lato,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .2s,transform .2s,box-shadow .2s}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-dark);transform:translateY(-1px);box-shadow:0 8px 20px rgba(67,56,202,.28)}
+.btn-ghost{background:#fff;color:var(--primary);border-color:var(--primary)}
+.btn-ghost:hover{background:var(--indigo-tint)}
+.btn-sm{min-height:44px;padding:10px 18px;font-size:15px}
+
+/* ===== Header ===== */
+.site-head{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.site-head.scrolled{border-bottom-color:var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.logo{font-family:Orbitron,sans-serif;font-weight:800;font-size:22px;color:var(--ink);text-decoration:none;letter-spacing:.01em;white-space:nowrap}
+.logo em{font-style:normal;color:var(--brand)}
+.menu{display:flex;align-items:center;gap:4px;list-style:none;margin:0;padding:0}
+.menu a{display:flex;align-items:center;min-height:44px;padding:8px 12px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+.menu a:hover{background:var(--surface)}
+.menu a.active{color:var(--primary);background:var(--indigo-tint)}
+.burger{display:none;width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;align-items:center;justify-content:center}
+.burger span,.burger span::before,.burger span::after{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;position:relative;transition:transform .25s,background .25s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.burger[aria-expanded=true] span{background:transparent}
+.burger[aria-expanded=true] span::before{transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded=true] span::after{transform:translateY(-6px) rotate(-45deg)}
+@media (max-width:1180px){
+  .burger{display:inline-flex}
+  .head-cta{display:none}
+  .nav{position:fixed;inset:72px 0 auto 0;background:#fff;border-bottom:1px solid var(--line);box-shadow:var(--shadow);padding:12px var(--margin) 20px;transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
+  .nav.open{opacity:1;transform:none;visibility:visible}
+  .menu{flex-direction:column;align-items:stretch}
+  .menu a{font-size:17px;padding:12px}
+  .nav .btn{width:100%;margin-top:8px}
+}
+@media (min-width:1181px){.nav .mobile-cta{display:none}}
+
+/* ===== Hero ===== */
+.hero{position:relative;overflow:hidden;padding-block:clamp(40px,7vw,88px) clamp(56px,8vw,96px);background:
+ radial-gradient(60% 70% at 92% 8%,#FFE1F3 0%,rgba(255,225,243,0) 70%),
+ radial-gradient(50% 60% at 70% 95%,#E3E6FF 0%,rgba(227,230,255,0) 70%),#fff}
+.hero .grid{align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--brand-tint);color:var(--brand);font-weight:900;font-size:14px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--brand);animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.hero h1{margin-top:16px}
+.hero h1 span{color:var(--primary)}
+.hero .lead{font-size:clamp(18px,1.7vw,21px);color:var(--soft);margin-top:16px;max-width:52ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:24px;font-weight:700}
+.meta div{display:flex;align-items:center;gap:8px}
+.meta svg{width:20px;height:20px;color:var(--primary);flex:none}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.count-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:32px;position:relative}
+.count-card h2{font-size:18px;font-weight:900}
+.count-card .sub{color:var(--soft);font-size:15px;margin-top:4px}
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.count div{background:var(--surface);border-radius:var(--r-md);padding:16px 8px;text-align:center}
+.count b{display:block;font-family:Orbitron,sans-serif;font-weight:800;font-size:clamp(26px,3vw,36px);line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
+.count span{display:block;font-size:13px;font-weight:700;color:var(--soft);margin-top:6px;text-transform:uppercase;letter-spacing:.06em}
+.seats{margin-top:24px}
+.seats .row{display:flex;justify-content:space-between;font-size:15px;font-weight:700}
+.bar-track{height:10px;border-radius:999px;background:var(--surface);margin-top:8px;overflow:hidden}
+.bar-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--primary),var(--brand));transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.net{position:absolute;right:16px;top:16px;width:120px;opacity:.9;pointer-events:none}
+@media (max-width:1024px){.net{display:none}}
+
+/* ===== Cifras ===== */
+.stats{padding-block:0;margin-top:-28px;position:relative}
+.stats .item{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:20px 24px;display:flex;align-items:baseline;gap:12px}
+.stats b{font-family:Orbitron,sans-serif;font-weight:800;font-size:28px;color:var(--primary)}
+.stats span{font-weight:700;color:var(--soft)}
+.s3{grid-column:span 3}
+@media (max-width:1024px){.s3{grid-column:span 4}}
+@media (max-width:640px){.s3{grid-column:span 2}.stats .item{flex-direction:column;gap:2px;padding:16px}}
+
+/* ===== Ejes ===== */
+.track{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:32px;height:100%;transition:transform .25s,box-shadow .25s}
+.track:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.ico{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;margin-bottom:20px}
+.ico svg{width:28px;height:28px}
+.track p{color:var(--soft);margin-top:8px}
+.track ul{margin:16px 0 0;padding-left:20px;color:var(--ink)}
+.track li{margin-bottom:4px}
+.c-ia .ico{background:var(--indigo-tint);color:var(--primary)}
+.c-ro .ico{background:var(--brand-tint);color:var(--brand)}
+.c-so .ico{background:var(--teal-tint);color:var(--teal)}
+@media (max-width:1024px){.track.c-so{grid-column:1/-1}}
+.mode{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gutter);margin-top:var(--gutter)}
+.mode div{background:var(--surface);border-radius:var(--r-md);padding:24px}
+.mode h3{font-size:18px}
+.mode p{color:var(--soft);margin-top:6px}
+@media (max-width:640px){.mode{grid-template-columns:1fr}}
+
+/* ===== Agenda ===== */
+.tabs{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+.tab{min-height:44px;padding:10px 20px;border-radius:999px;border:0;background:transparent;font:900 15px Lato,sans-serif;color:var(--soft);cursor:pointer}
+.tab[aria-selected=true]{background:var(--primary);color:#fff}
+.agenda-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}
+.saved-count{font-weight:700;color:var(--soft)}
+.sessions{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.session{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:var(--gutter);align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:20px 24px}
+.session time{font-family:Orbitron,sans-serif;font-weight:700;font-size:15px;white-space:nowrap}
+.session h3{font-size:18px}
+.session .who{color:var(--soft);font-size:15px;margin-top:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:13px;font-weight:900;padding:3px 10px;border-radius:999px}
+.t-ia{background:var(--indigo-tint);color:var(--primary)}
+.t-ro{background:var(--brand-tint);color:var(--brand)}
+.t-so{background:var(--teal-tint);color:var(--teal)}
+.t-all{background:var(--surface);color:var(--soft)}
+.save{min-height:44px;min-width:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font:700 14px Lato,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.save svg{width:18px;height:18px}
+.save[aria-pressed=true]{background:var(--indigo-tint);border-color:var(--primary);color:var(--primary)}
+.save[aria-pressed=true] svg{fill:currentColor}
+@media (max-width:640px){.session{grid-template-columns:1fr;gap:8px;padding:18px}.save{justify-self:start}}
+
+/* ===== Ponentes ===== */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chip{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;font:700 15px Lato,sans-serif;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.speaker{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;display:flex;flex-direction:column;gap:14px;transition:opacity .25s,transform .25s}
+.speaker[hidden]{display:none}
+.avatar{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-family:Orbitron,sans-serif;font-weight:800;font-size:22px;color:#fff}
+.speaker p{color:var(--soft);font-size:15px}
+.speaker .topic{font-weight:700;color:var(--ink)}
+
+/* ===== Testimonios ===== */
+.quote-wrap{background:var(--ink);color:#fff;border-radius:var(--r-lg);padding:clamp(28px,5vw,56px);position:relative;overflow:hidden}
+.quote-wrap::after{content:"";position:absolute;right:-80px;bottom:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,94,200,.35),rgba(255,94,200,0) 70%)}
+.quote{min-height:170px}
+.quote blockquote{margin:0;font-size:clamp(20px,2.4vw,28px);line-height:1.4;font-weight:700;max-width:40ch}
+.quote cite{display:block;font-style:normal;margin-top:20px;color:#D9D5EE;font-size:16px}
+.quote cite b{color:#fff}
+.q-ctrl{display:flex;align-items:center;gap:12px;margin-top:28px;position:relative;z-index:1}
+.q-btn{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center}
+.q-btn:hover{background:rgba(255,255,255,.12)}
+.q-btn:focus-visible{outline-color:#fff}
+.dots{display:flex;gap:6px;margin-left:8px}
+.dots span{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.4)}
+.dots span.on{background:#fff;width:22px;border-radius:999px}
+.sample{font-size:14px;color:var(--soft);margin-top:12px}
+
+/* ===== Inscripción ===== */
+.reg-info ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
+.reg-info li{display:flex;gap:12px;align-items:flex-start}
+.reg-info li svg{width:24px;height:24px;color:var(--teal);flex:none;margin-top:1px}
+.form{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:clamp(24px,4vw,40px)}
+.field{margin-bottom:20px}
+.field label,.field legend{display:block;font-weight:900;font-size:15px;margin-bottom:8px}
+.field input[type=text],.field input[type=email],.field select{width:100%;min-height:48px;padding:12px 14px;border:1.5px solid #C9C4DC;border-radius:12px;font:16px Lato,sans-serif;color:var(--ink);background:#fff}
+.field input:focus,.field select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 4px rgba(67,56,202,.18)}
+.field [aria-invalid=true]{border-color:var(--error)}
+.err{display:none;color:var(--error);font-size:14px;font-weight:700;margin-top:6px}
+.err.show{display:block}
+fieldset{border:0;margin:0;padding:0}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opt label{display:block;margin:0;border:1.5px solid #C9C4DC;border-radius:var(--r-md);padding:16px;cursor:pointer;font-weight:900;height:100%}
+.opt label small{display:block;font-weight:400;color:var(--soft);font-size:14px;margin-top:4px}
+.opt input:checked+label{border-color:var(--primary);background:var(--indigo-tint);box-shadow:inset 0 0 0 1px var(--primary)}
+.opt input:focus-visible+label{outline:3px solid var(--primary);outline-offset:3px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.check input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--primary);flex:none}
+.form .btn{width:100%;margin-top:8px}
+.done{display:none;text-align:center;padding:8px}
+.done.show{display:block;animation:pop .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.done .ok{width:72px;height:72px;margin:0 auto 16px;border-radius:50%;background:var(--teal-tint);color:var(--teal);display:grid;place-items:center}
+.done .ok svg{width:36px;height:36px}
+.done p{color:var(--soft);margin-top:8px}
+.summary{background:var(--surface);border-radius:var(--r-md);padding:16px;margin:20px 0;text-align:left;display:grid;gap:6px;font-size:15px}
+.done .btn{margin-top:8px}
+@media (max-width:640px){.opts{grid-template-columns:1fr}}
+
+/* ===== FAQ ===== */
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:16px 0;font-weight:900;font-size:18px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";width:12px;height:12px;border-right:2.5px solid var(--primary);border-bottom:2.5px solid var(--primary);transform:rotate(45deg);transition:transform .25s;flex:none;margin-right:6px}
+.faq details[open] summary::after{transform:rotate(-135deg)}
+.faq details p{color:var(--soft);padding:0 0 20px;max-width:68ch}
+
+/* ===== Contacto / footer ===== */
+.contact-card{background:var(--surface);border-radius:var(--r-lg);padding:32px}
+.contact-card p{color:var(--soft);margin-top:8px}
+.contact-list{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px;font-weight:700}
+footer{background:var(--ink);color:#D9D5EE;padding-block:48px 32px}
+footer .logo{color:#fff}
+footer .logo em{color:#FF7AD4}
+footer h3{color:#fff;font-size:15px;margin-bottom:12px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+footer a{color:#D9D5EE;text-decoration:none}
+footer a:hover{color:#fff;text-decoration:underline}
+.legal{border-top:1px solid rgba(255,255,255,.15);margin-top:40px;padding-top:20px;font-size:14px}
+
+/* ===== Overlay de grid ===== */
+.grid-toggle{position:fixed;left:16px;bottom:16px;z-index:40;min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font:900 14px Lato,sans-serif;box-shadow:var(--shadow);cursor:pointer}
+.grid-toggle[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.overlay{position:fixed;inset:0;z-index:35;pointer-events:none;display:none}
+.overlay.on{display:block}
+.overlay .container,.overlay .grid{height:100%}
+.overlay .grid div{background:rgba(184,14,126,.08);border-inline:1px solid rgba(184,14,126,.25)}
+
+/* ===== Aparición ===== */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{animation:none!important;transition:none!important}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header class="site-head" id="top">
+  <div class="container bar">
+    <a class="logo" href="#inicio" aria-label="TechFuture, inicio">TechFuture 20<em id="yy">25</em></a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <ul class="menu">
+        <li><a href="#evento">El evento</a></li>
+        <li><a href="#agenda">Agenda</a></li>
+        <li><a href="#ponentes">Ponentes</a></li>
+        <li><a href="#testimonios">Testimonios</a></li>
+        <li><a href="#faq">Preguntas</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+      <a class="btn btn-primary mobile-cta" href="#inscripcion">Inscríbete gratis</a>
+    </nav>
+    <div style="display:flex;gap:8px;align-items:center">
+      <a class="btn btn-primary btn-sm head-cta" href="#inscripcion">Inscríbete gratis</a>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<!-- ===== Inicio ===== -->
+<section class="hero" id="inicio">
+  <div class="container grid">
+    <div class="s7">
+      <span class="pill"><i></i>Inscripciones abiertas</span>
+      <h1>La tecnología que viene, <span>en vivo y en Chile</span></h1>
+      <p class="lead">Dos días de charlas y talleres sobre inteligencia artificial, robótica y sostenibilidad. Ven a Santiago o conéctate desde donde estés.</p>
+      <div class="meta">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span id="dateLabel">Fecha</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Santiago y online</div>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="#inscripcion">Inscríbete gratis</a>
+        <a class="btn btn-ghost" href="#agenda">Ver la agenda</a>
+      </div>
+    </div>
+    <div class="s5">
+      <div class="count-card">
+        <svg class="net" viewBox="0 0 220 180" aria-hidden="true"><g stroke="#C9C4DC" stroke-width="1.2" fill="none"><path d="M30 40 L100 20 L170 60 L120 110 L40 120 Z M100 20 L120 110 M30 40 L120 110 M170 60 L200 140 L120 110"/></g><g fill="#B80E7E"><circle cx="100" cy="20" r="5"/><circle cx="170" cy="60" r="4"/></g><g fill="#4338CA"><circle cx="30" cy="40" r="4"/><circle cx="120" cy="110" r="6"/><circle cx="40" cy="120" r="3.5"/><circle cx="200" cy="140" r="4"/></g></svg>
+        <h2>Faltan</h2>
+        <p class="sub">para el primer día de charlas</p>
+        <div class="count" role="timer" aria-live="off" aria-label="Cuenta regresiva">
+          <div><b id="cd-d">00</b><span>días</span></div>
+          <div><b id="cd-h">00</b><span>horas</span></div>
+          <div><b id="cd-m">00</b><span>min</span></div>
+          <div><b id="cd-s">00</b><span>seg</span></div>
+        </div>
+        <div class="seats">
+          <div class="row"><span>Cupos presenciales</span><span>312 de 400 tomados</span></div>
+          <div class="bar-track" aria-hidden="true"><div class="bar-fill" id="seatFill"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="container grid">
+    <div class="item s3 reveal"><b>2</b><span>días</span></div>
+    <div class="item s3 reveal"><b>24</b><span>charlas</span></div>
+    <div class="item s3 reveal"><b>18</b><span>ponentes</span></div>
+    <div class="item s3 reveal"><b>3</b><span>ejes temáticos</span></div>
+  </div>
+</div>
+
+<!-- ===== El evento ===== -->
+<section id="evento">
+  <div class="container">
+    <div class="head reveal">
+      <span class="eyebrow">El evento</span>
+      <h2>Tres ejes, una misma pregunta: ¿qué viene?</h2>
+      <p>TechFuture reúne a profesionales, startups y estudiantes para aprender de quienes ya están construyendo el futuro.</p>
+    </div>
+    <div class="grid">
+      <article class="track c-ia s4 t4 reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div>
+        <h3>Inteligencia artificial</h3>
+        <p>Cómo se usa hoy la IA en productos reales y qué cambia para tu trabajo.</p>
+        <ul><li>IA generativa en empresas</li><li>Ética y regulación</li></ul>
+      </article>
+      <article class="track c-ro s4 t4 reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M2 13v2M22 13v2"/></svg></div>
+        <h3>Robótica</h3>
+        <p>Automatización, robots colaborativos y casos de la industria local.</p>
+        <ul><li>Robots en minería y agro</li><li>Demos en vivo</li></ul>
+      </article>
+      <article class="track c-so s4 t4 reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 21c0-9 6-15 15-16-1 9-7 15-15 16z"/><path d="M5 21l8-8"/></svg></div>
+        <h3>Sostenibilidad</h3>
+        <p>Tecnología para ciudades, energía y cadenas de suministro más limpias.</p>
+        <ul><li>Energías renovables</li><li>Ciudades inteligentes</li></ul>
+      </article>
+    </div>
+    <div class="mode reveal">
+      <div><h3>Presencial</h3><p>Charlas, talleres y networking en Santiago. Cupos limitados.</p></div>
+      <div><h3>Online</h3><p>Todas las charlas en vivo y grabadas por 30 días.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Agenda ===== -->
+<section id="agenda" class="surface">
+  <div class="container">
+    <div class="head reveal">
+      <span class="eyebrow">Agenda</span>
+      <h2>Arma tu día</h2>
+      <p>Guarda las charlas que no te quieres perder y llévalas en tu calendario.</p>
+    </div>
+    <div class="agenda-top">
+      <div class="tabs" role="tablist" aria-label="Días del evento">
+        <button class="tab" role="tab" id="tab-1" aria-controls="day-1" aria-selected="true">Día 1</button>
+        <button class="tab" role="tab" id="tab-2" aria-controls="day-2" aria-selected="false" tabindex="-1">Día 2</button>
+      </div>
+      <p class="saved-count" id="savedCount" aria-live="polite">0 charlas guardadas</p>
+    </div>
+    <div role="tabpanel" id="day-1" aria-labelledby="tab-1"><ul class="sessions" data-day="1"></ul></div>
+    <div role="tabpanel" id="day-2" aria-labelledby="tab-2" hidden><ul class="sessions" data-day="2"></ul></div>
+  </div>
+</section>
+
+<!-- ===== Ponentes ===== -->
+<section id="ponentes">
+  <div class="container">
+    <div class="head reveal">
+      <span class="eyebrow">Ponentes</span>
+      <h2>Quienes vienen a contarlo</h2>
+      <p>Filtra por tema para ver a los ponentes de cada eje.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filtrar ponentes por tema">
+      <button class="chip" aria-pressed="true" data-f="all">Todos</button>
+      <button class="chip" aria-pressed="false" data-f="ia">IA</button>
+      <button class="chip" aria-pressed="false" data-f="ro">Robótica</button>
+      <button class="chip" aria-pressed="false" data-f="so">Sostenibilidad</button>
+    </div>
+    <p class="sr" id="speakerCount" aria-live="polite"></p>
+    <div class="grid" id="speakers"></div>
+    <p class="sample">Ponentes, cifras y fechas de ejemplo para este prototipo.</p>
+  </div>
+</section>
+
+<!-- ===== Testimonios ===== -->
+<section id="testimonios" class="surface">
+  <div class="container grid">
+    <div class="s4 reveal">
+      <span class="eyebrow">Testimonios</span>
+      <h2 style="margin-top:8px">Lo que dicen quienes ya fueron</h2>
+      <p class="sample">Testimonios de ejemplo para el prototipo.</p>
+    </div>
+    <div class="s8 reveal">
+      <div class="quote-wrap" role="region" aria-roledescription="carrusel" aria-label="Testimonios">
+        <div class="quote" id="quote" aria-live="polite"></div>
+        <div class="q-ctrl">
+          <button class="q-btn" id="qPrev" aria-label="Testimonio anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <button class="q-btn" id="qNext" aria-label="Testimonio siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+          <div class="dots" id="dots" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Inscripción ===== -->
+<section id="inscripcion">
+  <div class="container grid">
+    <div class="s5 reg-info reveal">
+      <span class="eyebrow">Inscripción</span>
+      <h2 style="margin-top:8px">Asegura tu lugar en menos de un minuto</h2>
+      <p class="sample" style="font-size:18px;margin-top:12px">Solo pedimos lo necesario. Puedes cambiar de modalidad hasta una semana antes.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Entrada gratuita, presencial u online</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Confirmación inmediata en tu correo</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Grabaciones disponibles por 30 días</li>
+      </ul>
+    </div>
+    <div class="s7 reveal">
+      <div class="form">
+        <form id="regForm" novalidate>
+          <div class="field">
+            <label for="name">Nombre y apellido</label>
+            <input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-err" required>
+            <p class="err" id="name-err">Escribe tu nombre para tu credencial.</p>
+          </div>
+          <div class="field">
+            <label for="email">Correo</label>
+            <input type="email" id="email" name="email" autocomplete="email" inputmode="email" aria-describedby="email-err" required>
+            <p class="err" id="email-err">Revisa el correo, por ejemplo nombre@correo.cl.</p>
+          </div>
+          <fieldset class="field" aria-describedby="mode-err">
+            <legend>¿Cómo vas a participar?</legend>
+            <div class="opts">
+              <div class="opt"><input type="radio" id="m1" name="mode" value="Presencial"><label for="m1">Presencial<small>Santiago · 88 cupos libres</small></label></div>
+              <div class="opt"><input type="radio" id="m2" name="mode" value="Online"><label for="m2">Online<small>En vivo y grabado</small></label></div>
+            </div>
+            <p class="err" id="mode-err">Elige una modalidad.</p>
+          </fieldset>
+          <div class="field">
+            <label for="profile">Tu perfil</label>
+            <select id="profile" name="profile">
+              <option>Profesional de tecnología</option>
+              <option>Startup o emprendimiento</option>
+              <option>Estudiante</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="field check">
+            <input type="checkbox" id="news" name="news">
+            <label for="news" style="font-weight:400;margin:0">Quiero recibir novedades del evento</label>
+          </div>
+          <button class="btn btn-primary" type="submit">Confirmar inscripción</button>
+        </form>
+        <div class="done" id="done" tabindex="-1">
+          <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <h3 id="doneTitle">¡Listo, ya tienes tu lugar!</h3>
+          <p>Te enviaremos la confirmación al correo. En este prototipo no se envía nada.</p>
+          <div class="summary" id="summary"></div>
+          <a class="btn btn-ghost" id="icsBtn" href="#" download="techfuture.ics">Agregar a mi calendario</a>
+          <p><button class="save" id="again" type="button" style="margin-top:12px">Inscribir a otra persona</button></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq" class="surface">
+  <div class="container grid">
+    <div class="s4 reveal">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2 style="margin-top:8px">Lo que más nos preguntan</h2>
+    </div>
+    <div class="s8 faq reveal">
+      <details><summary>¿La entrada tiene costo?</summary><p>No. La inscripción es gratuita en ambas modalidades. Los cupos presenciales son limitados.</p></details>
+      <details><summary>¿Puedo cambiar de presencial a online?</summary><p>Sí, hasta una semana antes del evento, desde el enlace que llega en tu correo de confirmación.</p></details>
+      <details><summary>¿Cómo veo las charlas online?</summary><p>El día del evento recibes un enlace para la transmisión. Las grabaciones quedan disponibles por 30 días.</p></details>
+      <details><summary>¿Y si ya no puedo asistir?</summary><p>Cancela desde tu correo de confirmación para liberar tu cupo a otra persona.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Contacto ===== -->
+<section id="contacto">
+  <div class="container grid">
+    <div class="s6 contact-card reveal">
+      <span class="eyebrow">Contacto</span>
+      <h2 style="margin-top:8px">¿Quieres exponer o auspiciar?</h2>
+      <p>Escríbenos y te respondemos en menos de dos días hábiles.</p>
+      <ul class="contact-list">
+        <li>hola@techfuture.ejemplo</li>
+        <li>Santiago de Chile</li>
+      </ul>
+    </div>
+    <div class="s6 contact-card reveal" style="background:var(--brand-tint)">
+      <span class="eyebrow">Novedades</span>
+      <h2 style="margin-top:8px">No te pierdas los anuncios</h2>
+      <p style="color:var(--ink)">Te avisamos cuando se confirmen nuevos ponentes.</p>
+      <div style="margin-top:20px"><a class="btn btn-primary" href="#inscripcion">Inscríbete gratis</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container grid">
+    <div class="s4">
+      <a class="logo" href="#inicio">TechFuture 20<em id="yy2">25</em></a>
+      <p style="margin-top:12px">Conferencia híbrida de IA, robótica y sostenibilidad.</p>
+    </div>
+    <div class="s4 t4"><h3>Evento</h3><ul><li><a href="#agenda">Agenda</a></li><li><a href="#ponentes">Ponentes</a></li><li><a href="#inscripcion">Inscripción</a></li></ul></div>
+    <div class="s4 t4"><h3>Ayuda</h3><ul><li><a href="#faq">Preguntas frecuentes</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
+    <div class="full legal">Rediseño 2026 de un proyecto UX/UI de Patricio Bustamante Eguía. Contenido de ejemplo.</div>
+  </div>
+</footer>
+
+<button class="grid-toggle" id="gridToggle" aria-pressed="false">Ver grid</button>
+<div class="overlay" id="overlay" aria-hidden="true"><div class="container"><div class="grid" id="overlayGrid"></div></div></div>
+
+<script>
+(function(){
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+  const meses=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+
+  /* Fecha del evento: un jueves unos 75 días después de hoy, para que el contador siempre funcione */
+  const start=new Date(); start.setDate(start.getDate()+75); start.setHours(9,0,0,0);
+  while(start.getDay()!==4) start.setDate(start.getDate()+1);
+  const end=new Date(start); end.setDate(start.getDate()+1);
+  const y=start.getFullYear();
+  $('#yy').textContent=$('#yy2').textContent=String(y).slice(2);
+  document.title='TechFuture '+y+' · Conferencia de tecnología (rediseño)';
+  const sameMonth=start.getMonth()===end.getMonth();
+  $('#dateLabel').textContent= sameMonth
+    ? `${start.getDate()} y ${end.getDate()} de ${meses[start.getMonth()]}, ${y}`
+    : `${start.getDate()} de ${meses[start.getMonth()]} y ${end.getDate()} de ${meses[end.getMonth()]}, ${y}`;
+
+  const pad=n=>String(n).padStart(2,'0');
+  function tick(){
+    let t=Math.max(0,start-new Date());
+    const d=Math.floor(t/864e5);t-=d*864e5;const h=Math.floor(t/36e5);t-=h*36e5;const m=Math.floor(t/6e4);t-=m*6e4;const s=Math.floor(t/1e3);
+    $('#cd-d').textContent=pad(d);$('#cd-h').textContent=pad(h);$('#cd-m').textContent=pad(m);$('#cd-s').textContent=pad(s);
+  }
+  tick(); setInterval(tick,1000);
+  requestAnimationFrame(()=>setTimeout(()=>{$('#seatFill').style.width='78%'},300));
+
+  /* Header y menú móvil */
+  const head=$('.site-head'), burger=$('#burger'), nav=$('#nav');
+  addEventListener('scroll',()=>head.classList.toggle('scrolled',scrollY>8),{passive:true});
+  function setMenu(open){burger.setAttribute('aria-expanded',open);burger.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');nav.classList.toggle('open',open)}
+  burger.addEventListener('click',()=>setMenu(burger.getAttribute('aria-expanded')!=='true'));
+  nav.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);burger.focus()}});
+
+  /* Enlace activo según la sección visible */
+  const links=$$('.menu a');
+  const secObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+en.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
+  ['evento','agenda','ponentes','testimonios','faq','contacto'].forEach(id=>secObs.observe(document.getElementById(id)));
+
+  /* Aparición suave */
+  const rev=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');rev.unobserve(en.target)}}),{threshold:.12});
+  $$('.reveal').forEach(el=>rev.observe(el));
+
+  /* Agenda */
+  const tags={ia:['t-ia','IA'],ro:['t-ro','Robótica'],so:['t-so','Sostenibilidad'],all:['t-all','Todos los ejes']};
+  const sessions=[
+    {d:1,t:'09:00',e:'09:45',title:'Bienvenida: la tecnología que viene',who:'Equipo TechFuture',k:'all'},
+    {d:1,t:'10:00',e:'10:45',title:'IA generativa en productos reales',who:'Camila Rojas',k:'ia'},
+    {d:1,t:'11:00',e:'11:45',title:'Robots colaborativos en la minería',who:'Diego Fuentes',k:'ro'},
+    {d:1,t:'12:00',e:'12:45',title:'Energía limpia para centros de datos',who:'Valeria Soto',k:'so'},
+    {d:1,t:'15:00',e:'16:30',title:'Taller: prototipa con IA en 90 minutos',who:'Camila Rojas',k:'ia'},
+    {d:2,t:'09:30',e:'10:15',title:'Ética y regulación de la IA en Chile',who:'Tomás Herrera',k:'ia'},
+    {d:2,t:'10:30',e:'11:15',title:'Robótica para el agro del futuro',who:'Antonia Vidal',k:'ro'},
+    {d:2,t:'11:30',e:'12:15',title:'Ciudades inteligentes y movilidad',who:'Matías Leiva',k:'so'},
+    {d:2,t:'15:00',e:'16:00',title:'Panel: ¿qué viene en los próximos 5 años?',who:'Todos los ponentes',k:'all'}
+  ];
+  const saved=new Set();
+  sessions.forEach((s,i)=>{
+    const li=document.createElement('li');li.className='session';
+    li.innerHTML=`<time>${s.t} – ${s.e}</time><div><h3>${s.title}</h3><p class="who">${s.who}</p><div class="tags"><span class="tag ${tags[s.k][0]}">${tags[s.k][1]}</span></div></div><button class="save" type="button" aria-pressed="false" data-i="${i}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Guardar</span></button>`;
+    li.querySelector('.save').setAttribute('aria-label','Guardar '+s.title);
+    $(`.sessions[data-day="${s.d}"]`).appendChild(li);
+  });
+  $('#agenda').addEventListener('click',e=>{
+    const b=e.target.closest('.save');if(!b)return;
+    const i=+b.dataset.i,on=!saved.has(i);
+    on?saved.add(i):saved.delete(i);
+    b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?'Guardada':'Guardar';
+    $('#savedCount').textContent=saved.size===1?'1 charla guardada':saved.size+' charlas guardadas';
+  });
+  const tabsEl=$$('.tab');
+  function selTab(tab){tabsEl.forEach(t=>{const on=t===tab;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on})}
+  tabsEl.forEach((t,i)=>{t.addEventListener('click',()=>selTab(t));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabsEl[(i+(e.key==='ArrowRight'?1:-1)+tabsEl.length)%tabsEl.length];selTab(n);n.focus()}})});
+
+  /* Ponentes */
+  const people=[
+    {n:'Camila Rojas',r:'Líder de producto con IA',k:'ia',c:'#4338CA'},
+    {n:'Tomás Herrera',r:'Abogado en tecnología y datos',k:'ia',c:'#3730A3'},
+    {n:'Diego Fuentes',r:'Ingeniero en automatización',k:'ro',c:'#B80E7E'},
+    {n:'Antonia Vidal',r:'Investigadora en robótica agrícola',k:'ro',c:'#9D0C6B'},
+    {n:'Valeria Soto',r:'Especialista en energías renovables',k:'so',c:'#0F766E'},
+    {n:'Matías Leiva',r:'Urbanista y analista de movilidad',k:'so',c:'#115E59'}
+  ];
+  const grid=$('#speakers');
+  people.forEach(p=>{
+    const a=document.createElement('article');a.className='speaker s4 t4';a.dataset.k=p.k;
+    const ini=p.n.split(' ').map(w=>w[0]).join('');
+    a.innerHTML=`<div class="avatar" style="background:${p.c}" aria-hidden="true">${ini}</div><div><h3>${p.n}</h3><p>${p.r}</p></div><span class="tag ${tags[p.k][0]}" style="align-self:flex-start">${tags[p.k][1]}</span>`;
+    grid.appendChild(a);
+  });
+  $$('.chip').forEach(ch=>ch.addEventListener('click',()=>{
+    $$('.chip').forEach(c=>c.setAttribute('aria-pressed',c===ch));
+    const f=ch.dataset.f;let n=0;
+    $$('.speaker').forEach(s=>{const show=f==='all'||s.dataset.k===f;s.hidden=!show;if(show)n++});
+    $('#speakerCount').textContent=n+' ponentes';
+  }));
+
+  /* Testimonios */
+  const quotes=[
+    {q:'Encontré todo lo que necesitaba en un par de minutos y me inscribí desde el celular.',n:'Ana M.',r:'Desarrolladora, edición anterior'},
+    {q:'Las charlas de robótica me dieron ideas que aplicamos al mes siguiente en nuestra startup.',n:'Felipe G.',r:'Cofundador de una startup'},
+    {q:'Lo vi online y sentí que estaba ahí. Las grabaciones me salvaron la semana.',n:'Javiera P.',r:'Estudiante de ingeniería'}
+  ];
+  let qi=0;const qEl=$('#quote'),dots=$('#dots');
+  quotes.forEach(()=>dots.appendChild(document.createElement('span')));
+  function showQ(i){qi=(i+quotes.length)%quotes.length;const q=quotes[qi];qEl.innerHTML=`<blockquote>“${q.q}”</blockquote><cite><b>${q.n}</b> · ${q.r}</cite>`;[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===qi))}
+  showQ(0);$('#qPrev').onclick=()=>showQ(qi-1);$('#qNext').onclick=()=>showQ(qi+1);
+
+  /* Inscripción */
+  const form=$('#regForm'),done=$('#done');
+  let icsText='',dl=null;
+  /* Dentro de Claude la descarga pasa por la capacidad downloads; en GitHub Pages usa el enlace normal */
+  if(window.claude&&typeof window.claude.use==='function'){window.claude.use('downloads').then(x=>{dl=x}).catch(()=>{})}
+  $('#icsBtn').addEventListener('click',e=>{
+    if(!dl||!icsText)return;
+    e.preventDefault();
+    dl.save({filename:'techfuture.ics',data:icsText}).catch(()=>{});
+  });
+  function setErr(el,errId,bad){const e=document.getElementById(errId);e.classList.toggle('show',bad);if(el)el.setAttribute('aria-invalid',bad)}
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    const name=$('#name'),email=$('#email'),mode=form.querySelector('input[name=mode]:checked');
+    const badN=name.value.trim().length<2,badE=!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim()),badM=!mode;
+    setErr(name,'name-err',badN);setErr(email,'email-err',badE);setErr(null,'mode-err',badM);
+    if(badN){name.focus();return}if(badE){email.focus();return}if(badM){$('#m1').focus();return}
+    const first=name.value.trim().split(/\s+/)[0];
+    $('#doneTitle').textContent=`¡Listo, ${first}, ya tienes tu lugar!`;
+    const sum=$('#summary');sum.textContent='';
+    [['Modalidad',mode.value],['Fecha',$('#dateLabel').textContent],['Perfil',$('#profile').value]].forEach(([k,v])=>{const d=document.createElement('div');const b=document.createElement('b');b.textContent=k+': ';d.append(b,v);sum.appendChild(d)});
+    const f=d=>d.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+    const fin=new Date(end);fin.setHours(18,0,0,0);
+    const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//TechFuture//Prototipo//ES','BEGIN:VEVENT','UID:'+Date.now()+'@techfuture.ejemplo','DTSTAMP:'+f(new Date()),'DTSTART:'+f(start),'DTEND:'+f(fin),'SUMMARY:TechFuture '+y+' ('+mode.value+')','LOCATION:'+(mode.value==='Online'?'Online':'Santiago, Chile'),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+    icsText=ics;
+    try{$('#icsBtn').href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}))}catch(_){}
+    form.hidden=true;done.classList.add('show');done.focus();
+  });
+  ['name','email'].forEach(id=>$('#'+id).addEventListener('input',e=>{if(e.target.getAttribute('aria-invalid')==='true'){e.target.setAttribute('aria-invalid','false');document.getElementById(id+'-err').classList.remove('show')}}));
+  form.addEventListener('change',e=>{if(e.target.name==='mode')setErr(null,'mode-err',false)});
+  $('#again').onclick=()=>{form.reset();form.hidden=false;done.classList.remove('show');$('#name').focus()};
+
+  /* Overlay de grid */
+  const og=$('#overlayGrid'),gt=$('#gridToggle'),ov=$('#overlay');
+  function drawGrid(){const n=getComputedStyle(document.documentElement).getPropertyValue('--cols').trim();og.innerHTML='';for(let i=0;i<+n;i++)og.appendChild(document.createElement('div'));gt.textContent=gt.getAttribute('aria-pressed')==='true'?`Ocultar grid (${n} col)`:'Ver grid'}
+  gt.onclick=()=>{const on=gt.getAttribute('aria-pressed')!=='true';gt.setAttribute('aria-pressed',on);ov.classList.toggle('on',on);drawGrid()};
+  addEventListener('resize',drawGrid);drawGrid();
+})();
+</script>
+</body>
+</html>
