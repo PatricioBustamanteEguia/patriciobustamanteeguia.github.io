@@ -15,8 +15,8 @@ const translations = {
         // Hero
         "hero.badge": "Disponible para nuevos proyectos / Consultoría",
         "hero.badge_aria": "Estado: Disponible para nuevos proyectos o consultoría",
-        "hero.role": "AI Product Designer & UX/UI Designer",
-        "hero.desc": "Diseño productos digitales interactivos e interfaces inteligentes, conectando metodologías centradas en las personas con capacidades de IA generativa para dar vida a nuevas ideas.",
+        "hero.role": "AI Product Designer | UX/UI | Diseño productos digitales con IA generativa, manteniendo a las personas en control | Figma · Gemini · Claude",
+        "hero.desc": "Conecto metodologías centradas en las personas con capacidades de IA generativa para crear interfaces inteligentes y dar vida a nuevas ideas.",
         "hero.cta_projects": "Ver Casos de Estudio ↓",
         "hero.cta_cv": "Ver CV en PDF ↗",
         "hero.cta_cv_aria": "Ver CV en PDF (abre en nueva pestaña)",
@@ -24,7 +24,7 @@ const translations = {
         // Sobre Mí
         "about.badge": "Perfil Profesional",
         "about.title": "Sobre Mí",
-        "about.desc": "Diseñador UX/UI enfocado en conceptualizar y construir productos tecnológicos desde la idea hasta el prototipo funcional. Con base en psicología y diseño multimedia, integro investigación de usuarios, arquitectura de información y herramientas de IA generativa para resolver problemas reales mediante interfaces claras, humanas e intuitivas.",
+        "about.desc": "AI Product Designer especializado en unir UX/UI con IA generativa. Diseño productos SaaS y ecosistemas digitales complejos: defino las reglas de negocio, creo interfaces intuitivas y las llevo a prototipos funcionales. Trabajo con la suite de IA de Google y con Figma, y mi base en psicología y diseño multimedia me ayuda a entender a las personas detrás de cada pantalla.",
 
         // Experiencia
         "exp.badge": "Trayectoria Profesional",
@@ -50,7 +50,7 @@ const translations = {
         "about.stat3": "horas de formación UX/UI",
         "process.badge": "Mi Proceso",
         "process.title": "Cómo Diseño",
-        "process.subtitle": "Las 5 etapas de Design Thinking que sigo en cada caso de estudio.",
+        "process.subtitle": "Design Thinking guía cada caso de estudio. Lo combino con marcos ágiles y estándares de usabilidad según lo que pide el proyecto.",
         "process.s1_name": "Empatizar",
         "process.s1_desc": "Escucho a las personas con entrevistas, observación y encuestas.",
         "process.s2_name": "Definir",
@@ -61,21 +61,57 @@ const translations = {
         "process.s4_desc": "Bajo la idea a wireframes y prototipos navegables en Figma.",
         "process.s5_name": "Testear",
         "process.s5_desc": "La pruebo con usuarios reales y ajusto lo que no funciona.",
+        "process.more": "También trabajo con",
+        "process.m1_name": "Diseño Centrado en el Usuario (UCD)",
+        "process.m1_desc": "Las necesidades de las personas guían cada decisión.",
+        "process.m2_name": "Scrum",
+        "process.m2_desc": "Trabajo con ingeniería por sprints, con criterios de aceptación claros.",
+        "process.m3_name": "Kanban",
+        "process.m3_desc": "Mantengo el trabajo a la vista y limito lo que está en curso.",
+        "process.m4_name": "Lean",
+        "process.m4_desc": "Defino un MVP, lo valido y aprendo antes de construir más.",
+        "process.m5_name": "Heurísticas de usabilidad",
+        "process.m5_desc": "Reviso cada interfaz para detectar problemas a tiempo.",
+        "process.m6_name": "Mobile-First y WCAG 2.1",
+        "process.m6_desc": "Parto por el celular y cuido la accesibilidad desde el inicio.",
+        "exp.prev": "Otras experiencias",
+        "exp.p1_role": "Analista de Operaciones y Back Office",
+        "exp.p1_desc": "Optimicé flujos de datos operativos: 20% más de eficiencia del equipo.",
+        "exp.p2_role": "Diseñador Multimedia Freelance",
+        "exp.p2_desc": "Rediseñé el portal institucional para simplificar el acceso a trámites legales.",
+        "exp.p3_role": "Asistente de Proyectos",
+        "exp.p3_desc": "Creé portales temáticos para operadoras móviles y los optimicé con análisis de KPI.",
+        "exp.p4_role": "Diseñador Multimedia",
+        "exp.p4_desc": "Creé la intranet del área de Producto y Ventas: 15% más de visibilidad interna.",
+        "skills.t1_title": "Ecosistema Google AI y LLM",
+        "skills.t1_desc": "Ingeniería de prompts, experimentación con modelos y experiencias con LLM reales.",
+        "skills.t2_title": "Diseño y Prototipado",
+        "skills.t2_desc": "Del wireframe al prototipo interactivo y al sistema de diseño escalable.",
+        "skills.t2_figma": "Figma (Avanzado)",
+        "skills.t3_title": "Desarrollo y Control",
+        "skills.t3_desc": "Prototipos técnicos y un lenguaje común con el equipo de desarrollo.",
+        "skills.t4_title": "Gestión, Agile y Testing",
+        "skills.t4_desc": "Organización del trabajo, pruebas con usuarios y análisis de comportamiento.",
+        "skills.areas": "Dónde aporto",
+        "skills.c4_title": "Análisis Funcional y Accesibilidad",
+        "skills.c4_b1": "Reglas de negocio, normativas locales y casos de borde",
+        "skills.c4_b2": "Criterios de aceptación y entrega a ingeniería",
+        "skills.c4_b3": "Accesibilidad digital según WCAG 2.1",
         "skills.badge": "Capacidades Clave",
         "skills.title": "Áreas de Expertise",
-        "skills.subtitle": "Metodologías, herramientas y estándares para crear productos digitales centrados en las personas.",
-        "skills.c1_title": "UX/UI Design & Product Creation",
-        "skills.c1_b1": "Diseño Centrado en el Usuario (UCD) & Design Thinking",
-        "skills.c1_b2": "Sistemas de diseño escalables y componentes reutilizables en Figma (Auto Layout)",
-        "skills.c1_b3": "Arquitectura de información, wireframes y flujos de usuario complejos",
-        "skills.c2_title": "Ecosistema Google AI & Prototipado",
-        "skills.c2_b1": "Orquestación de modelos con Google AI Studio, Gemini y Gemini Notebook",
-        "skills.c2_b2": "Experimentación y prototipado rápido con Stitch y Antigravity",
-        "skills.c2_b3": "Diseño de flujos interactivos Human-in-the-Loop (HITL)",
-        "skills.c3_title": "Accesibilidad, Normativas & Hand-off",
-        "skills.c3_b1": "Accesibilidad digital (WCAG 2.1 AA) y diseño inclusivo",
-        "skills.c3_b2": "Mapeo de reglas de negocio, validaciones regulatorias y casos de borde",
-        "skills.c3_b3": "Comprensión técnica (HTML/CSS) para comunicación fluida con desarrollo",
+        "skills.subtitle": "Las herramientas con las que trabajo y lo que hago con ellas, de la investigación al prototipo funcional.",
+        "skills.c1_title": "AI Product Design y UX/UI",
+        "skills.c1_b1": "Interfaces inteligentes con supervisión humana (HITL)",
+        "skills.c1_b2": "Arquitectura de información y flujos complejos",
+        "skills.c1_b3": "Prototipos en Figma con variables y condicionales",
+        "skills.c2_title": "Integración de IA",
+        "skills.c2_b1": "Prompts complejos con Gemini y AI Studio",
+        "skills.c2_b2": "Pruebas de modelos con Antigravity y Gemini Notebook",
+        "skills.c2_b3": "Prototipos funcionales con LLM reales en Stitch",
+        "skills.c3_title": "Estrategia de Producto",
+        "skills.c3_b1": "Definición de MVP",
+        "skills.c3_b2": "Análisis competitivo",
+        "skills.c3_b3": "Diseño de flujos de conversión",
 
         // Casos de Estudio
         "projects.badge": "Portafolio Seleccionado",
@@ -174,8 +210,8 @@ const translations = {
         // Hero
         "hero.badge": "Available for new projects / Consulting",
         "hero.badge_aria": "Status: Available for new projects or consulting",
-        "hero.role": "AI Product Designer & UX/UI Designer",
-        "hero.desc": "I design interactive digital products and intelligent interfaces, connecting human-centered methodologies with generative AI capabilities to bring new ideas to life.",
+        "hero.role": "AI Product Designer | UX/UI | I design digital products with generative AI, keeping people in control | Figma · Gemini · Claude",
+        "hero.desc": "I connect human-centered methodologies with generative AI capabilities to create intelligent interfaces and bring new ideas to life.",
         "hero.cta_projects": "View Case Studies ↓",
         "hero.cta_cv": "View Resume (PDF) ↗",
         "hero.cta_cv_aria": "View Resume in PDF (opens in new tab)",
@@ -183,7 +219,7 @@ const translations = {
         // About Me
         "about.badge": "Professional Profile",
         "about.title": "About Me",
-        "about.desc": "UX/UI Designer focused on conceptualizing and building tech products from concept to functional prototype. With a background in psychology and multimedia design, I integrate user research, information architecture, and generative AI tools to solve real-world problems through clear, human, and intuitive interfaces.",
+        "about.desc": "AI Product Designer specializing in bringing UX/UI and generative AI together. I design SaaS products and complex digital ecosystems: I define the business rules, create intuitive interfaces and take them to functional prototypes. I work with the Google AI suite and Figma, and my background in psychology and multimedia design helps me understand the people behind every screen.",
 
         // Experience
         "exp.badge": "Career History",
@@ -209,7 +245,7 @@ const translations = {
         "about.stat3": "hours of UX/UI training",
         "process.badge": "My Process",
         "process.title": "How I Design",
-        "process.subtitle": "The 5 Design Thinking stages I follow in every case study.",
+        "process.subtitle": "Design Thinking guides every case study. I combine it with agile frameworks and usability standards, depending on what the project needs.",
         "process.s1_name": "Empathize",
         "process.s1_desc": "I listen to people through interviews, observation and surveys.",
         "process.s2_name": "Define",
@@ -220,21 +256,57 @@ const translations = {
         "process.s4_desc": "I bring the idea to wireframes and clickable Figma prototypes.",
         "process.s5_name": "Test",
         "process.s5_desc": "I test it with real users and fix what doesn’t work.",
+        "process.more": "I also work with",
+        "process.m1_name": "User-Centered Design (UCD)",
+        "process.m1_desc": "People’s needs guide every decision.",
+        "process.m2_name": "Scrum",
+        "process.m2_desc": "I work with engineering in sprints, with clear acceptance criteria.",
+        "process.m3_name": "Kanban",
+        "process.m3_desc": "I keep work visible and limit what is in progress.",
+        "process.m4_name": "Lean",
+        "process.m4_desc": "I define an MVP, validate it and learn before building more.",
+        "process.m5_name": "Usability heuristics",
+        "process.m5_desc": "I review every interface to catch problems early.",
+        "process.m6_name": "Mobile-First and WCAG 2.1",
+        "process.m6_desc": "I start with mobile and build in accessibility from day one.",
+        "exp.prev": "Other experience",
+        "exp.p1_role": "Operations & Back Office Analyst",
+        "exp.p1_desc": "Optimized operational data flows: 20% increase in team efficiency.",
+        "exp.p2_role": "Freelance Multimedia Designer",
+        "exp.p2_desc": "Redesigned the institutional portal to simplify access to legal procedures.",
+        "exp.p3_role": "Project Assistant",
+        "exp.p3_desc": "Created themed portals for mobile operators and optimized them through KPI analysis.",
+        "exp.p4_role": "Multimedia Designer",
+        "exp.p4_desc": "Built the Product and Sales intranet: 15% increase in internal visibility.",
+        "skills.t1_title": "Google AI Ecosystem & LLMs",
+        "skills.t1_desc": "Prompt engineering, model experimentation and experiences with real LLMs.",
+        "skills.t2_title": "Design & Prototyping",
+        "skills.t2_desc": "From wireframe to interactive prototype and scalable design system.",
+        "skills.t2_figma": "Figma (Advanced)",
+        "skills.t3_title": "Development & Control",
+        "skills.t3_desc": "Technical prototypes and a shared language with the development team.",
+        "skills.t4_title": "Management, Agile & Testing",
+        "skills.t4_desc": "Work organization, user testing and behavior analysis.",
+        "skills.areas": "Where I add value",
+        "skills.c4_title": "Functional Analysis & Accessibility",
+        "skills.c4_b1": "Business rules, local regulations and edge cases",
+        "skills.c4_b2": "Acceptance criteria and engineering handoff",
+        "skills.c4_b3": "Digital accessibility under WCAG 2.1",
         "skills.badge": "Core Competencies",
         "skills.title": "Areas of Expertise",
-        "skills.subtitle": "Methodologies, tools, and standards to build human-centered digital products.",
-        "skills.c1_title": "UX/UI Design & Product Creation",
-        "skills.c1_b1": "User-Centered Design (UCD) & Design Thinking",
-        "skills.c1_b2": "Scalable design systems and reusable components in Figma (Auto Layout)",
-        "skills.c1_b3": "Information architecture, wireframing, and complex user flows",
-        "skills.c2_title": "Google AI Ecosystem & Prototyping",
-        "skills.c2_b1": "Model orchestration with Google AI Studio, Gemini, and Gemini Notebook",
-        "skills.c2_b2": "Rapid experimentation and prototyping with Stitch and Antigravity",
-        "skills.c2_b3": "Human-in-the-Loop (HITL) interactive flow design",
-        "skills.c3_title": "Accessibility, Standards & Hand-off",
-        "skills.c3_b1": "Digital accessibility (WCAG 2.1 AA) and inclusive design",
-        "skills.c3_b2": "Business rules mapping, regulatory validations, and edge cases",
-        "skills.c3_b3": "Technical understanding (HTML/CSS) for seamless developer hand-off",
+        "skills.subtitle": "The tools I work with and what I do with them, from research to functional prototype.",
+        "skills.c1_title": "AI Product Design & UX/UI",
+        "skills.c1_b1": "Intelligent interfaces with human oversight (HITL)",
+        "skills.c1_b2": "Information architecture and complex flows",
+        "skills.c1_b3": "Figma prototypes with variables and conditionals",
+        "skills.c2_title": "AI Integration",
+        "skills.c2_b1": "Complex prompts with Gemini and AI Studio",
+        "skills.c2_b2": "Model testing with Antigravity and Gemini Notebook",
+        "skills.c2_b3": "Functional prototypes with real LLMs in Stitch",
+        "skills.c3_title": "Product Strategy",
+        "skills.c3_b1": "MVP definition",
+        "skills.c3_b2": "Competitive analysis",
+        "skills.c3_b3": "Conversion flow design",
 
         // Case Studies
         "projects.badge": "Selected Portfolio",
@@ -326,6 +398,11 @@ try {
     if (saved === 'en' || saved === 'es') currentLang = saved;
 } catch (e) {}
 
+const cvByLang = {
+    es: 'documentos/cv-patricio-bustamante.pdf',
+    en: 'documentos/cv-patricio-bustamante-en.pdf'
+};
+
 function setLanguage(lang) {
     if (!translations[lang]) return;
     currentLang = lang;
@@ -371,6 +448,10 @@ function setLanguage(lang) {
             el.setAttribute('aria-label', translations[lang][key]);
         }
     });
+
+    // El CV se abre en el idioma del sitio
+    const cvLink = document.getElementById('cta-cv');
+    if (cvLink) cvLink.setAttribute('href', cvByLang[lang]);
 
     document.dispatchEvent(new Event('langchange'));
 }
@@ -607,17 +688,102 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
 if (!prefersReducedMotion) {
     document.documentElement.classList.add('js-motion');
 
-    // 6. Intro: el logo PBE se dibuja trazo a trazo (solo la primera visita; clic, Esc o "Saltar")
+    const pointerSvg = '<svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M1.5 1.5l14 7.6-6.2 1.6-3.4 6.8-4.4-16z" fill="currentColor" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+
+    // 6. Intro: el logo se dibuja, la IA desordena la B, Patricio la corrige y las letras celebran.
+    // Sale solo la primera visita; se salta con clic, Esc o "Saltar". Con #intro en la dirección se repite siempre.
     const pbePaths = '<path pathLength="1" d="M3 24V4h7a5.5 5.5 0 0 1 0 11H3"/><path pathLength="1" d="M19 24V4h6.5a5 5 0 0 1 0 10H19m6.5 0a5 5 0 0 1 0 10H19"/><path pathLength="1" d="M47 4H37v20h10M37 14h8"/>';
+    async function playIntro(intro, talk, isClosed) {
+        const pause = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+        const letters = [...intro.querySelectorAll('.intro__logo path')];
+        const b = letters[1];
+        const ai = intro.querySelector('.canvas-cursor--ai');
+        const human = intro.querySelector('.canvas-cursor--human');
+        const say = (cursor, text) => { cursor.querySelector('span').textContent = text; };
+        const tap = (cursor) => { cursor.classList.remove('is-click'); void cursor.offsetWidth; cursor.classList.add('is-click'); };
+        const swoop = 'cubic-bezier(0.22, 1, 0.36, 1)';
+        const at = (x, y) => `translate(${x}px, ${y}px)`;
+        const move = (el, from, to, ms) => {
+            el.style.opacity = '1';
+            return el.animate([{ transform: at(...from) }, { transform: at(...to) }], { duration: ms, easing: swoop, fill: 'forwards' }).finished;
+        };
+        const W = innerWidth, H = innerHeight;
+
+        await pause(1400); // el logo se dibuja
+        if (isClosed()) return;
+        const r = b.getBoundingClientRect();
+        const grab = [r.left + r.width * 0.6, r.top + r.height * 0.6];
+        const drop = [grab[0] + r.width * 0.3, grab[1] - r.height * 0.55];
+
+        // La IA entra, toma la B y propone algo raro
+        await move(ai, [W + 40, H * 0.2], grab, 600);
+        tap(ai);
+        say(ai, talk.idea);
+        const bent = 'translate(10%, -45%) rotate(24deg) scale(1.35)';
+        b.classList.add('is-ai');
+        b.animate([{ transform: 'none' }, { transform: bent }], { duration: 550, easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)', fill: 'forwards' });
+        await move(ai, grab, drop, 550);
+        const wobble = b.animate(
+            [{ transform: bent }, { transform: 'translate(10%, -45%) rotate(14deg) scale(1.35)' }, { transform: bent }],
+            { duration: 420, iterations: Infinity, easing: 'ease-in-out' }
+        );
+        await pause(200);
+
+        // Patricio la devuelve a su lugar
+        const near = [drop[0] - r.width * 0.55, drop[1] + r.height * 0.35];
+        await move(human, [-90, H * 0.85], near, 650);
+        tap(human);
+        say(human, talk.fix);
+        await pause(120);
+        wobble.cancel();
+        b.classList.remove('is-ai');
+        move(human, near, [r.left + r.width * 0.35, r.bottom + 22], 450);
+        move(ai, drop, [r.right + r.width * 1.5, r.top - 62], 600);
+        say(ai, talk.ai);
+        await b.animate([{ transform: bent }, { transform: 'none' }], { duration: 480, easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)', fill: 'forwards' }).finished;
+        if (isClosed()) return;
+
+        // Las letras saltan y salen figuras del lienzo
+        letters.forEach((l, i) => l.animate([
+            { transform: 'none' },
+            { transform: 'scale(1.12, 0.8)', offset: 0.2 },
+            { transform: 'translateY(-55%) scale(0.92, 1.1)', offset: 0.5 },
+            { transform: 'scale(1.1, 0.86)', offset: 0.8 },
+            { transform: 'none' }
+        ], { duration: 620, delay: i * 90, easing: 'ease-in-out' }));
+        const mark = intro.querySelector('.intro__mark');
+        const reach = Math.min(W * 0.42, 270);
+        for (let i = 0; i < 20; i++) {
+            const bit = document.createElement('span');
+            bit.className = `intro__bit intro__bit--${i % 4}`;
+            mark.appendChild(bit);
+            const a = (i / 20) * Math.PI * 2 + 0.2;
+            const d = reach * (0.7 + (i * 7 % 10) / 30);
+            const x = Math.cos(a) * d, y = Math.sin(a) * d * 0.72;
+            bit.animate([
+                { transform: 'translate(-50%, -50%) scale(0)', opacity: 1 },
+                { transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px)) rotate(${120 + i * 25}deg) scale(1)`, opacity: 1, offset: 0.6, easing: 'ease-in' },
+                { transform: `translate(calc(-50% + ${x * 1.08}px), calc(-50% + ${y + 60}px)) rotate(${220 + i * 25}deg) scale(0.6)`, opacity: 0 }
+            ], { duration: 1150, delay: 180 + (i % 5) * 25, easing: swoop, fill: 'both' });
+        }
+        await pause(1050);
+    }
+
     const introDone = (() => {
         let seen = false;
-        try { seen = localStorage.getItem('pbe_intro_seen') === '1'; localStorage.setItem('pbe_intro_seen', '1'); } catch (e) { seen = true; }
+        try { seen = localStorage.getItem('pbe_intro_v2') === '1'; localStorage.setItem('pbe_intro_v2', '1'); } catch (e) { seen = true; }
+        if (location.hash === '#intro') seen = false;
         if (seen || !document.body) return Promise.resolve();
+        const talk = currentLang === 'en'
+            ? { ai: 'AI', idea: 'Like this?', fix: 'Better like this' }
+            : { ai: 'IA', idea: '¿Y así?', fix: 'Mejor así' };
         const intro = document.createElement('div');
         intro.className = 'intro';
         intro.innerHTML =
             `<div class="intro__mark"><svg class="intro__logo" viewBox="0 0 50 28" aria-hidden="true">${pbePaths}</svg>` +
             '<span class="intro__sel" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>' +
+            `<div class="canvas-cursor canvas-cursor--ai" aria-hidden="true">${pointerSvg}<span>${talk.ai}</span></div>` +
+            `<div class="canvas-cursor canvas-cursor--human" aria-hidden="true">${pointerSvg}<span>Patricio</span></div>` +
             `<button type="button" class="intro__skip">${currentLang === 'en' ? 'Skip intro' : 'Saltar intro'}</button>`;
         document.documentElement.classList.add('intro-on');
         document.body.appendChild(intro);
@@ -635,16 +801,17 @@ if (!prefersReducedMotion) {
             }
             intro.addEventListener('click', close);
             addEventListener('keydown', onKey);
-            setTimeout(close, 2300);
+            setTimeout(close, 7500); // respaldo, por si el navegador pausa la animación
+            playIntro(intro, talk, () => closed).then(close, close);
         });
     })();
 
     // 2. Cargo que rota en el hero (sale más rápido de lo que entra)
     const rotatorWord = document.querySelector('.hero__rotator-word');
-    // Los mismos cargos de su CV y LinkedIn, en el idioma del selector
+    // Los mismos textos del titular de LinkedIn, en el idioma del selector
     const rolesByLang = {
-        es: ['AI Product Designer', 'Diseñador UX/UI & Product Specialist', 'Diseñador Multimedia'],
-        en: ['AI Product Designer', 'UX/UI Designer & Product Specialist', 'Multimedia Designer']
+        es: ['AI Product Designer', 'UX/UI', 'Diseño productos digitales con IA generativa, manteniendo a las personas en control', 'Figma · Gemini · Claude'],
+        en: ['AI Product Designer', 'UX/UI', 'I design digital products with generative AI, keeping people in control', 'Figma · Gemini · Claude']
     };
     const rolesNow = () => rolesByLang[currentLang] || rolesByLang.es;
     let roleIndex = 0;
@@ -652,8 +819,10 @@ if (!prefersReducedMotion) {
     function startRotator() {
         if (!rotatorWord || rotatorStarted) return;
         rotatorStarted = true;
-        setInterval(() => {
-            if (document.hidden) return;
+        // Las frases largas se quedan más tiempo, para alcanzar a leerlas
+        const holdTime = () => 2600 + rolesNow()[roleIndex].length * 35;
+        const next = () => {
+            if (document.hidden) { setTimeout(next, 1000); return; }
             rotatorWord.classList.add('is-out');
             setTimeout(() => {
                 const roles = rolesNow();
@@ -663,8 +832,10 @@ if (!prefersReducedMotion) {
                 rotatorWord.classList.add('is-below');
                 void rotatorWord.offsetWidth; // fija la posición inicial antes de entrar
                 rotatorWord.classList.remove('is-below');
+                setTimeout(next, holdTime());
             }, 360);
-        }, 3400);
+        };
+        setTimeout(next, holdTime());
     }
 
     document.addEventListener('langchange', () => {
@@ -676,7 +847,6 @@ if (!prefersReducedMotion) {
         es: { frame: 'Hero · Frame', ai: 'IA', suggest: 'IA sugiere', approved: 'Aprobado' },
         en: { frame: 'Hero · Frame', ai: 'AI', suggest: 'AI suggests', approved: 'Approved' }
     };
-    const pointerSvg = '<svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M1.5 1.5l14 7.6-6.2 1.6-3.4 6.8-4.4-16z" fill="currentColor" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>';
     const checkSvg = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
     const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -795,13 +965,15 @@ if (!prefersReducedMotion) {
         layer.classList.add('is-settled');
         await wait(500);
         human.classList.add('is-gone');
+        // La IA descansa junto al nombre, para no tapar las frases largas del titular
+        await glideTo(ai, Math.min(tb.x + tb.w + 28, tb.W - 60), tb.y + tb.h * 0.35, 700);
         followPointer(hero, ai);
     }
 
     runHeroCanvas().catch(startRotator);
 
     // 3. Tarjetas en cascada (40 ms entre una y otra)
-    const staggerSelector = '.experience-card, .skill-card, .project-card, .cert-card, .credly-badge, .news-card';
+    const staggerSelector = '.experience-card, .method-card, .earlier__item, .skill-card, .project-card, .cert-card, .credly-badge, .news-card';
     document.querySelectorAll('.reveal').forEach(section => {
         const items = section.querySelectorAll(staggerSelector);
         if (!items.length) return;

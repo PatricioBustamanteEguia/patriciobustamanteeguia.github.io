@@ -2330,9 +2330,9 @@ html.case-open {
     animation: strokeDraw 0.6s cubic-bezier(0.65, 0, 0.35, 1) forwards;
 }
 
-.intro__logo path:nth-child(1) { animation-delay: 0.15s; }
-.intro__logo path:nth-child(2) { animation-delay: 0.6s; }
-.intro__logo path:nth-child(3) { animation-delay: 1.05s; }
+.intro__logo path:nth-child(1) { animation-delay: 0.1s; }
+.intro__logo path:nth-child(2) { animation-delay: 0.45s; }
+.intro__logo path:nth-child(3) { animation-delay: 0.8s; }
 
 .intro__sel {
     position: absolute;
@@ -2340,7 +2340,7 @@ html.case-open {
     border: 1.5px solid var(--accent-primary);
     opacity: 0;
     transform: scale(1.06);
-    animation: introSel 0.4s 1.55s var(--ease-out-expo) forwards;
+    animation: introSel 0.4s 1.3s var(--ease-out-expo) forwards;
 }
 
 .intro__sel i {
@@ -2355,6 +2355,40 @@ html.case-open {
 .intro__sel i:nth-of-type(2) { right: -5px; top: -5px; }
 .intro__sel i:nth-of-type(3) { left: -5px; bottom: -5px; }
 .intro__sel i:nth-of-type(4) { right: -5px; bottom: -5px; }
+
+.intro__logo path {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: stroke 0.25s ease;
+}
+
+.intro__logo path.is-ai {
+    stroke: #0F766E;
+}
+
+.intro .canvas-cursor {
+    z-index: 2;
+    pointer-events: none;
+}
+
+.intro .canvas-cursor span {
+    font-size: 13px;
+}
+
+.intro__bit {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.intro__bit--0 { background: var(--accent-primary); }
+.intro__bit--1 { border-radius: 50%; background: #0F766E; }
+.intro__bit--2 { border: 2.5px solid var(--text-heading); border-radius: 50%; }
+.intro__bit--3 { background: var(--status-dot); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
 
 @keyframes introSel {
     to { opacity: 1; transform: scale(1); }
@@ -2990,4 +3024,217 @@ header[id] {
 /* Las tarjetas de casos nunca son más anchas que la pantalla (360 px) */
 .project-card {
     min-width: 0;
+}
+
+/* ==========================================================================
+   METODOLOGÍAS, EXPERIENCIA ANTERIOR Y HERRAMIENTAS (dic 2026)
+   ========================================================================== */
+.subsection-title {
+    margin: 3rem 0 1.25rem;
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--text-heading);
+    text-align: center;
+}
+
+.methods__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.75rem 2rem;
+    list-style: none;
+}
+
+.method-card {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+}
+
+.method-card__icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    background: #EFF6FF;
+    color: var(--accent-primary);
+}
+
+.js-motion .method-card__icon path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1.1s 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.js-motion .reveal--visible .method-card__icon path {
+    stroke-dashoffset: 0;
+}
+
+.method-card__name {
+    margin-bottom: 0.2rem;
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--text-heading);
+}
+
+.method-card__desc {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--text-primary);
+}
+
+.earlier__list {
+    list-style: none;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.earlier__item {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: 0.35rem 1.5rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--text-primary);
+}
+
+.earlier__period {
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.earlier__who strong {
+    display: block;
+    font-weight: 600;
+    color: var(--text-heading);
+}
+
+.skills__grid--tools {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.skills__grid--areas {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.skills__grid--areas .skill-card {
+    padding: 1.5rem;
+}
+
+.skills__grid--areas .skill-card__title {
+    font-size: 1.0625rem;
+    line-height: 1.35;
+    margin-bottom: 0.9rem;
+}
+
+.tool-card .skill-card__title {
+    margin-bottom: 0.4rem;
+}
+
+.tool-card__desc {
+    margin-bottom: 1.25rem;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--text-primary);
+}
+
+.tool-card__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+}
+
+.tool-chip {
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--bg-primary);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--text-heading);
+}
+
+.tool-chip--key {
+    border-color: var(--accent-primary);
+    background: var(--accent-primary);
+    color: var(--text-inverse);
+}
+
+.js-motion .tool-chip {
+    opacity: 0;
+    transform: translateY(8px) scale(0.94);
+    transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition-delay: calc(350ms + var(--ci, 0) * 60ms);
+}
+
+.js-motion .reveal--visible .tool-chip {
+    opacity: 1;
+    transform: none;
+}
+
+@media (max-width: 1100px) {
+    .skills__grid--areas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 860px) {
+    .methods__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .earlier__item {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .methods__grid,
+    .skills__grid--tools,
+    .skills__grid--areas {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tool-card {
+        padding: 1.5rem;
+    }
+}
+
+/* La frase larga del titular baja a dos líneas; el alto queda reservado para que nada salte */
+@media (max-width: 860px) {
+    .js-motion .hero__role {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 2.7em;
+    }
+
+    .js-motion .hero__rotator {
+        white-space: normal;
+        text-wrap: balance;
+    }
+}
+
+@media (max-width: 345px) {
+    .js-motion .hero__role {
+        min-height: 4.05em;
+    }
+}
+
+@media (max-width: 345px) {
+    .experience__grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .experience-card__header {
+        flex-wrap: wrap;
+    }
 }
