@@ -569,7 +569,7 @@ footer a:hover{color:#fff;text-decoration:underline}
   const end=new Date(start); end.setDate(start.getDate()+1);
   const y=start.getFullYear();
   $('#yy').textContent=$('#yy2').textContent=String(y).slice(2);
-  document.title='TechFuture '+y+' · Conferencia de tecnología (rediseño)';
+  document.title='TechFuture '+y+' · Rediseño (prototipo) | Patricio Bustamante';
   const sameMonth=start.getMonth()===end.getMonth();
   $('#dateLabel').textContent= sameMonth
     ? `${start.getDate()} y ${end.getDate()} de ${meses[start.getMonth()]}, ${y}`
