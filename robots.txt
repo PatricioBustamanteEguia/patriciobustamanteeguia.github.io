@@ -13,4 +13,4 @@ Disallow: /
 User-agent: ccbot
 Disallow: /
 
-Sitemap: https://patriciobustamante.site/sitemap.xml
+Sitemap: https://patriciobustamanteeguia.github.io/sitemap.xml

@@ -1,9 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://patriciobustamante.site/</loc>
-    <lastmod>2026-04-16</lastmod>
-    <changefreq>weekly</changefreq>
+    <loc>https://patriciobustamanteeguia.github.io/</loc>
+    <lastmod>2026-12-27</lastmod>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://patriciobustamanteeguia.github.io/casos/8brains/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://patriciobustamanteeguia.github.io/casos/nonna-ia/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://patriciobustamanteeguia.github.io/casos/dressup/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://patriciobustamanteeguia.github.io/casos/coyote-bags/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://patriciobustamanteeguia.github.io/casos/sr-compost/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://patriciobustamanteeguia.github.io/casos/tech-future/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://patriciobustamanteeguia.github.io/casos/tech-future/rediseno/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.6</priority>
   </url>
 </urlset>

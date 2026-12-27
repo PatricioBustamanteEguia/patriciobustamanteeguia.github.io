@@ -193,7 +193,7 @@ const translations = {
         "contact.msg_api_error": "Ocurrió un error al enviar. Intenta de nuevo o escríbeme directo a pbustamanteeguia.ux@gmail.com",
 
         // Footer
-        "footer.text": "© 2026 Patricio Bustamante Eguía — AI Product Designer & UX/UI Specialist."
+        "footer.text": "© 2026 Patricio Bustamante Eguía — AI Product Designer & UX/UI Designer."
     },
     en: {
         // Nav
@@ -388,7 +388,7 @@ const translations = {
         "contact.msg_api_error": "An error occurred while sending. Please try again or email me directly at pbustamanteeguia.ux@gmail.com",
 
         // Footer
-        "footer.text": "© 2026 Patricio Bustamante Eguía — AI Product Designer & UX/UI Specialist."
+        "footer.text": "© 2026 Patricio Bustamante Eguía — AI Product Designer & UX/UI Designer."
     }
 };
 
