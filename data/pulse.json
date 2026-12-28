@@ -1,26 +1,26 @@
 {
-  "updated": "2026-12-17T23:45:00.000Z",
+  "updated": "2026-12-28T21:48:16.555Z",
   "items": [
     {
       "source": "Nielsen Norman Group",
-      "title": "Top 10 UX Study Guides and Glossaries: 2026 Edition",
-      "url": "https://www.nngroup.com/articles/top-guides-2026/",
-      "date": "2026-12-11T18:00:00.000Z",
-      "summary": "The study guides and glossaries that were most popular in 2026"
+      "title": "Top 10 UX Videos of 2026",
+      "url": "https://www.nngroup.com/articles/top-videos-2026/",
+      "date": "2026-12-25T18:00:00.000Z",
+      "summary": "The videos published in 2026 that were most popular at launch"
     },
     {
       "source": "UX Collective",
-      "title": "Keeping a conversation honest",
-      "url": "https://uxdesign.cc/keeping-a-conversation-honest-1b4a7708dd29",
-      "date": "2026-12-16T22:42:22.000Z",
-      "summary": "I built an AI to remember a Yale symposium. The hard part was stopping it from making things up."
+      "title": "My favorite design in the Japanese New Year",
+      "url": "https://uxdesign.cc/my-favorite-design-in-the-japanese-new-year-07920fe20150",
+      "date": "2026-12-28T10:23:59.000Z",
+      "summary": "On not asking &#x201C;Why?&#x201D; five times Continue reading on UX Collective »"
     },
     {
       "source": "UX Planet",
-      "title": "How to Avoid the Vibe-Coded Design Look When Building with Claude",
-      "url": "https://uxplanet.org/how-to-avoid-the-vibe-coded-design-look-when-building-with-claude-a7f05ebdaf0d",
-      "date": "2026-12-17T13:08:49.000Z",
-      "summary": ""
+      "title": "10 Plugins That Will 10x Your Claude",
+      "url": "https://uxplanet.org/10-plugins-that-will-10x-your-claude-b6003a31b6f6",
+      "date": "2026-12-28T19:50:41.000Z",
+      "summary": "Claude AI models and Claude Code are becoming smarter and more powerful with every new release. But even the smartest AI model has&#x2026; Continue reading o…"
     }
   ]
 }
