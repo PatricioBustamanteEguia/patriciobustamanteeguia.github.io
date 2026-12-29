@@ -13,8 +13,8 @@ const translations = {
         "nav.lang_btn_title": "Switch to English",
 
         // Hero
-        "hero.badge": "Disponible para nuevos proyectos / Consultoría",
-        "hero.badge_aria": "Estado: Disponible para nuevos proyectos o consultoría",
+        "hero.badge": "Disponible para nuevas oportunidades",
+        "hero.badge_aria": "Estado: Disponible para nuevas oportunidades",
         "hero.role": "AI Product Designer | UX/UI | Diseño productos digitales con IA generativa, manteniendo a las personas en control | Figma · Gemini · Claude",
         "hero.desc": "Conecto metodologías centradas en las personas con capacidades de IA generativa para crear interfaces inteligentes y dar vida a nuevas ideas.",
         "hero.cta_projects": "Ver Casos de Estudio ↓",
@@ -208,8 +208,8 @@ const translations = {
         "nav.lang_btn_title": "Cambiar a español",
 
         // Hero
-        "hero.badge": "Available for new projects / Consulting",
-        "hero.badge_aria": "Status: Available for new projects or consulting",
+        "hero.badge": "Open to new opportunities",
+        "hero.badge_aria": "Status: Open to new opportunities",
         "hero.role": "AI Product Designer | UX/UI | I design digital products with generative AI, keeping people in control | Figma · Gemini · Claude",
         "hero.desc": "I connect human-centered methodologies with generative AI capabilities to create intelligent interfaces and bring new ideas to life.",
         "hero.cta_projects": "View Case Studies ↓",
