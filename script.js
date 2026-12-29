@@ -1241,49 +1241,33 @@ function decodeEntities(value) {
 }
 const pulseText = value => escapeHtml(decodeEntities(value));
 
-// Portadas con motion del Weekly Pulse. Cada portada se dibuja con la noticia de la semana
-// (sin fotos de otros sitios). Una idea distinta en cada tarjeta: pulso, wireframe y tipografía.
-const PULSE_ART = ['pulse', 'wire', 'type'];
-function pulseSeed(text) {
-    let h = 2166136261;
-    for (const ch of String(text)) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); }
-    return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 1000) / 1000; };
-}
-function pulseArt(kind, n) {
-    const rnd = pulseSeed((n.title || '') + (n.source || ''));
-    if (kind === 'pulse') {
-        // Línea de pulso: ritmo calmo con un latido, distinto cada semana según el título
-        const pts = [];
-        const beat = 9 + Math.floor(rnd() * 6);
-        for (let x = 0, k = 0; x <= 320; x += 13.3, k++) {
-            let y = 62 + (rnd() - 0.5) * 18;
-            if (k === beat) y = 14; else if (k === beat + 1) y = 98; else if (k === beat - 1) y = 54;
-            pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
-        }
-        const line = 'M' + pts.join(' L');
-        return `<svg class="pulse-art pulse-art--pulse" viewBox="0 0 320 110" preserveAspectRatio="none" aria-hidden="true">
-            <path class="pulse-art__area" fill="currentColor" fill-opacity="0.06" d="${line} L320,110 L0,110 Z"/>
-            <path class="pulse-art__line" fill="none" stroke="currentColor" stroke-width="2" pathLength="1" d="${line}"/>
-            <circle class="pulse-art__dot" fill="currentColor" r="4" style="offset-path: path('${line}')"/>
-        </svg>`;
+// Portadas con motion del Weekly Pulse, hechas con la noticia de la semana (sin fotos de otros sitios).
+// Vista previa: una dirección distinta en cada tarjeta para comparar.
+const PULSE_ART = ['aurora', 'stack', 'kinetic'];
+// Colores fuertes por tarjeta (sobre el fondo claro de cada portada)
+const PULSE_ACCENTS = [
+    ['#6366F1', '#EC4899', '#22D3EE'],
+    ['#0F766E', '#10B981', '#3B82F6'],
+    ['#EA580C', '#E11D48', '#F59E0B']
+];
+function pulseArt(kind, n, i) {
+    const [a1, a2, a3] = PULSE_ACCENTS[i % PULSE_ACCENTS.length];
+    const vars = `--a1:${a1};--a2:${a2};--a3:${a3}`;
+    if (kind === 'aurora') {
+        // Manchas de color vivo que se mueven lento y siguen al mouse
+        return `<div class="pa pa--aurora" style="${vars}" aria-hidden="true"><i></i><i></i><i></i></div>`;
     }
-    if (kind === 'wire') {
-        // Wireframe que se arma solo: barra, bloque de imagen, líneas de texto y botón
-        const w1 = 55 + Math.round(rnd() * 25), w2 = 35 + Math.round(rnd() * 30), w3 = 45 + Math.round(rnd() * 30);
-        return `<div class="pulse-art pulse-art--wire" aria-hidden="true">
-            <i style="--d:0;--w:100%" class="is-bar"></i>
-            <i style="--d:1;--w:46%" class="is-img"></i>
-            <i style="--d:2;--w:${w1}%" class="is-line"></i>
-            <i style="--d:3;--w:${w2}%" class="is-line"></i>
-            <i style="--d:4;--w:${w3}%" class="is-line"></i>
-            <i style="--d:5;--w:30%" class="is-btn"></i>
-        </div>`;
+    if (kind === 'stack') {
+        // Pantallas apiladas en perspectiva que se separan al aparecer y se inclinan con el mouse
+        const card = c => `<div class="pa-card pa-card--${c}"><b></b><b></b><b></b></div>`;
+        return `<div class="pa pa--stack" style="${vars}" aria-hidden="true"><div class="pa-stack__plane">${card(1)}${card(2)}${card(3)}</div></div>`;
     }
-    // Tipografía cinética: la palabra más larga del título pasa en grande, como titular de revista
+    // Tipografía cinética: la palabra clave del titular entra letra por letra con un subrayado de color
     const words = String(n.title || '').split(/[^\p{L}\p{N}]+/u).filter(w => w.length > 3);
-    const word = (words.sort((a, b) => b.length - a.length)[0] || n.source || 'UX').toUpperCase();
-    const text = escapeHtml(word);
-    return `<div class="pulse-art pulse-art--type" aria-hidden="true"><span>${text}&nbsp;·&nbsp;${text}&nbsp;·&nbsp;${text}&nbsp;·&nbsp;</span></div>`;
+    const word = (words.sort((x, y) => y.length - x.length)[0] || n.source || 'UX').toUpperCase().slice(0, 12);
+    const fs = Math.max(30, Math.min(56, Math.floor(300 / (word.length * 0.68))));
+    const letters = Array.from(word).map((ch, k) => `<i style="--k:${k}">${escapeHtml(ch)}</i>`).join('');
+    return `<div class="pa pa--kinetic" style="${vars};--fs:${fs}px" aria-hidden="true"><span class="pa-k__word">${letters}<b class="pa-k__bar"></b></span></div>`;
 }
 
 function renderPulse(items) {
@@ -1297,7 +1281,7 @@ function renderPulse(items) {
                 <div class="news-card__cover" style="--cover:${pulseColors[i % pulseColors.length].bg};--cover-ink:${pulseColors[i % pulseColors.length].ink}">
                     <span class="news-card__cover-source">${pulseText(n.source)}</span>
                     <span class="news-card__cover-date">${escapeHtml(date)}</span>
-                    ${pulseArt(PULSE_ART[i % PULSE_ART.length], { title: decodeEntities(n.title), source: decodeEntities(n.source) })}
+                    ${pulseArt(PULSE_ART[i % PULSE_ART.length], { title: decodeEntities(n.title), source: decodeEntities(n.source) }, i)}
                 </div>
                 <div class="news-card__content">
                     <h3 class="news-card__title">${pulseText(n.title)}</h3>
@@ -1317,6 +1301,15 @@ function renderPulse(items) {
     } else {
         covers.forEach(c => c.classList.add('is-live'));
     }
+    // Las portadas reaccionan al mouse (en celular se mueven solas)
+    if (!prefersReducedMotion) covers.forEach(c => {
+        c.addEventListener('pointermove', e => {
+            const r = c.getBoundingClientRect();
+            c.style.setProperty('--mx', (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
+            c.style.setProperty('--my', (((e.clientY - r.top) / r.height) * 2 - 1).toFixed(3));
+        });
+        c.addEventListener('pointerleave', () => { c.style.setProperty('--mx', 0); c.style.setProperty('--my', 0); });
+    });
 }
 
 function fetchWeeklyPulse() {

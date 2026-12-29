@@ -3240,134 +3240,136 @@ header[id] {
 }
 
 /* ==========================================================================
-   WEEKLY PULSE: PORTADAS CON MOTION (dic 2026)
-   Se dibujan con la noticia de la semana, en el color de cada portada.
+   WEEKLY PULSE: PORTADAS CON MOTION v2 (dic 2026)
+   Vista previa con 3 direcciones: aurora de color, pantallas apiladas y tipografía cinética.
    Sin motion (reduced-motion o sin JavaScript) se ven quietas y completas.
    ========================================================================== */
+.news-card__cover { --mx: 0; --my: 0; }
 .news-card__cover::after { z-index: 0; }
 .news-card__cover-source, .news-card__cover-date { z-index: 2; }
-.pulse-art {
-    position: absolute;
-    z-index: 1;
-    pointer-events: none;
-    color: var(--cover-ink, #1E3A8A);
-}
+.pa { position: absolute; z-index: 1; pointer-events: none; }
 
-/* 1. Línea de pulso */
-.pulse-art--pulse {
-    left: 0;
-    right: 0;
-    bottom: 2.6rem;
-    width: 100%;
-    height: 44%;
-    overflow: visible;
-}
-.pulse-art__line {
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linejoin: round;
-    stroke-linecap: round;
-    vector-effect: non-scaling-stroke;
-    opacity: 0.55;
-}
-.pulse-art__area {
-    fill: currentColor;
-    opacity: 0.06;
-}
-.pulse-art__dot {
-    fill: currentColor;
-    opacity: 0;
-}
-.js-motion .pulse-art__line {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-}
-.js-motion .pulse-art__area { opacity: 0; transition: opacity 1s ease 1.2s; }
-.js-motion .is-live .pulse-art__line { animation: pulseDraw 1.6s var(--ease-out-expo) forwards; }
-.js-motion .is-live .pulse-art__area { opacity: 0.06; }
-.js-motion .is-live .pulse-art__dot {
-    offset-rotate: 0deg;
-    animation: pulseDot 5.5s ease-in-out 1.6s infinite;
-}
-@keyframes pulseDraw { to { stroke-dashoffset: 0; } }
-@keyframes pulseDot {
-    0% { offset-distance: 0%; opacity: 0; }
-    8% { opacity: 0.9; }
-    92% { opacity: 0.9; }
-    100% { offset-distance: 100%; opacity: 0; }
-}
-
-/* 2. Wireframe que se arma */
-.pulse-art--wire {
-    right: 1.25rem;
-    bottom: 1.1rem;
-    width: 46%;
-    height: 62%;
-    display: grid;
-    grid-template-rows: 9px 1fr 6px 6px 6px 12px;
-    gap: 7px;
-    padding: 10px;
-    border: 1.5px solid currentColor;
-    border-radius: 10px;
-    opacity: 0.5;
-}
-.pulse-art--wire i {
-    display: block;
-    width: var(--w);
-    border-radius: 4px;
-    background: currentColor;
-    opacity: 0.35;
-    transform-origin: left center;
-}
-.pulse-art--wire .is-bar { opacity: 0.25; }
-.pulse-art--wire .is-img { opacity: 0.18; border-radius: 6px; }
-.pulse-art--wire .is-btn { opacity: 0.6; border-radius: 6px; }
-.js-motion .pulse-art--wire { opacity: 0; transform: translateY(8px); transition: opacity .5s ease, transform .6s var(--ease-out-expo); }
-.js-motion .pulse-art--wire i { transform: scaleX(0); }
-.js-motion .is-live .pulse-art--wire { opacity: 0.5; transform: none; }
-.js-motion .is-live .pulse-art--wire i {
-    animation: wireBuild .7s var(--ease-out-expo) forwards;
-    animation-delay: calc(.25s + var(--d) * .14s);
-}
-.js-motion .is-live .pulse-art--wire .is-btn {
-    animation: wireBuild .7s var(--ease-out-expo) forwards, wirePress 4s ease-in-out 2.4s infinite;
-    animation-delay: calc(.25s + var(--d) * .14s), 2.4s;
-}
-@keyframes wireBuild { to { transform: scaleX(1); } }
-@keyframes wirePress {
-    0%, 82%, 100% { transform: scaleX(1); opacity: .6; }
-    88% { transform: scale(.94); opacity: .9; }
-}
-
-/* 3. Tipografía cinética */
-.pulse-art--type {
-    left: 0;
-    right: 0;
-    bottom: 2.5rem;
+/* A. Aurora de color */
+.pa--aurora {
+    inset: 0;
     overflow: hidden;
+    -webkit-mask-image: linear-gradient(100deg, transparent 18%, #000 58%);
+    mask-image: linear-gradient(100deg, transparent 18%, #000 58%);
+}
+.pa--aurora i {
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    mix-blend-mode: multiply;
+    translate: calc(var(--mx) * 22px) calc(var(--my) * 16px);
+    transition: translate .6s var(--ease-out-expo);
+}
+.pa--aurora i:nth-child(1) { right: -70px; top: -120px; background: radial-gradient(circle, var(--a1) 0, transparent 66%); }
+.pa--aurora i:nth-child(2) { right: 40px; bottom: -150px; background: radial-gradient(circle, var(--a2) 0, transparent 64%); translate: calc(var(--mx) * -18px) calc(var(--my) * -12px); }
+.pa--aurora i:nth-child(3) { right: -110px; bottom: -70px; background: radial-gradient(circle, var(--a3) 0, transparent 62%); }
+.js-motion .pa--aurora { opacity: 0; transition: opacity 1s ease; }
+.js-motion .is-live .pa--aurora { opacity: 1; }
+.js-motion .is-live .pa--aurora i:nth-child(1) { animation: auroraA 11s ease-in-out infinite alternate; }
+.js-motion .is-live .pa--aurora i:nth-child(2) { animation: auroraB 13s ease-in-out infinite alternate; }
+.js-motion .is-live .pa--aurora i:nth-child(3) { animation: auroraC 9s ease-in-out infinite alternate; }
+@keyframes auroraA { to { transform: translate(-22%, 18%) scale(1.15); } }
+@keyframes auroraB { to { transform: translate(18%, -24%) scale(.9); } }
+@keyframes auroraC { to { transform: translate(-30%, -12%) scale(1.2); } }
+
+/* B. Pantallas apiladas en perspectiva */
+.pa--stack {
+    right: 9%;
+    top: 6%;
+    bottom: 6%;
+    width: 50%;
+    translate: calc(var(--mx) * 10px) calc(var(--my) * 8px);
+    transition: translate .5s var(--ease-out-expo);
+}
+.pa-stack__plane {
+    position: absolute;
+    inset: 0;
+    transform: rotate(-30deg) skewX(26deg) scaleY(.82);
+}
+.pa-card {
+    position: absolute;
+    left: 6%;
+    width: 70%;
+    height: 34%;
+    padding: 10px;
+    display: grid;
+    align-content: start;
+    gap: 7px;
+    border-radius: 12px;
+    box-shadow: 0 22px 30px -14px rgba(15, 23, 42, .45);
+    transition: translate .6s var(--ease-out-expo);
+}
+.pa-card b { display: block; height: 7px; border-radius: 4px; background: rgba(255, 255, 255, .75); }
+.pa-card b:nth-child(1) { width: 70%; }
+.pa-card b:nth-child(2) { width: 90%; opacity: .6; }
+.pa-card b:nth-child(3) { width: 40%; height: 11px; margin-top: 4px; }
+.pa-card--1 { top: 64%; background: var(--cover-ink, #1E3A8A); }
+.pa-card--2 { top: 39%; background: var(--a2); }
+.pa-card--3 { top: 14%; background: #FFFFFF; }
+.pa-card--3 b { background: var(--a1); opacity: .9; }
+.pa-card--3 b:nth-child(2) { background: rgba(15, 23, 42, .15); }
+.news-card:hover .pa-card--3 { translate: 0 -12px; }
+.news-card:hover .pa-card--1 { translate: 0 10px; }
+.js-motion .pa-card { opacity: 0; }
+.js-motion .is-live .pa-card { animation: stackIn .9s var(--ease-out-expo) forwards, stackFloat 5s ease-in-out infinite alternate; }
+.js-motion .is-live .pa-card--1 { animation-delay: .1s, 1s; }
+.js-motion .is-live .pa-card--2 { animation-delay: .25s, 1.4s; }
+.js-motion .is-live .pa-card--3 { animation-delay: .4s, 1.8s; }
+@keyframes stackIn { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+@keyframes stackFloat { from { transform: none; } to { transform: translateY(-8px); } }
+
+/* C. Tipografía cinética */
+.pa--kinetic {
+    left: 1.5rem;
+    right: 1.25rem;
+    bottom: 3rem;
+    color: var(--cover-ink, #9A3412);
+}
+.pa-k__word {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    padding: 0 .1em .06em;
+    font-family: var(--font-heading);
+    font-size: var(--fs, 48px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
     white-space: nowrap;
 }
-.pulse-art--type span {
-    display: inline-block;
-    font-family: var(--font-heading);
-    font-size: 4rem;
-    font-weight: 800;
-    line-height: 1;
-    letter-spacing: -0.03em;
-    color: currentColor;
-    opacity: 0.16;
-    padding-left: 1.5rem;
+.pa-k__word i { position: relative; z-index: 1; display: inline-block; font-style: normal; }
+.pa-k__bar {
+    position: absolute;
+    z-index: 0;
+    left: 0;
+    right: 0;
+    bottom: .12em;
+    height: .36em;
+    border-radius: 3px;
+    background: var(--a3);
+    transform-origin: left center;
 }
-.js-motion .pulse-art--type span { opacity: 0; transform: translateX(6%); transition: opacity .8s ease, transform 1s var(--ease-out-expo); }
-.js-motion .is-live .pulse-art--type span {
-    opacity: 0.16;
-    transform: none;
-    animation: typeDrift 22s linear 1s infinite;
+.js-motion .is-live .pa-k__word i { animation: kLetter 7s var(--ease-out-expo) infinite; animation-delay: calc(var(--k) * .045s); }
+.js-motion .is-live .pa-k__bar { animation: kBar 7s var(--ease-out-expo) infinite; }
+.js-motion .pa-k__word i, .js-motion .pa-k__bar { visibility: hidden; }
+.js-motion .is-live .pa-k__word i, .js-motion .is-live .pa-k__bar { visibility: visible; }
+@keyframes kLetter {
+    0% { transform: translateY(110%); }
+    12%, 80% { transform: none; }
+    92%, 100% { transform: translateY(-110%); }
 }
-@keyframes typeDrift { to { transform: translateX(-33.33%); } }
+@keyframes kBar {
+    0%, 14% { transform: scaleX(0); transform-origin: left center; }
+    26%, 74% { transform: scaleX(1); transform-origin: left center; }
+    75% { transform-origin: right center; }
+    86%, 100% { transform: scaleX(0); transform-origin: right center; }
+}
 
-/* La portada no anima mientras la tarjeta está fuera de pantalla ni con reduced-motion */
 @media (prefers-reduced-motion: reduce) {
-    .pulse-art, .pulse-art * { animation: none !important; transition: none !important; }
+    .pa, .pa * { animation: none !important; transition: none !important; translate: none !important; }
 }
