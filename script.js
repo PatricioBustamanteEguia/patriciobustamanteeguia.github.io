@@ -1312,7 +1312,7 @@ function renderPulse(items) {
     if ('IntersectionObserver' in window) {
         const io = new IntersectionObserver(entries => entries.forEach(e => {
             if (e.isIntersecting) { e.target.classList.add('is-live'); io.unobserve(e.target); }
-        }), { threshold: 0.35 });
+        }), { threshold: 0.2 });
         covers.forEach(c => io.observe(c));
     } else {
         covers.forEach(c => c.classList.add('is-live'));

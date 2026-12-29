@@ -3244,9 +3244,11 @@ header[id] {
    Se dibujan con la noticia de la semana, en el color de cada portada.
    Sin motion (reduced-motion o sin JavaScript) se ven quietas y completas.
    ========================================================================== */
+.news-card__cover::after { z-index: 0; }
+.news-card__cover-source, .news-card__cover-date { z-index: 2; }
 .pulse-art {
     position: absolute;
-    z-index: 0;
+    z-index: 1;
     pointer-events: none;
     color: var(--cover-ink, #1E3A8A);
 }
@@ -3342,25 +3344,24 @@ header[id] {
 .pulse-art--type {
     left: 0;
     right: 0;
-    bottom: 1.9rem;
+    bottom: 2.5rem;
     overflow: hidden;
     white-space: nowrap;
 }
 .pulse-art--type span {
     display: inline-block;
     font-family: var(--font-heading);
-    font-size: 3.4rem;
-    font-weight: 700;
+    font-size: 4rem;
+    font-weight: 800;
     line-height: 1;
     letter-spacing: -0.03em;
-    color: transparent;
-    -webkit-text-stroke: 1.2px currentColor;
-    opacity: 0.35;
+    color: currentColor;
+    opacity: 0.16;
     padding-left: 1.5rem;
 }
 .js-motion .pulse-art--type span { opacity: 0; transform: translateX(6%); transition: opacity .8s ease, transform 1s var(--ease-out-expo); }
 .js-motion .is-live .pulse-art--type span {
-    opacity: 0.35;
+    opacity: 0.16;
     transform: none;
     animation: typeDrift 22s linear 1s infinite;
 }
