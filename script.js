@@ -1242,7 +1242,7 @@ function decodeEntities(value) {
 const pulseText = value => escapeHtml(decodeEntities(value));
 
 // Portadas con motion del Weekly Pulse, hechas con la noticia de la semana (sin fotos de otros sitios).
-// Vista previa: una dirección distinta en cada tarjeta para comparar.
+// Una dirección distinta en cada tarjeta: aurora de color, pantallas apiladas y palabra que entra.
 const PULSE_ART = ['aurora', 'stack', 'kinetic'];
 // Colores fuertes por tarjeta (sobre el fondo claro de cada portada)
 const PULSE_ACCENTS = [
