@@ -82,6 +82,8 @@ nav.scroll a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .fig a{display:block}
 .cap{font-size:14px;color:var(--soft);margin-top:10px}
 .src{font-size:14px;color:var(--soft);margin:10px 0 0}
+.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px;align-items:start;max-width:980px}
+.phones.two{max-width:660px}
 .pages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 @media(max-width:700px){.pages{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
@@ -137,8 +139,8 @@ ol.refs{padding-left:20px;margin:0}ol.refs li{margin-bottom:10px;max-width:90ch}
       <div class="facts">
         <div><b>Mi rol</b><span>Product designer y dueño del producto: alcance, flujo, experiencia y criterio de diseño</span></div>
         <div><b>Para quién</b><span>Diseñadores UX/UI freelance y agencias pequeñas</span></div>
-        <div><b>Entregable</b><span>App web en desarrollo, de la versión 1.1 a la 1.3</span></div>
-        <div><b>Fecha y estado</b><span>17 al 23 de diciembre de 2026 · en desarrollo, aún privada</span></div>
+        <div><b>Entregable</b><span>App web en desarrollo, de la versión 1.1 a la 1.4</span></div>
+        <div><b>Fecha y estado</b><span>17 al 29 de diciembre de 2026 · en desarrollo, aún privada</span></div>
       </div>
     </div>
     <figure class="fig">
@@ -157,6 +159,7 @@ ol.refs{padding-left:20px;margin:0}ol.refs li{margin-bottom:10px;max-width:90ch}
   <a href="#iteraciones">Iteraciones</a>
   <a href="#v12">Versión 1.2</a>
   <a href="#v13">Versión 1.3</a>
+  <a href="#v14">Versión 1.4</a>
   <a href="#resultados">Resultados</a>
   <a href="#aprendizajes">Aprendizajes</a>
 </nav>
@@ -534,12 +537,79 @@ ol.refs{padding-left:20px;margin:0}ol.refs li{margin-bottom:10px;max-width:90ch}
   </div>
 </section>
 
-<section class="band" id="resultados">
+<section class="band" id="v14">
   <div class="wrap">
-    <span class="step">10 · Resultados</span>
+    <span class="step">10 · Versión 1.4 · en vista previa</span>
+    <h2>Que 8Brains diseñe, no yo</h2>
+    <p>Lo que yo le pasaba a 8Brains eran ejemplos para entender a dónde llegar, no reglas para copiar. Mi pedido fue claro: “un diseño bonito, con colores apropiados, con un design system coherente y que no alucine”, basado en la investigación.</p>
+    <div class="grid2" style="margin-top:24px">
+      <div class="card">
+        <h3>Lo que dejó de hacer</h3>
+        <ul class="tight">
+          <li>Elegir entre un catálogo fijo de estilos, paletas y piezas, que hacía que todo se pareciera.</li>
+          <li>Repetir los mismos botones, estados y tamaños en cualquier rubro.</li>
+          <li>Dibujar vestidos y personas con formas de código.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Lo que hace ahora</h3>
+        <ul class="tight">
+          <li>Dibuja cada pantalla desde cero, con la identidad del caso y lo que encontró la investigación.</li>
+          <li>Pone fotos reales en cada producto, persona y lugar, con el crédito del fotógrafo.</li>
+          <li>Logo, encabezado y barra de navegación iguales en todas las pantallas.</li>
+          <li>Si una pantalla llega incompleta o pobre, la vuelve a dibujar.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin-top:40px">Un producto, no ocho pantallas sueltas</h3>
+    <p>Mismo caso, misma dirección visual y el mismo día. A las 17:54 cada pantalla se dibujaba por su cuenta: el logo y la barra cambiaban de una a otra. A las 18:12, con piezas comunes, todas se ven de la misma familia.</p>
+    <div class="phones two" style="margin-top:14px">
+      <figure class="fig"><a href="img/v14-antes-explorar.webp"><img src="img/v14-antes-explorar.webp" alt="DressUp antes: catálogo con el logo con punto y una barra con textos" width="780" height="1746" loading="lazy"></a><figcaption class="cap">Antes: logo con punto, barra con textos y otro orden en el catálogo.</figcaption></figure>
+      <figure class="fig"><a href="img/v14-despues-explorar.webp"><img src="img/v14-despues-explorar.webp" alt="DressUp después: catálogo con el logo y la barra comunes, aviso para menores y filtros por ocasión y talla" width="780" height="1746" loading="lazy"></a><figcaption class="cap">Después: el logo y la barra que se repiten en todas las pantallas, el aviso para menores y filtros por ocasión y talla.</figcaption></figure>
+    </div>
+
+    <h3 style="margin-top:40px">El arriendo de punta a punta</h3>
+    <p>La investigación dijo que muchas arrendatarias son menores y que el depósito genera desconfianza. El diseño lo convirtió en pantallas: la autorización del apoderado, la reserva confirmada con chat y la dueña gestionando sus vestidos.</p>
+    <div class="phones" style="margin-top:14px">
+      <figure class="fig"><a href="img/v14-autorizacion-parental.webp"><img src="img/v14-autorizacion-parental.webp" alt="Autorización del apoderado con los datos del tutor y el estado de la validación" width="780" height="2084" loading="lazy"></a><figcaption class="cap">Autorización del apoderado, con el estado de la validación.</figcaption></figure>
+      <figure class="fig"><a href="img/v14-confirmacion-y-chat.webp"><img src="img/v14-confirmacion-y-chat.webp" alt="Reserva confirmada con el detalle del arriendo y el chat con la dueña" width="780" height="2192" loading="lazy"></a><figcaption class="cap">Reserva confirmada y chat con la dueña para coordinar la entrega.</figcaption></figure>
+      <figure class="fig"><a href="img/v14-mis-vestidos.webp"><img src="img/v14-mis-vestidos.webp" alt="Mis vestidos con un calendario de días arrendados y de tintorería" width="780" height="1882" loading="lazy"></a><figcaption class="cap">Mis vestidos: calendario con días arrendados y de tintorería.</figcaption></figure>
+    </div>
+
+    <h3 style="margin-top:40px">El lado de la dueña, en escritorio</h3>
+    <p>La misma identidad en otra plataforma: garantías en custodia, solicitudes con su estado y la inspección de la prenda antes de liberar el depósito.</p>
+    <figure class="fig" style="margin-top:14px"><a href="img/v14-gestion-arriendos.webp"><img src="img/v14-gestion-arriendos.webp" alt="Panel de control de arriendos y garantías en escritorio, con solicitudes e inspección de la prenda" width="1600" height="1000" loading="lazy"></a><figcaption class="cap">Gestión de arriendos en escritorio, con el mismo logo y la reserva que aparece en el flujo del celular.</figcaption></figure>
+
+    <h3 style="margin-top:40px">Lo que todavía falla</h3>
+    <p>Esta versión está en vista previa, no publicada. La reviso pantalla por pantalla y esto sigue abierto al 29 de diciembre.</p>
+    <div class="grid2" style="margin-top:14px">
+      <div class="card">
+        <h3>En el diseño</h3>
+        <ul class="tight">
+          <li>A veces inventa detalles y los pone como ciertos, como un tipo de encriptación o un link de pago.</li>
+          <li>Errores de texto que una persona no dejaría pasar, como “Coctail”.</li>
+          <li>En un mismo arriendo, la opción marcada en la barra cambia entre pantallas.</li>
+          <li>Una pantalla mostró otro vestido y otras fechas que el resto del flujo.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Lo que viene</h3>
+        <ul class="tight">
+          <li>Que el diseño no invente datos y respete la historia de un flujo de principio a fin.</li>
+          <li>Una idea mía para el manejo del color, todavía por definir.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="resultados">
+  <div class="wrap">
+    <span class="step">11 · Resultados</span>
     <h2>Dónde quedó</h2>
     <div class="num">
-      <div><b>1.3</b><span>publicada el 23 de diciembre de 2026, privada mientras la pulo</span></div>
+      <div><b>1.4</b><span>en vista previa desde el 29 de diciembre de 2026; la 1.3 sigue publicada y privada</span></div>
       <div><b>4</b><span>etapas de punta a punta, con aprobación en cada paso</span></div>
       <div><b>25</b><span>páginas en el dossier de DressUp, con arquitectura y 9 pantallas</span></div>
       <div><b>13</b><span>casos de prueba en 5 rubros</span></div>
@@ -565,9 +635,9 @@ ol.refs{padding-left:20px;margin:0}ol.refs li{margin-bottom:10px;max-width:90ch}
   </div>
 </section>
 
-<section class="band alt" id="aprendizajes">
+<section class="band" id="aprendizajes">
   <div class="wrap">
-    <span class="step">11 · Aprendizajes</span>
+    <span class="step">12 · Aprendizajes</span>
     <h2>Lo que me llevo</h2>
     <ol class="learn">
       <li><b>Recortar es diseñar.</b>Empezar solo con lo esencial fue lo que permitió mostrar algo terminado.</li>
@@ -589,7 +659,7 @@ ol.refs{padding-left:20px;margin:0}ol.refs li{margin-bottom:10px;max-width:90ch}
     <ol class="refs">
       <li>Bitácora del proyecto 8Brains, versión 1.6, 4 de mayo de 2026, y cuaderno de NotebookLM con 14 fuentes.</li>
       <li>Análisis de competencia y FODA de 8Brains, 20 de diciembre de 2026.</li>
-      <li>Capturas tomadas por mí en las versiones 1.1, 1.2 y 1.3, del 19 al 23 de diciembre de 2026.</li>
+      <li>Capturas tomadas por mí en las versiones 1.1 a la 1.4, del 19 al 29 de diciembre de 2026.</li>
     </ol>
     <p class="src" style="color:#B9BDCC;margin-top:24px">8Brains · Patricio Bustamante Eguía · AI Product Designer y UX/UI · Proyecto propio en desarrollo · Diciembre de 2026</p>
   </div>
