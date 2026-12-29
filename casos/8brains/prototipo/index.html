@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>8Brains · Prototipo navegable | Patricio Bustamante</title>
+<meta name="description" content="Prototipo navegable de la interfaz de 8Brains, un proyecto propio de Patricio Bustamante Eguía. Contenido de ejemplo.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://patriciobustamanteeguia.github.io/casos/8brains/prototipo/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Bodoni+Moda:wght@600&family=Outfit:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Tokens */
+:root{
+  --bg:#F5F6FA;--ink:#0F1220;--soft:#555B6E;--card:#FFFFFF;--line:#E3E5EC;--night:#0B0E1A;--night-2:#161A2B;
+  --lime:#C6F432;--blue:#3F45E6;--blue-ink:#2E33C9;--tint:#EEF0FF;--ok:#0E7A4F;--ok-tint:#E3F6EC;--warn:#8A5A00;--warn-tint:#FFF3D6;
+  --st-brief:#1F2333;--st-res:#0EA5E9;--st-arq:#8B5CF6;--st-dis:#F43F5E;--st-dos:#84CC16;
+  --r-sm:10px;--r-md:14px;--r-lg:18px;--shadow:0 10px 28px -14px rgba(15,18,32,.35);
+  --side:248px;
+  /* Grid: 12 columnas, contenido 1072 px, separación 24, márgenes 32 */
+  --cols:12;--gutter:24px;--margin:32px;--maxw:1072px;
+}
+@media (max-width:1024px){:root{--cols:8;--gutter:24px;--margin:24px}}
+@media (max-width:640px){:root{--cols:4;--gutter:16px;--margin:16px}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif}
+h1{font-size:clamp(28px,3.4vw,38px);font-weight:700}
+h2{font-size:22px;font-weight:700}
+h3{font-size:17px;font-weight:600}
+p{margin:0 0 10px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.muted{color:var(--soft)}
+.kicker{font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+
+/* Estructura */
+.app{display:grid;grid-template-columns:var(--side) minmax(0,1fr);min-height:100vh}
+aside.side{background:var(--night);color:#E6E8F2;padding:20px 16px;display:flex;flex-direction:column;gap:18px;position:sticky;top:0;height:100vh}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:19px;color:#fff;text-decoration:none}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--lime);color:var(--night);display:grid;place-items:center;font-style:normal;font-size:20px;font-weight:700}
+.side nav{display:grid;gap:4px}
+.side nav button{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:10px 12px;border:0;border-radius:10px;background:transparent;color:#E6E8F2;text-align:left;cursor:pointer;font-weight:500}
+.side nav button:hover{background:var(--night-2)}
+.side nav button[aria-current=page]{background:var(--night-2);color:#fff;box-shadow:inset 3px 0 0 var(--lime)}
+.side nav small{display:block;font-size:12.5px;color:#B9BDCC;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+.side svg{flex:none;width:20px;height:20px}
+.side .spacer{flex:1}
+.side .user{display:flex;align-items:center;gap:10px;padding-top:14px;border-top:1px solid #23283C;font-size:14px;color:#B9BDCC}
+.side .user b{width:32px;height:32px;border-radius:50%;background:#2A3050;color:#fff;display:grid;place-items:center;font-weight:600}
+.topbar{display:none}
+
+main{padding-block:32px 96px}
+main:focus{outline:none}
+.container{max-width:calc(var(--maxw) + var(--margin)*2);margin:0 auto;padding-inline:var(--margin)}
+.grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--gutter);row-gap:var(--gutter)}
+.full{grid-column:1/-1}
+.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s7{grid-column:span 7}.s8{grid-column:span 8}.s9{grid-column:span 9}
+@media (max-width:1024px){.s7,.s8,.s9,.s5,.tfull{grid-column:1/-1}.s4,.s3{grid-column:span 4}}
+@media (max-width:640px){.s4,.s3{grid-column:1/-1}}
+
+/* Componentes */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:12px;border:1px solid transparent;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:var(--blue-ink)}
+.btn-lime{background:var(--lime);color:var(--night);width:100%}
+.btn-lime:hover{background:#B5E31F}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:#C9CCD8}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--tint);color:var(--blue-ink);font-size:13px;font-weight:600}
+.chip.ok{background:var(--ok-tint);color:var(--ok)}
+.chip.warn{background:var(--warn-tint);color:var(--warn)}
+.head{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+.head .actions{display:flex;gap:10px;flex-wrap:wrap}
+.bars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:18px}
+.bars span{height:6px;border-radius:99px;background:#E3E5EC}
+.bars span.on{background:var(--c)}
+.stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:6px;font-size:13px;color:var(--soft)}
+@media (max-width:640px){.stages{display:none}}
+.big{font-family:"Space Grotesk",sans-serif;font-size:40px;font-weight:700;line-height:1}
+.dots{display:flex;gap:5px;margin-top:14px}
+.dots i{flex:1;height:6px;border-radius:99px;background:#E3E5EC}
+.dots i.on{background:var(--blue)}
+.brain{display:flex;flex-direction:column;gap:6px;height:100%}
+.brain .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--t);color:var(--c);margin-bottom:8px}
+.brain .ico svg{width:22px;height:22px}
+.brain .top{display:flex;justify-content:space-between;align-items:flex-start}
+.brain small{font-size:12.5px;font-weight:600;letter-spacing:.06em;color:var(--soft)}
+a.proj,button.proj{display:flex;flex-direction:column;gap:6px;text-align:left;width:100%;cursor:pointer;text-decoration:none;color:inherit;height:100%}
+button.proj:hover{border-color:#C9CCD8;box-shadow:var(--shadow)}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.toolbar input{flex:1 1 220px;min-height:44px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--night);color:#fff;border-color:var(--night)}
+.empty{padding:28px;text-align:center;color:var(--soft);border:1px dashed #C9CCD8;border-radius:var(--r-lg)}
+
+/* Caso */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px;align-content:start}
+.steps button{display:flex;gap:12px;align-items:center;width:100%;min-height:56px;padding:10px 12px;border:1px solid transparent;border-radius:12px;background:transparent;text-align:left;cursor:pointer}
+.steps button:hover:not([disabled]){background:#fff}
+.steps button[aria-current=step]{background:#fff;border-color:var(--line);box-shadow:var(--shadow)}
+.steps button[disabled]{cursor:not-allowed;opacity:.6}
+.steps .mk{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;border:2px solid var(--c);color:var(--c);font-weight:700;font-size:13px}
+.steps .done .mk{background:var(--ok);border-color:var(--ok);color:#fff}
+.steps b{display:block;font-weight:600}
+.steps small{color:var(--soft);font-size:13px}
+.help{margin-top:12px;font-size:14px}
+.help p{margin:0;color:var(--soft)}
+@media (max-width:1024px){
+  .steps{grid-auto-flow:column;grid-auto-columns:minmax(170px,1fr);overflow-x:auto;padding-bottom:6px}
+  .help{display:none}
+}
+.panel h2{margin-bottom:4px}
+.panel .intro{color:var(--soft);margin-bottom:16px}
+.result{display:grid;gap:16px;margin-top:8px}
+.box{background:#FAFBFD;border:1px solid var(--line);border-radius:var(--r-md);padding:18px}
+.box h3{margin-bottom:8px}
+.box ul{margin:0;padding-left:20px}
+.box li{margin-bottom:6px}
+.persona{display:flex;gap:14px;align-items:flex-start}
+.persona .av{flex:none;width:48px;height:48px;border-radius:50%;background:#F7E8FF;color:#7A2BA8;display:grid;place-items:center;font-weight:700}
+.tree{list-style:none;margin:0;padding:0}
+.tree li{position:relative;padding:6px 0 6px 18px}
+.tree li::before{content:"";position:absolute;left:4px;top:15px;width:8px;height:8px;border-radius:2px;background:var(--st-arq)}
+.tree ul{list-style:none;padding-left:18px;margin:4px 0 0;border-left:2px solid #E5DBFD}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.sw div{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff}
+.sw u{display:block;height:44px;border-radius:8px;margin-bottom:8px}
+.sw b{display:block;font-size:14px}
+.sw span{display:block;font-size:12.5px;line-height:1.4;color:var(--soft)}
+.type{display:grid;gap:8px}
+.type .a{font-family:"Bodoni Moda",serif;font-size:28px;font-weight:600}
+.type .b{font-family:Outfit,sans-serif;font-size:17px;font-weight:500}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.shots img{width:100%;height:220px;object-fit:cover;object-position:top;border-radius:10px;border:1px solid var(--line);background:#fff}
+@media (max-width:640px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.shots img{height:180px}}
+.check{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.check li{display:flex;gap:10px;align-items:flex-start}
+.check i{flex:none;font-style:normal;font-weight:700;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:13px}
+.check .y{background:var(--ok-tint);color:var(--ok)}
+.check .n{background:var(--warn-tint);color:var(--warn)}
+.rowbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.locked{display:grid;place-items:center;text-align:center;gap:10px;padding:40px 20px;color:var(--soft)}
+.thinking{display:flex;align-items:center;gap:12px;padding:22px;border-radius:var(--r-md);background:var(--tint);color:var(--blue-ink);font-weight:600}
+.spin{width:22px;height:22px;border-radius:50%;border:3px solid #C9CCF6;border-top-color:var(--blue);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.brief dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px 16px;margin:0}
+.brief dt{color:var(--soft);font-size:14px}
+.brief dd{margin:0}
+@media (max-width:640px){.brief dl{grid-template-columns:1fr;gap:2px}.brief dd{margin-bottom:10px}}
+
+/* Formulario */
+.field{display:grid;gap:6px;margin-bottom:16px}
+.field label{font-weight:600;font-size:15px}
+.field input,.field select,.field textarea{min-height:44px;padding:10px 14px;border:1px solid #C9CCD8;border-radius:12px;background:#fff}
+.field textarea{min-height:110px;resize:vertical}
+.field .err{color:#B42318;font-size:14px;display:none}
+.field.bad input,.field.bad textarea,.field.bad select{border-color:#B42318}
+.field.bad .err{display:block}
+.hint{font-size:13.5px;color:var(--soft)}
+
+/* Diálogo */
+dialog{border:0;border-radius:var(--r-lg);padding:0;max-width:min(520px,92vw);width:100%;box-shadow:0 30px 80px -20px rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(11,14,26,.55)}
+dialog .in{padding:24px}
+dialog h2{margin-bottom:8px}
+.tour-dots{display:flex;gap:6px;margin:14px 0}
+.tour-dots i{width:8px;height:8px;border-radius:50%;background:#D5D8E5}
+.tour-dots i.on{background:var(--blue);width:22px;border-radius:99px}
+.toast{position:fixed;right:16px;bottom:16px;z-index:60;background:var(--night);color:#fff;padding:12px 16px;border-radius:12px;box-shadow:var(--shadow);transform:translateY(calc(100% + 32px));visibility:hidden;transition:transform .25s ease,visibility .25s;max-width:min(360px,calc(100vw - 32px))}
+.toast.show{transform:none;visibility:visible}
+
+/* Celular y tablet */
+@media (max-width:1024px){
+  .app{grid-template-columns:1fr}
+  aside.side{position:fixed;inset:0 auto 0 0;width:min(280px,86vw);z-index:50;transform:translateX(-100%);transition:transform .25s ease}
+  aside.side.open{transform:none}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:30;background:var(--night);padding:10px var(--margin)}
+  .burger{width:44px;height:44px;border-radius:10px;border:0;background:var(--night-2);color:#fff;display:grid;place-items:center;cursor:pointer}
+  .scrim{position:fixed;inset:0;background:rgba(11,14,26,.55);z-index:45;display:none}
+  .scrim.on{display:block}
+  main{padding-top:24px}
+}
+
+/* Grid visible */
+.grid-toggle{position:fixed;left:calc(var(--side) + 16px);bottom:16px;z-index:40;min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:700;font-size:14px;box-shadow:var(--shadow);cursor:pointer}
+.grid-toggle[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.overlay{position:fixed;top:0;bottom:0;left:var(--side);right:0;z-index:35;pointer-events:none;display:none}
+.overlay.on{display:block}
+.overlay .container,.overlay .grid{height:100%}
+.overlay .grid div{background:rgba(63,69,230,.07);border-inline:1px solid rgba(63,69,230,.28)}
+.grid-label{position:fixed;left:calc(var(--side) + 16px);bottom:68px;z-index:40;background:var(--night);color:#fff;font-size:13px;padding:6px 10px;border-radius:8px;display:none}
+.grid-label.on{display:block}
+@media (max-width:1024px){.grid-toggle,.grid-label{left:16px}.overlay{left:0}}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side" aria-label="Menú de 8Brains">
+    <a class="logo" href="#" data-go="inicio"><i aria-hidden="true">∞</i>8Brains</a>
+    <button class="btn btn-lime" data-new>+ Nuevo caso</button>
+    <nav aria-label="Principal">
+      <button data-go="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</button>
+      <button data-go="caso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18"/></svg><span>Caso en curso<small id="sideCase">DressUp</small></span></button>
+      <button data-go="proyectos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Proyectos</button>
+      <button data-notes><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>Notas del caso</button>
+    </nav>
+    <div class="spacer"></div>
+    <button class="btn btn-ghost" data-tour style="background:transparent;color:#E6E8F2;border-color:#2A3050">Ver tutorial</button>
+    <div class="user"><b aria-hidden="true">D</b><span>Cuenta de ejemplo</span></div>
+  </aside>
+
+  <div>
+    <div class="topbar">
+      <a class="logo" href="#" data-go="inicio"><i aria-hidden="true">∞</i>8Brains</a>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="side" aria-label="Abrir menú"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+    <main id="main" tabindex="-1"></main>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<button class="grid-toggle" id="gridToggle" aria-pressed="false">Ver grid</button>
+<span class="grid-label" id="gridLabel" aria-live="polite"></span>
+<div class="overlay" id="overlay" aria-hidden="true"><div class="container"><div class="grid" id="overlayGrid"></div></div></div>
+
+<dialog id="dlg"><div class="in" id="dlgIn"></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const STAGES=[
+  {id:'brief',name:'Briefing',sub:'El encargo del cliente',c:'var(--st-brief)',t:'#E8E9EE'},
+  {id:'res',name:'Investigación',sub:'Persona, problema y oportunidades',c:'var(--st-res)',t:'#E0F4FD'},
+  {id:'arq',name:'Arquitectura',sub:'Mapa del sitio y flujos',c:'var(--st-arq)',t:'#EFE9FE'},
+  {id:'dis',name:'Diseño',sub:'Design system y pantallas',c:'var(--st-dis)',t:'#FDE7EB'},
+  {id:'dos',name:'Dossier',sub:'Revisión y documento para presentar',c:'var(--st-dos)',t:'#EEF7DC'}
+];
+const ICONS={
+  brief:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/>',
+  res:'<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/>',
+  arq:'<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/>',
+  dis:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="m14 6 3 3"/>',
+  dos:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/>'
+};
+const ico=id=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">${ICONS[id]}</svg>`;
+
+/* Datos de ejemplo */
+const projects=[
+  {id:'dressup',name:'DressUp',kind:'App móvil',who:'Jóvenes que buscan un vestido de fiesta y dueñas que arriendan los suyos',problem:'Comprar un vestido para una sola fiesta es caro, y quien tiene vestidos guardados no tiene un lugar confiable para arrendarlos.',done:3,notes:[],sample:true,date:'29 dic'},
+  {id:'tutor',name:'TutorAhora',kind:'App móvil',who:'Estudiantes de enseñanza media, sus apoderados y tutores',problem:'Las familias no encuentran tutores confiables y los tutores coordinan horarios y pagos por chat.',done:5,notes:[],sample:true,date:'23 dic'},
+  {id:'cuadra',name:'Cuadra',kind:'Web responsive',who:'Vecinos de un barrio que comparten herramientas',problem:'Las herramientas pasan la mayor parte del tiempo guardadas y nadie sabe quién tiene qué.',done:5,notes:[],sample:true,date:'22 dic'},
+  {id:'nomade',name:'NómadeCare',kind:'Web responsive',who:'Personas que viajan por trabajo y necesitan atención de salud',problem:'Encontrar atención confiable en otra ciudad toma tiempo y genera desconfianza.',done:5,notes:[],sample:true,date:'19 dic'},
+  {id:'reviste',name:'Reviste',kind:'App móvil',who:'Personas que venden ropa usada',problem:'Publicar ropa usada toma mucho tiempo y las fotos no ayudan a vender.',done:5,notes:[],sample:true,date:'18 dic'}
+];
+let current='dressup', view='inicio', openStage=null, busy=false;
+const P=()=>projects.find(p=>p.id===current);
+
+/* Resultados de ejemplo para DressUp */
+function resultHTML(p,st){
+  const n=esc(p.name);
+  const dress=p.id==='dressup';
+  if(st==='brief') return `<div class="box brief"><dl>
+    <dt>Proyecto</dt><dd>${n}</dd><dt>Tipo</dt><dd>${esc(p.kind)}</dd><dt>Para quién</dt><dd>${esc(p.who)}</dd><dt>Problema</dt><dd>${esc(p.problem)}</dd></dl></div>`;
+  if(st==='res') return `<div class="result">
+    <div class="box"><h3>Contexto</h3><ul>
+      ${dress?`<li>Muchas de quienes arriendan son menores de edad y necesitan la autorización de un adulto.</li><li>El depósito de garantía es lo que más desconfianza genera, en ambos lados.</li><li>Las dueñas temen que el vestido vuelva dañado y no saber cómo cobrarlo.</li>`:`<li>El problema se repite en varias ciudades y hoy se resuelve por chat y de forma informal.</li><li>La confianza es lo que más pesa al decidir.</li>`}
+    </ul></div>
+    <div class="box"><h3>Persona principal</h3><div class="persona"><span class="av" aria-hidden="true">${dress?'C':'S'}</span><div><b>${dress?'Camila, 17 años':'Sofía, 16 años'}</b><p class="muted" style="margin:2px 0 0">${dress?'Tiene su graduación en un mes y no quiere gastar en un vestido que usará una vez. Su mamá paga y quiere saber a quién le arrienda.':'Necesita apoyo para subir sus notas y quiere elegir un tutor sin depender del chat de sus padres.'}</p></div></div></div>
+    <div class="box"><h3>Oportunidades priorizadas</h3><ul>
+      ${dress?`<li><b>Alta:</b> un paso claro para que el apoderado autorice el arriendo.</li><li><b>Alta:</b> explicar el depósito y cuándo se devuelve, antes de pagar.</li><li><b>Media:</b> calendario de disponibilidad para la dueña, con días de tintorería.</li>`:`<li><b>Alta:</b> perfiles verificados para generar confianza.</li><li><b>Media:</b> coordinar horario y pago en un solo lugar.</li>`}
+    </ul></div></div>`;
+  if(st==='arq') return `<div class="result">
+    <div class="box"><h3>Mapa del sitio</h3><ul class="tree">
+      ${dress?`<li>Explorar<ul><li>Detalle del vestido<ul><li>Depósito y términos</li><li>Autorización del apoderado</li><li>Pago</li><li>Confirmación y chat</li></ul></li></ul></li><li>Mis arriendos</li><li>Mis vestidos (dueña)<ul><li>Calendario de disponibilidad</li><li>Gestión de arriendos y garantías</li></ul></li><li>Perfil</li>`:`<li>Inicio<ul><li>Buscar</li><li>Detalle</li><li>Reservar</li></ul></li><li>Mis reservas</li><li>Perfil</li>`}
+    </ul></div>
+    <div class="box"><h3>Flujo principal</h3><p class="muted" style="margin:0">${dress?'Explorar → Elegir vestido y fechas → Ver depósito → Autorización del apoderado → Pagar → Reserva confirmada con chat → Devolver → Inspección y devolución del depósito':'Buscar → Ver detalle → Reservar → Pagar → Confirmación'}</p></div></div>`;
+  if(st==='dis') return `<div class="result">
+    <div class="box"><h3>Colores por rol</h3><div class="sw">
+      ${dress?`<div><u style="background:#BF6BED"></u><b>Principal</b><span>#BF6BED · 3,2:1, solo fondos y adornos</span></div><div><u style="background:#C2007E"></u><b>Texto de acento</b><span>#C2007E · 5,8:1 con blanco</span></div><div><u style="background:#1A0329"></u><b>Texto</b><span>#1A0329</span></div><div><u style="background:#595959"></u><b>Texto secundario</b><span>#595959 · 7:1</span></div><div><u style="background:#FAFAFA"></u><b>Fondo</b><span>#FAFAFA</span></div><div><u style="background:#13891F"></u><b>Éxito</b><span>#13891F · 4,5:1</span></div>`:`<div><u style="background:#3F45E6"></u><b>Principal</b><span>#3F45E6</span></div><div><u style="background:#0F1220"></u><b>Texto</b><span>#0F1220</span></div><div><u style="background:#F5F6FA"></u><b>Fondo</b><span>#F5F6FA</span></div>`}
+    </div></div>
+    <div class="box"><h3>Tipografía</h3><div class="type">${dress?`<span class="a">Vestidos para tu noche</span><span class="b">Arrienda por días, con depósito protegido</span><span class="hint">Títulos con una serif elegante y textos con una sans redonda, tomadas de la marca.</span>`:`<span class="a" style="font-family:'Space Grotesk',sans-serif">Encuentra tu tutor</span><span class="b">Clases con horario y pago en un solo lugar</span>`}</div></div>
+    ${dress?`<div class="box"><h3>Pantallas</h3><div class="shots">
+      <img src="../img/v14-despues-explorar.webp" alt="Explorar vestidos con filtros por ocasión y talla" loading="lazy">
+      <img src="../img/v14-autorizacion-parental.webp" alt="Autorización del apoderado" loading="lazy">
+      <img src="../img/v14-confirmacion-y-chat.webp" alt="Reserva confirmada con chat" loading="lazy">
+    </div><p class="hint" style="margin:10px 0 0">Estas tres son capturas de la versión 1.4.</p></div>`:''}</div>`;
+  if(st==='dos') return `<div class="result">
+    <div class="box"><span class="chip ok">Coherente</span><h3 style="margin-top:10px">Resumen</h3><p style="margin:0">${dress?'El diseño responde a lo que encontró la investigación: la autorización del apoderado y el depósito tienen su propio paso. Falta validar con dueñas reales cómo inspeccionan la prenda.':'El diseño responde al problema del briefing. Falta validar los supuestos con usuarios.'}</p></div>
+    <div class="box"><h3>Revisión de coherencia</h3><ul class="check">
+      <li><i class="y" aria-hidden="true">✓</i><span><span class="sr">Calza: </span>Cada oportunidad alta tiene una pantalla.</span></li>
+      <li><i class="y" aria-hidden="true">✓</i><span><span class="sr">Calza: </span>El flujo del mapa del sitio coincide con las pantallas.</span></li>
+      <li><i class="n" aria-hidden="true">!</i><span><span class="sr">Por revisar: </span>${dress?'La pantalla de pago menciona un medio de pago que el briefing no nombra.':'Un supuesto de la investigación no viene del briefing.'}</span></li>
+    </ul></div></div>`;
+  return '';
+}
+
+/* Vistas */
+function render(){
+  const m=$('#main');
+  $$('.side nav button[data-go]').forEach(b=>{ if(b.dataset.go===view) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
+  $('#sideCase').textContent=P().name;
+  if(view==='inicio') m.innerHTML=inicio();
+  if(view==='proyectos') m.innerHTML=proyectos();
+  if(view==='caso') m.innerHTML=caso();
+  if(view==='nuevo') m.innerHTML=nuevo();
+  bindView();
+  const sl=document.querySelector('.steps'), cur=document.querySelector('.steps [aria-current]');
+  if(sl&&cur&&sl.scrollWidth>sl.clientWidth) sl.scrollLeft=cur.parentElement.offsetLeft-sl.offsetLeft-16;
+}
+function bars(p){return `<div class="bars" aria-hidden="true">${STAGES.map((s,i)=>`<span class="${i<p.done?'on':''}" style="--c:${s.c}"></span>`).join('')}</div>`}
+function inicio(){
+  const p=P(), h=new Date().getHours(), hi=h<12?'Buenos días':h<20?'Buenas tardes':'Buenas noches';
+  const done=projects.filter(x=>x.done===5).length;
+  return `<div class="container grid">
+    <div class="full head"><div><p class="kicker">${hi}</p><h1>Tu estudio de 8Brains</h1><p class="muted" style="margin:6px 0 0">Prepara la investigación, el design system y el dossier de tu proyecto antes de abrir Figma.</p></div>
+      <div class="actions"><button class="btn btn-ghost" data-tour>Ver tutorial</button><button class="btn btn-primary" data-new>+ Nuevo caso</button></div></div>
+    <section class="card s8" aria-labelledby="enCurso">
+      <div class="head" style="align-items:center"><p class="kicker" style="color:var(--blue-ink);margin:0">Caso en curso</p><span class="chip">${p.done} de 5 pasos aprobados</span></div>
+      <h2 id="enCurso" style="font-size:28px;margin-top:12px">${esc(p.name)}</h2>
+      <p class="muted" style="margin:6px 0 0">${esc(p.kind)} · ${esc(p.who)}</p>
+      ${bars(p)}<div class="stages" aria-hidden="true">${STAGES.map(s=>`<span>${s.name}</span>`).join('')}</div>
+      <div class="rowbtns"><button class="btn btn-primary" data-go="caso">${p.done===5?'Ver el dossier':'Seguir con el caso'} →</button><button class="btn btn-ghost" data-notes>Notas del caso (${p.notes.length})</button></div>
+    </section>
+    <section class="card s4 tfull" aria-labelledby="resumen">
+      <p class="kicker" id="resumen">Tus proyectos</p>
+      <p style="margin:10px 0 0"><span class="big">${projects.length}</span> <span class="muted">guardados</span></p>
+      <div class="dots" aria-hidden="true">${projects.map(x=>`<i class="${x.done===5?'on':''}"></i>`).join('')}</div>
+      <p class="muted" style="margin:10px 0 0;font-size:14px">${done} con el dossier listo.</p>
+      <button class="btn btn-ghost" data-go="proyectos" style="margin-top:14px;width:100%">Ver proyectos</button>
+    </section>
+    <h2 class="full" style="margin-top:8px">Etapas de este caso</h2>
+    ${STAGES.slice(1).map((s,i)=>`<button class="card s3 proj brain" data-stage="${s.id}" style="--c:${s.c};--t:${s.t}">
+      <span class="top"><span class="ico">${ico(s.id)}</span><small>PASO ${i+2}</small></span><h3>${s.name}</h3><span class="muted" style="font-size:14.5px">${s.sub}</span>
+      <span style="margin-top:auto">${i+1<p.done?'<span class="chip ok">Aprobado</span>':i+1===p.done?'<span class="chip">Siguiente</span>':'<span class="chip warn">Bloqueado</span>'}</span></button>`).join('')}
+  </div>`;
+}
+let filter='todos', q='';
+function proyectos(){
+  return `<div class="container grid">
+    <div class="full head"><div><p class="kicker">Proyectos</p><h1>Tus proyectos</h1></div><div class="actions"><button class="btn btn-primary" data-new>+ Nuevo caso</button></div></div>
+    <div class="full toolbar"><label class="sr" for="q">Buscar proyecto</label><input id="q" type="search" placeholder="Buscar por nombre" value="${esc(q)}">
+      <div class="seg" role="group" aria-label="Filtrar">${[['todos','Todos'],['curso','En curso'],['listos','Dossier listo']].map(([k,l])=>`<button data-f="${k}" aria-pressed="${filter===k}">${l}</button>`).join('')}</div></div>
+    <div class="full grid" id="plist" style="padding:0"></div>
+  </div>`;
+}
+function plist(){
+  const list=projects.filter(p=>(filter==='todos'||(filter==='curso'?p.done<5:p.done===5))&&p.name.toLowerCase().includes(q.toLowerCase()));
+  $('#plist').innerHTML=list.length?list.map(p=>`<button class="card s4 proj" data-open="${p.id}">
+    <span class="head" style="align-items:center;width:100%"><span class="kicker">${esc(p.kind)}</span>${p.done===5?'<span class="chip ok">Dossier listo</span>':`<span class="chip">${p.done} de 5</span>`}</span>
+    <h3 style="font-size:20px;margin-top:4px">${esc(p.name)}</h3><span class="muted" style="font-size:14.5px">${esc(p.problem)}</span>${bars(p)}<span class="hint" style="margin-top:8px">${p.date}</span></button>`).join('')
+    :`<div class="full empty">No hay proyectos con ese nombre.</div>`;
+  $$('[data-open]').forEach(b=>b.onclick=()=>{current=b.dataset.open;openStage=null;go('caso')});
+}
+function caso(){
+  const p=P(); if(openStage===null) openStage=STAGES[Math.min(p.done,4)].id;
+  const idx=STAGES.findIndex(s=>s.id===openStage), st=STAGES[idx];
+  let body;
+  if(idx<p.done) body=`<div class="head" style="align-items:center"><span class="chip ok">Aprobado</span></div>${resultHTML(p,st.id)}
+    ${st.id==='dos'?`<div class="rowbtns"><button class="btn btn-primary" data-pdf>Descargar el dossier en PDF</button><button class="btn btn-ghost" data-notes>Dejar una nota</button></div>`:`<div class="rowbtns"><button class="btn btn-ghost" data-notes>Dejar una nota</button></div>`}`;
+  else if(idx===p.done) body=busy?`<div class="thinking" role="status"><span class="spin" aria-hidden="true"></span>Preparando ${st.name.toLowerCase()}…</div>`
+    : p.pending===st.id ? `<span class="chip">Por aprobar</span>${resultHTML(p,st.id)}<div class="rowbtns"><button class="btn btn-primary" data-approve>Aprobar y seguir</button><button class="btn btn-ghost" data-redo>Volver a preparar</button><button class="btn btn-ghost" data-notes>Dejar una nota</button></div>`
+    : `<div class="box" style="text-align:center;padding:32px 20px"><span class="ico" style="display:inline-grid;place-items:center;width:52px;height:52px;border-radius:14px;background:${st.t};color:${st.c}">${ico(st.id)}</span><h3 style="margin-top:12px">${st.name} está listo para empezar</h3><p class="muted">Usa lo que aprobaste en los pasos anteriores.</p><button class="btn btn-primary" data-run>Preparar ${st.name.toLowerCase()}</button></div>`;
+  else body=`<div class="locked"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><p style="margin:0">Aprueba ${STAGES[p.done].name.toLowerCase()} para desbloquear este paso.</p></div>`;
+  return `<div class="container grid">
+    <div class="full head"><div><p class="kicker">Caso en curso</p><h1>${esc(p.name)}</h1><p class="muted" style="margin:6px 0 0">${esc(p.kind)} · ${esc(p.who)}</p></div>
+      <div class="actions"><button class="btn btn-ghost" data-notes>Notas (${p.notes.length})</button><button class="btn btn-ghost" data-new>+ Nuevo caso</button></div></div>
+    <div class="s4 tfull" style="align-self:start"><ol class="steps" aria-label="Pasos del caso">${STAGES.map((s,i)=>`<li class="${i<p.done?'done':''}"><button data-stage="${s.id}" style="--c:${s.c}" ${i>p.done?'disabled':''} ${s.id===openStage?'aria-current="step"':''}>
+      <span class="mk" aria-hidden="true">${i<p.done?'✓':i+1}</span><span><b>${s.name}</b><small>${i<p.done?'Aprobado':i===p.done?(p.pending===s.id?'Por aprobar':'Siguiente'):'Bloqueado'}</small></span></button></li>`).join('')}</ol>
+      <div class="card help"><b style="font-size:14px">${p.done} de 5 pasos aprobados</b>${bars(p)}<p style="margin-top:10px">Aprueba cada resultado para desbloquear el siguiente. Si algo no te convence, deja una nota y vuelve a prepararlo.</p></div></div>
+    <section class="card s8 panel" aria-labelledby="stTitle"><h2 id="stTitle">${st.name}</h2><p class="intro">${st.sub}</p>${body}</section>
+  </div>`;
+}
+function nuevo(){
+  return `<div class="container grid">
+    <div class="full"><p class="kicker">Nuevo caso</p><h1>Cuéntame el briefing</h1><p class="muted" style="margin:6px 0 0">Con estos datos parte el caso. Puedes cambiarlos después.</p></div>
+    <form class="card s7" id="form" novalidate>
+      <div class="field"><label for="f1">Nombre del proyecto</label><input id="f1" name="name" maxlength="40" autocomplete="off"><span class="err" id="e1">Escribe un nombre de al menos 2 letras.</span></div>
+      <div class="field"><label for="f2">Tipo de producto</label><select id="f2" name="kind"><option value="">Elige uno</option><option>App móvil</option><option>Web responsive</option><option>Plataforma de escritorio</option></select><span class="err" id="e2">Elige el tipo de producto.</span></div>
+      <div class="field"><label for="f3">¿Para quién es?</label><input id="f3" name="who" maxlength="120"><span class="err" id="e3">Cuéntame quién lo va a usar.</span></div>
+      <div class="field"><label for="f4">¿Qué problema resuelve?</label><textarea id="f4" name="problem" maxlength="400"></textarea><span class="hint">Una o dos frases bastan.</span><span class="err" id="e4">Describe el problema en al menos 20 caracteres.</span></div>
+      <div class="rowbtns"><button class="btn btn-primary" type="submit">Crear caso</button><button class="btn btn-ghost" type="button" data-go="inicio">Cancelar</button></div>
+    </form>
+    <aside class="tint card s5" style="background:var(--tint);border-color:transparent;align-self:start"><h3>Un buen briefing</h3><ul style="margin:8px 0 0;padding-left:20px"><li>Nombra a la persona que lo usa, no "todos".</li><li>Describe el problema, no la solución.</li><li>Si tienes marca, la sumas después en las notas.</li></ul></aside>
+  </div>`;
+}
+
+function bindView(){
+  $$('#main [data-go], .side [data-go], .topbar [data-go]').forEach(b=>b.onclick=e=>{e.preventDefault();openStage=null;go(b.dataset.go)});
+  $$('[data-new]').forEach(b=>b.onclick=()=>go('nuevo'));
+  $$('[data-notes]').forEach(b=>b.onclick=notes);
+  $$('[data-tour]').forEach(b=>b.onclick=()=>tour(0));
+  $$('#main [data-stage]').forEach(b=>b.onclick=()=>{ if(b.disabled) return; openStage=b.dataset.stage; if(view!=='caso') go('caso'); else render(); });
+  const r=$('[data-run]'); if(r) r.onclick=run;
+  const rd=$('[data-redo]'); if(rd) rd.onclick=run;
+  const a=$('[data-approve]'); if(a) a.onclick=()=>{const p=P(); const name=STAGES[p.done].name; p.pending=null; p.done++; openStage=STAGES[Math.min(p.done,4)].id; render(); toast(p.done===5?'Dossier aprobado. El caso está completo.':`${name} aprobado. Se desbloqueó ${STAGES[p.done].name.toLowerCase()}.`)};
+  const pdf=$('[data-pdf]'); if(pdf) pdf.onclick=()=>toast('En este prototipo el PDF no se descarga: el contenido es de ejemplo.');
+  if(view==='proyectos'){ plist(); const qi=$('#q'); qi.oninput=()=>{q=qi.value;plist()}; $$('[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;$$('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));plist()}); }
+  if(view==='nuevo') $('#form').onsubmit=create;
+}
+function run(){ busy=true; render(); setTimeout(()=>{busy=false; const p=P(); p.pending=STAGES[p.done].id; render()},1400); }
+function create(e){
+  e.preventDefault(); const f=e.target, v={name:f.name.value.trim(),kind:f.kind.value,who:f.who.value.trim(),problem:f.problem.value.trim()};
+  const checks=[[v.name.length>=2,'f1'],[!!v.kind,'f2'],[v.who.length>=3,'f3'],[v.problem.length>=20,'f4']];
+  let first=null; checks.forEach(([ok,id])=>{const fld=$('#'+id).closest('.field'); fld.classList.toggle('bad',!ok); $('#'+id).setAttribute('aria-invalid',!ok); $('#'+id).setAttribute('aria-describedby','e'+id.slice(1)); if(!ok&&!first) first=id;});
+  if(first){$('#'+first).focus();return}
+  const id='p'+Date.now(); projects.unshift({id,...v,done:1,notes:[],date:'Hoy'}); current=id; openStage='res'; go('caso'); toast(`Caso ${v.name} creado. El briefing quedó aprobado.`);
+}
+function go(v){view=v; closeMenu(); render(); $('#main').focus({preventScroll:true}); window.scrollTo(0,0)}
+
+/* Diálogos */
+const dlg=$('#dlg'), dlgIn=$('#dlgIn');
+function notes(){
+  const p=P();
+  dlgIn.innerHTML=`<h2 id="dh">Notas de ${esc(p.name)}</h2><p class="muted">Lo que escribas aquí se toma en cuenta la próxima vez que prepares un paso.</p>
+    <ul id="nl" style="padding-left:20px;margin:10px 0">${p.notes.map(n=>`<li>${esc(n)}</li>`).join('')||'<li class="muted" style="list-style:none;margin-left:-20px">Todavía no hay notas.</li>'}</ul>
+    <form id="nf"><div class="field"><label for="nt">Nueva nota</label><textarea id="nt" maxlength="300" placeholder="Por ejemplo: usar el violeta de la marca"></textarea></div>
+    <div class="rowbtns" style="margin-top:0"><button class="btn btn-primary" type="submit">Guardar nota</button><button class="btn btn-ghost" type="button" id="dc">Cerrar</button></div></form>`;
+  dlg.setAttribute('aria-labelledby','dh'); dlg.showModal();
+  $('#dc').onclick=()=>dlg.close();
+  $('#nf').onsubmit=e=>{e.preventDefault(); const t=$('#nt').value.trim(); if(!t){$('#nt').focus();return} p.notes.push(t); dlg.close(); render(); toast('Nota guardada.')};
+}
+const TOUR=[
+  ['Bienvenido a 8Brains','Aquí preparas todo lo que va antes de diseñar en Figma: investigación, arquitectura, design system y un dossier para presentar.'],
+  ['Un caso, cinco pasos','Cada caso avanza paso a paso. Tú revisas y apruebas cada resultado antes de pasar al siguiente.'],
+  ['Tus notas cuentan','Si algo no te convence, deja una nota y vuelve a prepararlo. Al final descargas el dossier en PDF.']
+];
+function tour(i){
+  const [t,d]=TOUR[i];
+  dlgIn.innerHTML=`<p class="kicker">Tutorial · ${i+1} de ${TOUR.length}</p><h2 id="dh" style="margin-top:6px">${t}</h2><p class="muted">${d}</p>
+    <div class="tour-dots" aria-hidden="true">${TOUR.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div>
+    <div class="rowbtns" style="margin-top:0">${i<TOUR.length-1?'<button class="btn btn-primary" id="tn">Siguiente</button>':'<button class="btn btn-primary" id="tn">Empezar</button>'}<button class="btn btn-ghost" id="dc">Saltar</button></div>`;
+  dlg.setAttribute('aria-labelledby','dh'); if(!dlg.open) dlg.showModal();
+  $('#tn').onclick=()=>{ if(i<TOUR.length-1) tour(i+1); else dlg.close(); };
+  $('#dc').onclick=()=>dlg.close();
+}
+let tt; function toast(m){const t=$('#toast'); t.textContent=m; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('show'),3200)}
+
+/* Menú en celular */
+const side=$('#side'), scrim=$('#scrim'), burger=$('#burger');
+function closeMenu(){side.classList.remove('open');scrim.classList.remove('on');burger.setAttribute('aria-expanded','false')}
+burger.onclick=()=>{const o=!side.classList.contains('open'); side.classList.toggle('open',o); scrim.classList.toggle('on',o); burger.setAttribute('aria-expanded',o); if(o) side.querySelector('nav button').focus()};
+scrim.onclick=closeMenu;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&side.classList.contains('open')){closeMenu();burger.focus()}});
+
+/* Grid visible */
+const og=$('#overlayGrid'), gt=$('#gridToggle'), ov=$('#overlay'), gl=$('#gridLabel');
+function cols(){return parseInt(getComputedStyle(document.documentElement).getPropertyValue('--cols'))||12}
+function drawGrid(){const n=cols(); og.innerHTML='<div></div>'.repeat(n); gl.textContent=`${n} columnas · separación ${getComputedStyle(document.documentElement).getPropertyValue('--gutter').trim()} · márgenes ${getComputedStyle(document.documentElement).getPropertyValue('--margin').trim()}`}
+gt.onclick=()=>{const on=gt.getAttribute('aria-pressed')!=='true'; gt.setAttribute('aria-pressed',on); gt.textContent=on?'Ocultar grid':'Ver grid'; ov.classList.toggle('on',on); gl.classList.toggle('on',on); drawGrid()};
+addEventListener('resize',()=>{if(ov.classList.contains('on')) drawGrid()});
+
+render();
+})();
+</script>
+</body>
+</html>

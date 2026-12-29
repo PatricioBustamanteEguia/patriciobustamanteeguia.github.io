@@ -115,6 +115,18 @@ footer h2{color:#fff}
 footer p{max-width:none}
 ol.refs{padding-left:20px;margin:0}ol.refs li{margin-bottom:10px;max-width:90ch}
 
+/* prototipo y grid */
+.gridcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:16px}
+.cols{display:grid;gap:4px;height:44px;margin-bottom:14px}
+.cols i{display:block;background:var(--tint);border:1px solid #B9BCF5;border-radius:4px}
+.proto{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 14px 30px -18px rgba(15,18,32,.35)}
+.proto .bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:var(--night);color:#D5D8E5;font-size:14px}
+.proto .bar i{width:10px;height:10px;border-radius:50%;background:#3A4060}
+.proto iframe{display:block;width:100%;height:min(760px,80vh);border:0}
+.btnlink{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none;margin-top:16px}
+.btnlink:hover{background:var(--blue-ink)}
+.btnlink:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(max-width:600px){
   table{font-size:14px}
@@ -160,6 +172,7 @@ ol.refs{padding-left:20px;margin:0}ol.refs li{margin-bottom:10px;max-width:90ch}
   <a href="#v12">Versión 1.2</a>
   <a href="#v13">Versión 1.3</a>
   <a href="#v14">Versión 1.4</a>
+  <a href="#prototipo">Prototipo</a>
   <a href="#resultados">Resultados</a>
   <a href="#aprendizajes">Aprendizajes</a>
 </nav>
@@ -604,9 +617,57 @@ ol.refs{padding-left:20px;margin:0}ol.refs li{margin-bottom:10px;max-width:90ch}
   </div>
 </section>
 
-<section class="band alt" id="resultados">
+<section class="band alt" id="prototipo">
   <div class="wrap">
-    <span class="step">11 · Resultados</span>
+    <span class="step">11 · Prototipo</span>
+    <h2>Recorre la interfaz</h2>
+    <p class="lead">La app sigue privada mientras la pulo. Para que se pueda recorrer, armé un prototipo navegable de su interfaz con proyectos de ejemplo: el inicio, los proyectos, un caso paso a paso y un caso nuevo desde el briefing.</p>
+
+    <h3 style="margin-top:34px">Una grid para cada pantalla</h3>
+    <p>El contenido se alinea a una grid de columnas al lado del menú, con espaciados en múltiplos de 8. En tablet y celular el menú se guarda en un botón y la grid se achica.</p>
+    <div class="gridcards">
+      <div class="card"><div class="cols" style="grid-template-columns:repeat(12,1fr)" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h3>Escritorio</h3><p>12 columnas, contenido de 1072 px, separación de 24 px y márgenes de 32 px, junto a un menú de 248 px.</p></div>
+      <div class="card"><div class="cols" style="grid-template-columns:repeat(8,1fr)" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h3>Tablet</h3><p>8 columnas, separación de 24 px y márgenes de 24 px. El menú se abre desde la barra de arriba.</p></div>
+      <div class="card"><div class="cols" style="grid-template-columns:repeat(4,1fr)" aria-hidden="true"><i></i><i></i><i></i><i></i></div><h3>Celular</h3><p>4 columnas, separación de 16 px y márgenes de 16 px. Los pasos del caso se deslizan de lado.</p></div>
+    </div>
+
+    <div class="grid2" style="margin-top:28px">
+      <div class="card">
+        <h3>Qué puedes probar</h3>
+        <ul class="tight">
+          <li>Inicio con el caso en curso y sus etapas.</li>
+          <li>Proyectos con búsqueda y filtros.</li>
+          <li>Un caso paso a paso: preparar, revisar, aprobar y desbloquear el siguiente.</li>
+          <li>Un caso nuevo desde el briefing, con un formulario que revisa los datos.</li>
+          <li>Notas por caso y un tutorial de 3 pasos.</li>
+          <li>Botón "Ver grid" para mostrar las columnas sobre el diseño.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Decisiones de la interfaz</h3>
+        <ul class="tight">
+          <li>Un paso a la vez: lo bloqueado se ve, pero no se abre hasta aprobar el anterior.</li>
+          <li>Cada etapa tiene su color, el mismo en las barras de avance y en su ícono.</li>
+          <li>Botones y zonas de toque de 44 px o más.</li>
+          <li>Textos con contraste AA, de 4,5:1 o más.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin-top:34px">Pruébalo aquí</h3>
+    <p>Es una página real: puedes recorrerla, aprobar pasos y crear un caso de prueba.</p>
+    <div class="proto" style="margin-top:14px">
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span style="margin-left:8px">8Brains · prototipo</span></div>
+      <iframe src="prototipo/index.html" title="Prototipo navegable de la interfaz de 8Brains" loading="lazy"></iframe>
+    </div>
+    <a class="btnlink" href="prototipo/index.html" target="_blank" rel="noopener">Abrir el prototipo en pantalla completa</a>
+    <p class="muted" style="margin-top:12px;font-size:15px">Proyectos, personas y resultados son de ejemplo. Las tres pantallas de DressUp son capturas de la versión 1.4.</p>
+  </div>
+</section>
+
+<section class="band" id="resultados">
+  <div class="wrap">
+    <span class="step">12 · Resultados</span>
     <h2>Dónde quedó</h2>
     <div class="num">
       <div><b>1.4</b><span>en vista previa desde el 29 de diciembre de 2026; la 1.3 sigue publicada y privada</span></div>
@@ -635,9 +696,9 @@ ol.refs{padding-left:20px;margin:0}ol.refs li{margin-bottom:10px;max-width:90ch}
   </div>
 </section>
 
-<section class="band" id="aprendizajes">
+<section class="band alt" id="aprendizajes">
   <div class="wrap">
-    <span class="step">12 · Aprendizajes</span>
+    <span class="step">13 · Aprendizajes</span>
     <h2>Lo que me llevo</h2>
     <ol class="learn">
       <li><b>Recortar es diseñar.</b>Empezar solo con lo esencial fue lo que permitió mostrar algo terminado.</li>
