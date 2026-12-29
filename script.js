@@ -1224,6 +1224,68 @@ function escapeHtml(value) {
     return String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
+// Las noticias guardadas pueden traer códigos como &#x201C; o &hellip;: se convierten a su carácter real.
+// Se hace con una tabla propia, sin innerHTML, y después igual se escapa al pintar.
+const PULSE_NAMED = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', hellip: '…', mdash: '—', ndash: '–',
+    lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”', laquo: '«', raquo: '»', copy: '©', reg: '®', trade: '™', middot: '·' };
+function decodeEntities(value) {
+    const one = s => s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => {
+        if (e[0] === '#') {
+            const n = e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : Number(e.slice(1));
+            return Number.isInteger(n) && n > 0 && n <= 0x10FFFF ? String.fromCodePoint(n) : m;
+        }
+        const v = PULSE_NAMED[e.toLowerCase()];
+        return v === undefined ? m : v;
+    });
+    return one(one(String(value || '')));
+}
+const pulseText = value => escapeHtml(decodeEntities(value));
+
+// Portadas con motion del Weekly Pulse. Cada portada se dibuja con la noticia de la semana
+// (sin fotos de otros sitios). Una idea distinta en cada tarjeta: pulso, wireframe y tipografía.
+const PULSE_ART = ['pulse', 'wire', 'type'];
+function pulseSeed(text) {
+    let h = 2166136261;
+    for (const ch of String(text)) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); }
+    return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 1000) / 1000; };
+}
+function pulseArt(kind, n) {
+    const rnd = pulseSeed((n.title || '') + (n.source || ''));
+    if (kind === 'pulse') {
+        // Línea de pulso: ritmo calmo con un latido, distinto cada semana según el título
+        const pts = [];
+        const beat = 9 + Math.floor(rnd() * 6);
+        for (let x = 0, k = 0; x <= 320; x += 13.3, k++) {
+            let y = 62 + (rnd() - 0.5) * 18;
+            if (k === beat) y = 14; else if (k === beat + 1) y = 98; else if (k === beat - 1) y = 54;
+            pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+        }
+        const line = 'M' + pts.join(' L');
+        return `<svg class="pulse-art pulse-art--pulse" viewBox="0 0 320 110" preserveAspectRatio="none" aria-hidden="true">
+            <path class="pulse-art__area" fill="currentColor" fill-opacity="0.06" d="${line} L320,110 L0,110 Z"/>
+            <path class="pulse-art__line" fill="none" stroke="currentColor" stroke-width="2" pathLength="1" d="${line}"/>
+            <circle class="pulse-art__dot" fill="currentColor" r="4" style="offset-path: path('${line}')"/>
+        </svg>`;
+    }
+    if (kind === 'wire') {
+        // Wireframe que se arma solo: barra, bloque de imagen, líneas de texto y botón
+        const w1 = 55 + Math.round(rnd() * 25), w2 = 35 + Math.round(rnd() * 30), w3 = 45 + Math.round(rnd() * 30);
+        return `<div class="pulse-art pulse-art--wire" aria-hidden="true">
+            <i style="--d:0;--w:100%" class="is-bar"></i>
+            <i style="--d:1;--w:46%" class="is-img"></i>
+            <i style="--d:2;--w:${w1}%" class="is-line"></i>
+            <i style="--d:3;--w:${w2}%" class="is-line"></i>
+            <i style="--d:4;--w:${w3}%" class="is-line"></i>
+            <i style="--d:5;--w:30%" class="is-btn"></i>
+        </div>`;
+    }
+    // Tipografía cinética: la palabra más larga del título pasa en grande, como titular de revista
+    const words = String(n.title || '').split(/[^\p{L}\p{N}]+/u).filter(w => w.length > 3);
+    const word = (words.sort((a, b) => b.length - a.length)[0] || n.source || 'UX').toUpperCase();
+    const text = escapeHtml(word);
+    return `<div class="pulse-art pulse-art--type" aria-hidden="true"><span>${text}&nbsp;·&nbsp;${text}&nbsp;·&nbsp;${text}&nbsp;·&nbsp;</span></div>`;
+}
+
 function renderPulse(items) {
     const locale = currentLang === 'en' ? 'en-US' : 'es-CL';
     const btn = translations[currentLang]['pulse.btn'];
@@ -1233,17 +1295,28 @@ function renderPulse(items) {
         return `
             <article class="news-card">
                 <div class="news-card__cover" style="--cover:${pulseColors[i % pulseColors.length].bg};--cover-ink:${pulseColors[i % pulseColors.length].ink}">
-                    <span class="news-card__cover-source">${escapeHtml(n.source)}</span>
+                    <span class="news-card__cover-source">${pulseText(n.source)}</span>
                     <span class="news-card__cover-date">${escapeHtml(date)}</span>
+                    ${pulseArt(PULSE_ART[i % PULSE_ART.length], { title: decodeEntities(n.title), source: decodeEntities(n.source) })}
                 </div>
                 <div class="news-card__content">
-                    <h3 class="news-card__title">${escapeHtml(n.title)}</h3>
-                    <p class="news-card__summary">${n.summary ? escapeHtml(n.summary) : ''}</p>
+                    <h3 class="news-card__title">${pulseText(n.title)}</h3>
+                    <p class="news-card__summary">${n.summary ? pulseText(n.summary) : ''}</p>
                     <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="news-card__btn" data-i18n="pulse.btn">${escapeHtml(btn)}</a>
                 </div>
             </article>`;
     }).join('');
     if (window.pbeWrapArrows) window.pbeWrapArrows(newsGrid);
+    // La animación parte cuando la tarjeta aparece en pantalla
+    const covers = newsGrid.querySelectorAll('.news-card__cover');
+    if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(entries => entries.forEach(e => {
+            if (e.isIntersecting) { e.target.classList.add('is-live'); io.unobserve(e.target); }
+        }), { threshold: 0.35 });
+        covers.forEach(c => io.observe(c));
+    } else {
+        covers.forEach(c => c.classList.add('is-live'));
+    }
 }
 
 function fetchWeeklyPulse() {
