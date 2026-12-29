@@ -8,12 +8,21 @@ const FEEDS = [
   { source: 'UX Planet', url: 'https://uxplanet.org/feed' },
 ];
 
-const decode = (s = '') => s
-  .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+// Convierte códigos como &#x201C; &#8230; &hellip; &amp; en su carácter real (comillas, puntos suspensivos, etc.)
+const NAMED = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', hellip: '…', mdash: '—', ndash: '–',
+  lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”', laquo: '«', raquo: '»', copy: '©', reg: '®', trade: '™', middot: '·' };
+const fromCode = (n) => (Number.isInteger(n) && n > 0 && n <= 0x10FFFF ? String.fromCodePoint(n) : '');
+const entities = (s = '') => s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => {
+  if (e[0] === '#') return fromCode(e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : Number(e.slice(1))) || m;
+  const v = NAMED[e.toLowerCase()];
+  return v === undefined ? m : v;
+});
+
+const decode = (s = '') => entities(entities(s
+  .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1'))
+  .replace(/<[^>]+>/g, ' '))
   .replace(/<[^>]+>/g, ' ')
-  .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
-  .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'")
-  .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
+  .replace(/Continue reading on [^»]*»/gi, ' ')
   .replace(/\s+/g, ' ').trim();
 
 const tag = (xml, name) => {
