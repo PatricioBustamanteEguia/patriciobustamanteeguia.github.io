@@ -54,7 +54,9 @@ mark{background:var(--hl);color:var(--ink);padding:0 .18em;border-radius:.18em}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:end}
 .hero p{color:#fff}
 .who{font-weight:600;opacity:.92;margin-bottom:18px}
-.logo{display:flex;align-items:center;gap:16px;font-size:clamp(46px,6.6vw,84px)}
+.hero .wrap>div:first-child{container-type:inline-size}
+.logo{display:flex;align-items:center;gap:.19em;font-size:clamp(40px,6.6vw,84px);font-size:min(84px,10.5cqi)}
+.logo .w span{flex:none;white-space:nowrap}
 .logo .m{width:1em;height:1em;border-radius:.28em;background:#fff;position:relative;flex:none}
 .logo .m::before,.logo .m::after{content:"";position:absolute;left:25%;width:50%;border-radius:.05em}
 .logo .m::before{top:30%;height:10%;background:var(--indigo)}
