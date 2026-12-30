@@ -143,6 +143,16 @@ ul.tight{margin:6px 0 0;padding-left:20px}ul.tight li{margin-bottom:6px;max-widt
 ol.refs{padding-left:20px;margin:0}ol.refs li{margin-bottom:10px;max-width:90ch}
 footer{background:var(--ink);color:#fff}
 footer p{max-width:none;color:#fff}
+/* prototipo y grid */
+.gridcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:16px}
+.cols{display:grid;gap:4px;height:44px;margin-bottom:14px}
+.cols i{display:block;background:var(--tint);border:1px solid #B9BCF5;border-radius:4px}
+.proto{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 14px 30px -18px rgba(20,26,38,.35)}
+.proto .bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:var(--ink);color:#D5D8E5;font-size:14px}
+.proto .bar i{width:10px;height:10px;border-radius:50%;background:#3A4060}
+.proto iframe{display:block;width:100%;height:min(780px,82vh);border:0}
+.btnlink{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:999px;background:var(--indigo);color:#fff;font-weight:700;text-decoration:none;margin-top:16px}
+.btnlink:hover{background:var(--indigo-d)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(max-width:600px){table{font-size:14px}}
 @media print{nav.scroll,.carbar{display:none}.car{display:block;overflow:visible}.car figure{width:auto;margin:0 0 22px;break-inside:avoid}}
@@ -169,7 +179,7 @@ footer p{max-width:none;color:#fff}
 </header>
 
 <nav class="scroll" aria-label="Secciones">
-  <a href="#alcance">Alcance</a><a href="#investigacion">Investigación</a><a href="#analisis">Análisis</a><a href="#diseno">Diseño</a><a href="#sistema">Sistema de diseño</a><a href="#prototipo">Prototipo</a><a href="#oscuro">Modo oscuro</a><a href="#prueba">Prueba</a><a href="#entrega">Entrega</a><a href="#iterar">Iterar</a><a href="#fuentes">Fuentes</a>
+  <a href="#alcance">Alcance</a><a href="#investigacion">Investigación</a><a href="#analisis">Análisis</a><a href="#diseno">Diseño</a><a href="#sistema">Sistema de diseño</a><a href="#prototipo">Prototipo</a><a href="#probar">Pruébalo</a><a href="#oscuro">Modo oscuro</a><a href="#prueba">Prueba</a><a href="#entrega">Entrega</a><a href="#iterar">Iterar</a><a href="#fuentes">Fuentes</a>
 </nav>
 
 <section class="band">
@@ -374,7 +384,55 @@ footer p{max-width:none;color:#fff}
   </div>
 </section>
 
-<section class="band alt" id="oscuro">
+<section class="band alt" id="probar">
+  <div class="wrap">
+    <span class="step">Paso 6 · Prototipo navegable</span>
+    <h2>Recorre los dos flujos</h2>
+    <p class="lead">Además del prototipo de Figma, armé una versión navegable en código para que se pueda probar aquí mismo, con los mismos datos de ejemplo: el broker revisa un plan y publica la guía, y el empleado la usa en su celular.</p>
+
+    <h3 style="margin-top:34px">Una grid para cada pantalla</h3>
+    <p>El contenido se alinea a una grid de columnas al lado del menú, con espaciados en múltiplos de 8. En tablet y celular el menú se guarda en un botón y la grid se achica. La guía del empleado usa siempre la grid de celular.</p>
+    <div class="gridcards">
+      <div class="card"><div class="cols" style="grid-template-columns:repeat(12,1fr)" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h3>Escritorio</h3><p style="margin:0">12 columnas, contenido de 1072 px, separación de 24 px y márgenes de 32 px, junto a un menú de 248 px.</p></div>
+      <div class="card"><div class="cols" style="grid-template-columns:repeat(8,1fr)" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h3>Tablet</h3><p style="margin:0">8 columnas, separación de 24 px y márgenes de 24 px. El menú se abre desde la barra de arriba.</p></div>
+      <div class="card"><div class="cols" style="grid-template-columns:repeat(4,1fr)" aria-hidden="true"><i></i><i></i><i></i><i></i></div><h3>Celular</h3><p style="margin:0">4 columnas, separación de 16 px y márgenes de 16 px. Las tablas pasan a filas apiladas.</p></div>
+    </div>
+
+    <div class="grid2" style="margin-top:28px">
+      <div class="card">
+        <h3>Qué puedes probar</h3>
+        <ul class="tight">
+          <li><b>Broker:</b> subir el PDF, ver al agente leerlo y revisar los 3 datos dudosos con su evidencia.</li>
+          <li>Confirmar, quedarse con el 20% o usar ambos valores, y recién ahí armar la guía.</li>
+          <li>Prender o apagar idiomas y secciones, y ver la guía cambiar en vivo, también en español.</li>
+          <li>Publicar y ver los resultados, con el recordatorio por SMS.</li>
+          <li><b>Empleado:</b> el plan, el simulador con 3 situaciones, preguntas con su página y la tarjeta del plan.</li>
+          <li>Tocar cualquier etiqueta de página para ver la frase del PDF, y el botón "Ver grid" para mostrar las columnas.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Decisiones de la interfaz</h3>
+        <ul class="tight">
+          <li>"Approve &amp; build guide" no se activa hasta revisar los 3 datos dudosos.</li>
+          <li>El amarillo marca solo evidencia del PDF; el índigo, solo acciones.</li>
+          <li>Botones y zonas de toque de 44 px o más.</li>
+          <li>Se puede recorrer con teclado, y respeta la opción de reducir el movimiento.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin-top:34px">Pruébalo aquí</h3>
+    <p>Arriba del prototipo puedes cambiar entre la vista del broker y la del empleado.</p>
+    <div class="proto" style="margin-top:14px">
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span style="margin-left:8px">Plain Sight · prototipo</span></div>
+      <iframe src="prototipo/index.html" title="Prototipo navegable de Plain Sight, con la vista del broker y la del empleado" loading="lazy"></iframe>
+    </div>
+    <a class="btnlink" href="prototipo/index.html" target="_blank" rel="noopener">Abrir el prototipo en pantalla completa</a>
+    <p class="muted" style="margin-top:12px;font-size:15px">Las empresas, los planes, las personas y las cifras son ficticios.</p>
+  </div>
+</section>
+
+<section class="band" id="oscuro">
   <div class="wrap">
     <span class="step">Paso 6 · Prototipo, en oscuro</span>
     <h2>Modo oscuro con los mismos tokens</h2>
@@ -399,7 +457,7 @@ footer p{max-width:none;color:#fff}
   </div>
 </section>
 
-<section class="band" id="prueba">
+<section class="band alt" id="prueba">
   <div class="wrap grid2">
     <div>
       <span class="step">Paso 7 · Prueba</span>
@@ -418,7 +476,7 @@ footer p{max-width:none;color:#fff}
   </div>
 </section>
 
-<section class="band alt" id="entrega">
+<section class="band" id="entrega">
   <div class="wrap">
     <span class="step">Paso 8 · Entrega</span>
     <h2>Qué queda listo para desarrollo</h2>
@@ -430,7 +488,7 @@ footer p{max-width:none;color:#fff}
   </div>
 </section>
 
-<section class="band" id="iterar">
+<section class="band alt" id="iterar">
   <div class="wrap grid2">
     <div>
       <span class="step">Iterar</span>
@@ -445,7 +503,7 @@ footer p{max-width:none;color:#fff}
   </div>
 </section>
 
-<section class="band alt" id="fuentes">
+<section class="band" id="fuentes">
   <div class="wrap">
     <h2>Fuentes</h2>
     <ol class="refs">
