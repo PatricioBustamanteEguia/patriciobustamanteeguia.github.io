@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plain Sight · Caso de estudio | Patricio Bustamante</title>
+<meta name="description" content="Caso de estudio de Plain Sight, concepto de espacio de trabajo con IA: un agente lee el PDF de un plan de salud, cita la página de cada dato y arma una guía clara para cada empleado.">
+<link rel="canonical" href="https://patriciobustamanteeguia.github.io/casos/plain-sight/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Plain Sight · Caso de estudio | Patricio Bustamante">
+<meta property="og:description" content="Caso de estudio de Plain Sight, concepto de espacio de trabajo con IA: un agente lee el PDF de un plan de salud, cita la página de cada dato y arma una guía clara para cada empleado.">
+<meta property="og:url" content="https://patriciobustamanteeguia.github.io/casos/plain-sight/">
+<meta property="og:image" content="https://patriciobustamanteeguia.github.io/assets/casos/plain-sight.webp">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="460">
+<meta property="og:image:alt" content="Portada del caso Plain Sight">
+<meta property="og:site_name" content="Patricio Bustamante Eguía">
+<meta property="og:locale" content="es_CL">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Plain Sight · Caso de estudio | Patricio Bustamante">
+<meta name="twitter:description" content="Caso de estudio de Plain Sight, concepto de espacio de trabajo con IA: un agente lee el PDF de un plan de salud, cita la página de cada dato y arma una guía clara para cada empleado.">
+<meta name="twitter:image" content="https://patriciobustamanteeguia.github.io/assets/casos/plain-sight.webp">
+<meta name="twitter:image:alt" content="Portada del caso Plain Sight">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light only;--bg:#F8F9FB;--ink:#141A26;--soft:#4D576A;--card:#FFFFFF;--line:#E3E7EE;--indigo:#3936D6;--indigo-d:#2E2BAD;--tint:#EEF1FF;--hl:#FFEA8A;--hl-soft:#FFF4C2;--ok:#027A48;--warn:#B93815;--warn-bg:#FDEAD7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--indigo);text-underline-offset:3px}
+.band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.08;margin:0}
+h1,h2,.disp{font-family:"Bricolage Grotesque",Inter,system-ui,sans-serif;font-weight:800;letter-spacing:-0.025em}
+h2{font-size:clamp(30px,3.6vw,46px);margin-bottom:14px}
+h3{font-size:20px;font-weight:700;margin-bottom:6px;letter-spacing:-0.01em}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:clamp(18px,1.6vw,21px);line-height:1.5}
+.step{display:inline-block;font-weight:600;color:var(--indigo);margin-bottom:10px;font-size:15px}
+.muted{color:var(--soft)}
+mark{background:var(--hl);color:var(--ink);padding:0 .18em;border-radius:.18em}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.alt{background:var(--card)}
+.alt .card{background:var(--bg)}
+.cite{font:500 13px/1 "IBM Plex Mono",ui-monospace,monospace;background:var(--hl-soft);border:1px solid #FCCF2C;color:#7F510F;border-radius:999px;padding:4px 9px;white-space:nowrap}
+
+/* hero */
+.hero{background:var(--indigo);color:#fff;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hero p{color:#fff}
+.who{font-weight:600;opacity:.92;margin-bottom:18px}
+.logo{display:flex;align-items:center;gap:16px;font-size:clamp(46px,6.6vw,84px)}
+.logo .m{width:1em;height:1em;border-radius:.28em;background:#fff;position:relative;flex:none}
+.logo .m::before,.logo .m::after{content:"";position:absolute;left:25%;width:50%;border-radius:.05em}
+.logo .m::before{top:30%;height:10%;background:var(--indigo)}
+.logo .m::after{top:50%;height:20%;background:#FCCF2C}
+.logo .w{display:flex;gap:.18em;align-items:center;line-height:1}
+.logo .w span:last-child{background:var(--hl);color:var(--ink);padding:.02em .1em .06em;border-radius:.12em}
+.tag{font-family:"Bricolage Grotesque",Inter,sans-serif;font-weight:700;font-size:clamp(22px,2.2vw,28px);margin:14px 0 0;letter-spacing:-0.01em}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;margin:26px 0 clamp(36px,5vw,72px);padding-top:22px;border-top:1px solid rgba(255,255,255,.3)}
+.facts b{display:block;font-size:13.5px;font-weight:600;opacity:.85}
+.facts span{font-size:15.5px}
+.heroimg{border-radius:18px 18px 0 0;overflow:hidden;box-shadow:0 -10px 40px rgba(0,0,0,.25);background:#fff}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+
+.honest{background:var(--hl-soft);border-radius:18px;padding:18px 22px}
+.honest p{margin:0;max-width:none}
+
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line);white-space:nowrap}
+nav.scroll a{flex:none;padding:9px 14px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--tint)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+
+.dd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:22px}
+.dd div{border-radius:14px;padding:14px;background:var(--card);border:1px solid var(--line)}
+.dd b{display:block;font-size:17px}
+.dd small{display:block;font-size:14px;color:var(--soft);line-height:1.4;margin-top:4px}
+.dd i{font-style:normal;display:inline-block;margin-top:10px;font-size:13.5px;font-weight:600;padding:3px 10px;border-radius:999px}
+.ok{background:#D1FADF;color:#05603A}.plan{background:var(--warn-bg);color:#93370D}
+@media(max-width:700px){.dd{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.find{display:grid;gap:14px}
+.find .card{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:start}
+.big{font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:40px;font-weight:800;line-height:1;color:var(--indigo)}
+.big small{display:block;font:500 13.5px/1.3 Inter,sans-serif;color:var(--soft);margin-top:6px}
+.src{font-size:14px;color:var(--soft);margin:6px 0 0}
+
+.pr{counter-reset:p}
+.pr .card h3{display:flex;gap:10px;align-items:baseline}
+.pr .card h3::before{counter-increment:p;content:counter(p);flex:none;width:30px;height:30px;border-radius:50%;background:var(--hl);color:var(--ink);display:grid;place-items:center;font-size:15px}
+.from{font-size:14px;color:var(--soft);margin:8px 0 0}
+
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.flow span{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:500;font-size:15px}
+.flow em{font-style:normal;color:var(--soft);font-size:14px}
+.flow .hl{background:var(--hl-soft);border-color:#FCCF2C}
+
+.shot{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 14px 30px rgba(20,26,38,.08)}
+.cap{font-size:14.5px;color:var(--soft);margin-top:10px}
+.cap b{color:var(--ink)}
+
+.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.ba div{border-radius:16px;padding:18px;background:var(--card);border:1px solid var(--line)}
+.ba div:last-child{border-color:var(--indigo);box-shadow:0 0 0 1px var(--indigo) inset}
+.ba b{display:block;font-size:13.5px;color:var(--soft);font-weight:600;margin-bottom:6px}
+@media(max-width:620px){.ba{grid-template-columns:1fr}}
+
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.sw div{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.sw u{display:block;height:60px}
+.sw p{margin:0;padding:10px 12px;font-size:14px;line-height:1.35}
+.sw p b{display:block;font-size:15px}
+
+.num{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:18px 0}
+.num div{background:var(--tint);border-radius:16px;padding:16px}
+.num b{display:block;font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:38px;font-weight:800;line-height:1;color:var(--indigo)}
+.num span{font-size:14.5px;color:var(--soft)}
+
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:14px}
+.pass{color:var(--ok);font-weight:600}
+
+.car{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:thin}
+.car figure{flex:0 0 min(86vw,760px);width:min(86vw,760px);scroll-snap-align:start;margin:0}
+.car figcaption{margin-top:12px;font-size:15px;line-height:1.45;max-width:64ch}
+.car figcaption b{display:block;font-size:16.5px}
+.carbar{display:flex;gap:10px;justify-content:flex-end;margin-bottom:12px}
+.carbar button{min-width:44px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,system-ui,sans-serif;padding:0 16px;cursor:pointer}
+.carbar button:focus-visible,nav.scroll a:focus-visible,a:focus-visible{outline:3px solid #FCCF2C;outline-offset:2px}
+
+.fbgrid{display:grid;grid-template-columns:1.9fr 1fr 1.1fr;gap:22px;align-items:start;margin-top:18px}
+.fbgrid figure{margin:0}.fbgrid figcaption{margin-top:12px;font-size:15px;line-height:1.45}.fbgrid figcaption b{display:block;font-size:16.5px}
+@media(max-width:860px){.fbgrid{grid-template-columns:1fr}}
+.idimg{max-width:360px;justify-self:center;width:100%}
+ul.tight{margin:6px 0 0;padding-left:20px}ul.tight li{margin-bottom:6px;max-width:68ch}
+ol.refs{padding-left:20px;margin:0}ol.refs li{margin-bottom:10px;max-width:90ch}
+footer{background:var(--ink);color:#fff}
+footer p{max-width:none;color:#fff}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:14px}}
+@media print{nav.scroll,.carbar{display:none}.car{display:block;overflow:visible}.car figure{width:auto;margin:0 0 22px;break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <p class="who">Caso de estudio · Patricio Bustamante Eguía · Diseño UX/UI y AI Product Design</p>
+      <h1 class="logo" aria-label="Plain Sight"><span class="m" aria-hidden="true"></span><span class="w"><span>Plain</span><span>Sight</span></span></h1>
+      <p class="tag">Cada número, a la vista.</p>
+      <p class="lead" style="margin-top:16px">Un agente de IA lee el PDF de 84 páginas de un plan de salud, cita la página de cada dato y avisa cuando no está seguro. Con eso arma una guía que cada empleado entiende en su celular.</p>
+      <div class="facts">
+        <div><b>Mi rol</b><span>Concepto, investigación de escritorio, UX/UI y sistema de diseño</span></div>
+        <div><b>Herramientas</b><span>Figma con el kit oficial de Chakra UI v3, variables y prototipo</span></div>
+        <div><b>Entregable</b><span>12 pantallas en claro y oscuro, 2 flujos navegables y handoff</span></div>
+        <div><b>Estado</b><span>Concepto, aún sin pruebas con usuarios</span></div>
+      </div>
+    </div>
+    <div class="heroimg"><img src="img/04.webp" width="1568" height="1115" alt="Pantalla de revisión: 3 valores que el broker debe confirmar, con la evidencia del PDF resaltada en amarillo y la razón de la duda del agente."></div>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Secciones">
+  <a href="#alcance">Alcance</a><a href="#investigacion">Investigación</a><a href="#analisis">Análisis</a><a href="#diseno">Diseño</a><a href="#sistema">Sistema de diseño</a><a href="#prototipo">Prototipo</a><a href="#oscuro">Modo oscuro</a><a href="#prueba">Prueba</a><a href="#entrega">Entrega</a><a href="#iterar">Iterar</a><a href="#fuentes">Fuentes</a>
+</nav>
+
+<section class="band">
+  <div class="wrap">
+    <div class="honest"><p><b>Antes de leer:</b> es un concepto propio pensado para Estados Unidos, donde muchas empresas dan el seguro de salud a sus empleados. Lo basé en investigación de escritorio, con estudios publicados y documentos oficiales que cito al final. Todavía no hice entrevistas ni pruebas con usuarios, así que las personas son proto-personas y la etapa de prueba es un plan. Las empresas, los planes y las personas son ficticios.</p></div>
+    <h2 style="margin-top:40px">El proceso que seguí</h2>
+    <p>Usé los 8 pasos del proceso de diseño UX de la Interaction Design Foundation, agrupados en las 4 fases del doble diamante, igual que en mis otros casos. Lo verde está hecho; lo naranjo es lo que viene.</p>
+    <div class="dd">
+      <div><b>Descubrir</b><small>Alcance e investigación</small><i class="ok">Hecho</i></div>
+      <div><b>Definir</b><small>Principios, personas y flujos</small><i class="ok">Hecho</i></div>
+      <div><b>Desarrollar</b><small>Diseño, sistema, prototipo y modo oscuro</small><i class="ok">Hecho</i></div>
+      <div><b>Entregar</b><small>Prueba, entrega e iteración</small><i class="plan">Plan</i></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="alcance">
+  <div class="wrap grid2">
+    <div>
+      <span class="step">Paso 1 · Definir el proyecto y el alcance</span>
+      <h2>Un PDF de 84 páginas no es una explicación</h2>
+      <p>Cada año, los corredores de seguros que asesoran a empresas reciben los planes de salud en PDF largos y técnicos. Copian a mano deducibles, copagos y topes a planillas, y después alguien intenta explicárselo a los empleados.</p>
+      <p>Una IA puede leer ese PDF en segundos, pero en salud un número equivocado le cuesta plata a una persona. El reto no es solo extraer datos: es que el broker pueda <mark>confiar</mark> en lo que extrajo y que el empleado lo entienda.</p>
+      <div class="card" style="margin-top:18px">
+        <h3>Pregunta guía</h3>
+        <p style="margin:0">¿Cómo podríamos convertir el PDF de un plan en una guía clara para cada empleado, de modo que el broker confíe en cada número porque puede ver de dónde salió?</p>
+      </div>
+    </div>
+    <div class="grid3">
+      <div class="card"><h3>Dentro del alcance</h3><ul class="tight"><li>Subir el PDF y ver al agente leerlo</li><li>Revisar solo los datos dudosos, con su evidencia</li><li>Armar y publicar la guía en inglés y español</li><li>Guía móvil del empleado con simulador de costos, preguntas y tarjeta del plan</li><li>Resultados para RR.HH.</li></ul></div>
+      <div class="card"><h3>Fuera, por ahora</h3><ul class="tight"><li>Inscripción y pago del plan</li><li>Comparar aseguradoras</li><li>Planes dentales y de visión</li><li>Cuentas, permisos y roles</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="investigacion">
+  <div class="wrap">
+    <span class="step">Paso 2 · Investigación UX</span>
+    <h2>Lo que dicen las fuentes</h2>
+    <p>Revisé un estudio sobre cuánto entiende la gente su seguro de salud, el formato oficial del resumen de beneficios en Estados Unidos y la guía de Google para diseñar productos con IA. Estos son los hallazgos que cambiaron el diseño.</p>
+    <div class="find" style="margin-top:22px">
+      <div class="card"><div class="big">14%<small>entendió los 4 conceptos básicos</small></div><div><h3>Casi nadie entiende los términos</h3><p>En el estudio de Loewenstein y otros, publicado en el Journal of Health Economics, solo el 14% de las personas con seguro privado entendió deducible, copago, coaseguro y tope de gasto. Y solo el 11% pudo calcular cuánto pagaría por 4 días de hospital.</p><p class="src">Por eso la guía no explica términos: muestra cuánto pagas en una situación.</p></div></div>
+      <div class="card"><div class="big">3<small>casos de ejemplo en el formato oficial</small></div><div><h3>El formato oficial ya usa situaciones</h3><p>La plantilla oficial del resumen de beneficios trae tres ejemplos de costo: tener un bebé, manejar una diabetes tipo 2 y una fractura simple. Las situaciones se entienden mejor que una tabla de términos.</p><p class="src">De ahí sale el simulador: "¿Cuánto te costaría un brazo quebrado?".</p></div></div>
+      <div class="card"><div class="big">IA<small>confianza calibrada</small></div><div><h3>La confianza se diseña</h3><p>La guía People + AI de Google recomienda ayudar a las personas a saber cuándo confiar en la IA y cuándo usar su propio criterio, mostrar de dónde vienen los datos y decir cuando una respuesta puede estar mal. También advierte que un porcentaje de confianza necesita contexto.</p><p class="src">Por eso cada dato lleva su página y los dudosos explican por qué.</p></div></div>
+    </div>
+    <div class="card" style="margin-top:14px;background:var(--hl-soft);border-color:transparent">
+      <h3>Lo que no hice y haría antes de construir</h3>
+      <p style="margin:0">Entrevistas a 5 corredores y 5 encargados de RR.HH. sobre cómo revisan un plan hoy, observar a empleados eligiendo plan en una inscripción real, y un análisis de las herramientas de beneficios que ya existen.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="analisis">
+  <div class="wrap">
+    <span class="step">Paso 3 · Analizar y planear</span>
+    <h2>Cuatro principios para el diseño</h2>
+    <p>Convertí los hallazgos en principios que usé para decidir cada pantalla.</p>
+    <div class="grid2 pr" style="margin-top:20px">
+      <div class="card"><h3>Cada número muestra su fuente</h3><p style="margin:0">Todo dato lleva una etiqueta amarilla con su página, como <span class="cite">p. 14</span>. Al tocarla se ve la frase exacta del PDF, resaltada.</p><p class="from">Viene de: Google People + AI, mostrar de dónde vienen los datos</p></div>
+      <div class="card"><h3>La IA dice cuando duda</h3><p style="margin:0">Los datos con menos certeza no se esconden: suben primero, con la razón de la duda y la página que la explica.</p><p class="from">Viene de: Google People + AI, calibrar la confianza</p></div>
+      <div class="card"><h3>Situaciones, no términos</h3><p style="margin:0">El empleado ve cuánto pagaría en casos reales, como un brazo quebrado o tener un bebé, en vez de leer qué es un coaseguro.</p><p class="from">Viene de: Loewenstein y otros, y los ejemplos del formato oficial</p></div>
+      <div class="card"><h3>Una acción principal por pantalla</h3><p style="margin:0">Cada pantalla tiene un solo botón principal y lo esencial arriba. El detalle queda a un clic.</p><p class="from">Viene de: la primera revisión del diseño, que estaba muy cargada</p></div>
+    </div>
+
+    <div class="grid2" style="margin-top:28px">
+      <div class="card">
+        <h3>Proto-persona 1: Maya, consultora de beneficios</h3>
+        <p class="muted" style="font-size:14px">Basada en supuestos, por validar con entrevistas.</p>
+        <p>Asesora a 12 empresas. En enero tiene que revisar varios planes nuevos antes de la inscripción y no puede leer cada PDF completo.</p>
+        <ul class="tight"><li><b>Quiere:</b> saber qué revisar primero y terminar rápido</li><li><b>Le preocupa:</b> publicar un número mal copiado</li></ul>
+      </div>
+      <div class="card">
+        <h3>Proto-persona 2: Sam, empleado</h3>
+        <p class="muted" style="font-size:14px">Basada en supuestos, por validar con entrevistas.</p>
+        <p>Trabaja en una cafetería y tiene un plan para dos personas. Abre la guía en el celular, entre turnos, y quiere saber cuánto va a pagar.</p>
+        <ul class="tight"><li><b>Quiere:</b> respuestas cortas, en su idioma</li><li><b>Le frustra:</b> la jerga y no saber si algo está cubierto</li></ul>
+      </div>
+    </div>
+
+    <h3 style="margin-top:30px">Flujo del broker</h3>
+    <div class="flow"><span>Cartera de clientes</span><em>→</em><span>Subir PDF</span><em>→</em><span>El agente lee</span><em>→</em><span class="hl">Revisar 3 datos dudosos</span><em>→</em><span>Armar la guía</span><em>→</em><span>Publicar</span><em>→</em><span>Resultados para RR.HH.</span></div>
+    <h3 style="margin-top:22px">Flujo del empleado</h3>
+    <div class="flow"><span>Su plan, a la vista</span><em>→</em><span>Simulador con 3 situaciones</span><em>→</em><span>Preguntar al agente</span><em>→</em><span class="hl">Respuesta con su página</span><em>→</em><span>Tarjeta del plan</span></div>
+  </div>
+</section>
+
+<section class="band" id="diseno">
+  <div class="wrap">
+    <span class="step">Paso 4 · Diseño</span>
+    <h2>Decisiones de diseño, una por una</h2>
+
+    <div class="grid2" style="margin-top:22px;align-items:center">
+      <div>
+        <h3>Menos en cada pantalla</h3>
+        <p>La primera versión tenía 9 pantallas completas, pero al revisarla se veía sobrecargada: tablas de 212 valores, avisos repetidos, dos botones principales y un menú de 6 opciones. Rehice cada pantalla con una regla: qué tiene que hacer la persona apenas entra.</p>
+        <div class="ba">
+          <div><b>Antes</b>"Review 212 values", con pestañas, tabla de 8 filas y un aviso arriba.</div>
+          <div><b>Después</b>"3 values need your check". Los otros 209 coinciden con su página y quedan a un clic.</div>
+        </div>
+        <ul class="tight" style="margin-top:14px"><li>Menú de 6 a 4 opciones.</li><li>Inicio con una sola tarjeta de lo urgente: "3 plans need your review".</li><li>Un solo botón principal por pantalla; el resto, contorneado.</li></ul>
+      </div>
+      <div class="shot"><img src="img/01.webp" width="1568" height="1115" alt="Inicio del broker: saludo, tarjeta índigo con 3 planes por revisar y un botón Review now, y una lista corta de 4 clientes con su estado." loading="lazy"></div>
+    </div>
+
+    <div style="margin-top:48px">
+      <h3>Una tipografía que se note</h3>
+      <p>La primera versión usaba una serif editorial fina para títulos y números, y no se notaba. Probé la misma pantalla con tres letras y elegí Bricolage Grotesque: gruesa, con carácter y fácil de leer en números grandes. Inter sigue como letra de interfaz, la que trae Chakra.</p>
+      <div class="shot" style="margin-top:14px"><img src="img/type-samples.webp" width="1568" height="364" alt="La pantalla de inicio repetida con tres tipografías: Bricolage Grotesque, Plus Jakarta Sans y Fraunces." loading="lazy"></div>
+      <p class="cap"><b>A · Bricolage Grotesque, B · Plus Jakarta Sans y C · Fraunces.</b> Elegí la A.</p>
+    </div>
+
+    <div class="grid2" style="margin-top:48px;align-items:center">
+      <div>
+        <h3>Un logo que cuenta la idea</h3>
+        <p>El nombre viene de la frase en inglés "in plain sight", a la vista de todos. El símbolo es una línea de texto con una franja amarilla debajo, como un resaltador sobre un documento, y "Sight" va resaltado igual que los datos en la app. Probé tres versiones y quedó la que tiene símbolo y resaltado, porque el símbolo sirve como ícono en espacios chicos.</p>
+        <h3 style="margin-top:22px">Dos colores con un trabajo cada uno</h3>
+        <p>El índigo es para actuar: botones, selección y avance. El amarillo resaltador es solo para la evidencia: citas, frases del PDF y el dato que se está revisando. Así, cuando algo es amarillo, la persona sabe que viene del documento.</p>
+      </div>
+      <div class="sw">
+        <div><u style="background:#3936D6"></u><p><b>Índigo 600</b>#3936D6 · acciones</p></div>
+        <div><u style="background:#FFEA8A"></u><p><b>Resaltador 200</b>#FFEA8A · evidencia</p></div>
+        <div><u style="background:#FCCF2C"></u><p><b>Amarillo 400</b>#FCCF2C · bordes de cita</p></div>
+        <div><u style="background:#F8F9FB;border-bottom:1px solid #E3E7EE"></u><p><b>Fondo</b>#F8F9FB</p></div>
+        <div><u style="background:#141A26"></u><p><b>Texto</b>#141A26</p></div>
+        <div><u style="background:#EC4A0A"></u><p><b>Naranjo</b>#EC4A0A · por revisar</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="sistema">
+  <div class="wrap">
+    <span class="step">Paso 5 · Sistema de diseño</span>
+    <h2>El kit oficial de Chakra UI v3, con otra marca</h2>
+    <p>En vez de dibujar un sistema desde cero, partí del kit oficial de Chakra UI v3 para Figma y lo adapté. Cambié las paletas globales y los radios, y los componentes siguieron funcionando porque mantienen sus nombres de Chakra. Así el diseño se puede llevar a código sin traducir nada.</p>
+    <div class="num">
+      <div><b>7</b><span>paletas ajustadas: índigo, amarillo, gris, verde, naranjo, rojo y azul</span></div>
+      <div><b>4 · 6 · 8</b><span>px para los radios l1, l2 y l3</span></div>
+      <div><b>105</b><span>tokens semánticos con su variable CSS de Chakra</span></div>
+      <div><b>7</b><span>componentes propios del producto</span></div>
+    </div>
+    <div class="grid2" style="margin-top:8px">
+      <div>
+        <div class="shot"><img src="img/foundations.webp" width="1195" height="1596" alt="Página de fundamentos: paletas de color de 50 a 950, escala tipográfica con Bricolage Grotesque e Inter y radios." loading="lazy"></div>
+        <p class="cap"><b>Fundamentos.</b> Paletas, tipografía y radios en una página.</p>
+      </div>
+      <div>
+        <div class="shot"><img src="img/components.webp" width="1008" height="640" alt="Componentes propios: logo en 3 tamaños, etiqueta de cita en 3 estados, fragmento de evidencia, barra de confianza y paso del agente." loading="lazy"></div>
+        <p class="cap"><b>Componentes propios.</b> Logo, cita, fragmento de evidencia, confianza y paso del agente, cada uno con variantes. También son propios el menú lateral y sus ítems.</p>
+        <div class="card" style="margin-top:18px">
+          <h3>Qué es del kit y qué es propio</h3>
+          <ul class="tight"><li><b>Del kit:</b> botones, etiquetas, tablas, pestañas, interruptores, casillas, migas de pan, campos y pasos.</li><li><b>Propios:</b> lo que solo existe en este producto, como la cita con su página o la barra de confianza del agente.</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="prototipo">
+  <div class="wrap">
+    <span class="step">Paso 6 · Prototipo</span>
+    <h2>12 pantallas, 2 flujos</h2>
+    <p>El prototipo de Figma tiene dos recorridos: el del broker en escritorio, de la cartera a los resultados, y el del empleado en el celular. Se recorre en modo presentación y los botones principales responden como en el producto real.</p>
+    <div class="carbar"><button type="button" id="prev" aria-label="Pantalla anterior">←</button><button type="button" id="next" aria-label="Pantalla siguiente">→</button></div>
+    <div class="car" id="car" tabindex="0" aria-label="Pantallas del broker">
+      <figure><div class="shot"><img src="img/01.webp" width="1568" height="1115" alt="Inicio del broker con 3 planes por revisar." loading="lazy"></div><figcaption><b>01 · Cartera</b>Lo urgente arriba, con una sola acción: revisar los 3 planes.</figcaption></figure>
+      <figure><div class="shot"><img src="img/02.webp" width="1568" height="1115" alt="Subir el PDF del plan, con la lista de lo que hará el agente." loading="lazy"></div><figcaption><b>02 · Subir el PDF</b>Se dice antes qué hará el agente, para que no haya sorpresas.</figcaption></figure>
+      <figure><div class="shot"><img src="img/03.webp" width="1568" height="1115" alt="El agente lee el PDF: la página con los valores resaltados y los pasos a la derecha." loading="lazy"></div><figcaption><b>03 · El agente lee</b>Se ve en qué página va y qué está extrayendo, con los valores resaltados en el documento.</figcaption></figure>
+      <figure><div class="shot"><img src="img/04.webp" width="1568" height="1115" alt="Revisión de 3 valores dudosos con su evidencia." loading="lazy"></div><figcaption><b>04 · Revisar</b>Solo los 3 datos dudosos, con la frase del PDF y la razón de la duda.</figcaption></figure>
+      <figure><div class="shot"><img src="img/05.webp" width="1568" height="1115" alt="Armar la guía: idiomas, secciones, vista previa del celular y chequeos." loading="lazy"></div><figcaption><b>05 · Armar la guía</b>Vista previa en vivo y chequeos antes de publicar, como que los 212 valores tengan su cita.</figcaption></figure>
+      <figure><div class="shot"><img src="img/06.webp" width="1568" height="1115" alt="Resultados para RR.HH.: 83% abrió la guía, 68% inscrito, 41% menos consultas." loading="lazy"></div><figcaption><b>06 · Resultados</b>RR.HH. ve si la guía funciona y a quién falta recordarle. Las cifras son de ejemplo.</figcaption></figure>
+    </div>
+    <div class="fb" style="margin-top:44px">
+      <h3>Cada acción deja una respuesta a la vista</h3>
+      <p>Cada acción del broker deja un estado nuevo en la misma pantalla, para que sepa que quedó hecha sin tener que adivinar. Es la primera heurística de Nielsen: mostrar siempre el estado del sistema.</p>
+      <div class="fbgrid">
+        <figure><div class="shot"><img src="img/review-done.webp" width="765" height="306" alt="Tabla de revisión con los 3 valores dudosos marcados con una etiqueta verde Done." loading="lazy"></div><figcaption><b>Confirmar</b>Cada fila confirmada cambia a una etiqueta verde Done. Maya ve de un vistazo cuántas le faltan.</figcaption></figure>
+        <figure><div class="shot"><img src="img/use-both.webp" width="396" height="270" alt="Nota Using both values, con el 20% de la página 14 y el 10% en centros independientes de la página 52." loading="lazy"></div><figcaption><b>Usar ambos valores</b>La decisión queda anotada con sus dos páginas, la 14 y la 52, para que se pueda revisar después.</figcaption></figure>
+        <figure><div class="shot"><img src="img/sms-sent.webp" width="448" height="342" alt="Tarjeta de 24 empleados sin abrir la guía, con el aviso verde Reminder sent to 24 employees." loading="lazy"></div><figcaption><b>Enviar recordatorio</b>El botón se vuelve el aviso "Reminder sent to 24 employees", y así no se envía dos veces.</figcaption></figure>
+      </div>
+    </div>
+    <div style="margin-top:44px">
+      <h3>La guía del empleado</h3>
+      <div class="shot" style="margin-top:12px"><img src="img/mobile.webp" width="1568" height="1076" alt="Tres pantallas móviles: el plan a la vista, el simulador de costos con un brazo quebrado y una conversación con el agente en inglés y español." loading="lazy"></div>
+      <p class="cap"><b>07 · Tu plan, 08 · Simulador y 09 · Preguntar.</b> Cada respuesta del agente cita su página, también en español.</p>
+    </div>
+    <div style="margin-top:44px">
+      <h3>Tres situaciones en el simulador</h3>
+      <p>El principio "situaciones, no términos" pedía más de un caso. Sam toca un chip y cambia entre un brazo quebrado, tener un bebé y una terapia. Cada situación tiene su pantalla con la misma estructura: cuánto pagaría con cada plan y la página de cada dato, así compara sin volver a aprender la pantalla.</p>
+      <div class="shot" style="margin-top:12px"><img src="img/simulator.webp" width="1568" height="1076" alt="Tres pantallas del simulador: brazo quebrado, 470 dólares; tener un bebé, 2.350 dólares; terapia, 500 dólares, cada una comparada con el plan HDHP 3000." loading="lazy"></div>
+      <p class="cap"><b>08 · Brazo quebrado, 08b · Tener un bebé y 08c · Terapia.</b> Las cifras son ficticias.</p>
+    </div>
+    <div class="grid2 idrow" style="margin-top:44px;align-items:center">
+      <div>
+        <h3>La tarjeta del plan, a un toque</h3>
+        <p>La pestaña ID card abre la tarjeta de Sam con su número de socio, su grupo, su tipo de plan y los tres copagos que más va a usar: doctor, especialista y urgencias.</p>
+        <p>Debajo, una línea le recuerda que esos copagos salen de la página 14 del plan. Así la tarjeta sigue la misma regla que el resto de la app: cada número muestra de dónde viene.</p>
+        <p class="cap"><b>10 · Tarjeta del plan.</b> El número de socio es ficticio.</p>
+      </div>
+      <div class="idimg"><div class="shot"><img src="img/id-card.webp" width="548" height="1076" alt="Tarjeta del plan de Sam en el celular: Brightside Coffee Co., Harborline PPO 1500, número de socio, grupo, plan You + 1 y copagos de 25, 60 y 350 dólares." loading="lazy"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="oscuro">
+  <div class="wrap">
+    <span class="step">Paso 6 · Prototipo, en oscuro</span>
+    <h2>Modo oscuro con los mismos tokens</h2>
+    <p>Como todo usa los tokens semánticos de Chakra, el modo oscuro sale de cambiar el modo de la variable, sin rehacer pantallas. Después revisé el contraste de cada texto con su fondo real, en claro y en oscuro. Las pantallas nuevas también tienen su versión oscura.</p>
+    <div class="num">
+      <div><b>672</b><span>textos revisados en las 18 pantallas de la primera versión</span></div>
+      <div><b>3</b><span>ajustes para pasar AA</span></div>
+      <div><b>0</b><span>textos bajo el mínimo al final</span></div>
+    </div>
+    <div class="tw"><table>
+      <thead><tr><th>Problema</th><th>Contraste</th><th>Ajuste</th></tr></thead>
+      <tbody>
+        <tr><td>Texto chico sobre la tarjeta índigo, en oscuro</td><td>1,56 : 1</td><td>Blanco al 85% <span class="pass">→ 6,11 : 1</span></td></tr>
+        <tr><td>Textos secundarios muy claros, en ambos temas</td><td>2,58 : 1</td><td>Un tono más oscuro del gris <span class="pass">→ 7,27 : 1</span></td></tr>
+        <tr><td>La página del PDF se volvía oscura y su texto desaparecía</td><td>1,05 : 1</td><td>El documento queda siempre claro, como papel</td></tr>
+      </tbody>
+    </table></div>
+    <div class="grid2" style="margin-top:22px">
+      <div><div class="shot" style="background:#0B0F18"><img src="img/dark-desktop.webp" width="1568" height="551" alt="Inicio y revisión del broker en modo oscuro." loading="lazy"></div><p class="cap"><b>Broker en oscuro.</b></p></div>
+      <div><div class="shot" style="background:#0B0F18"><img src="img/dark-mobile.webp" width="1201" height="799" alt="Las tres pantallas móviles del empleado en modo oscuro." loading="lazy"></div><p class="cap"><b>Empleado en oscuro.</b></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="prueba">
+  <div class="wrap grid2">
+    <div>
+      <span class="step">Paso 7 · Prueba</span>
+      <h2>Cómo lo validaría</h2>
+      <p>Haría una prueba moderada con 5 corredores y otra con 5 empleados, con el prototipo de Figma y planes ficticios.</p>
+      <ul class="tight">
+        <li><b>Broker:</b> revisar un plan y publicar la guía. Mido el tiempo y si detecta un dato mal puesto a propósito.</li>
+        <li><b>Empleado:</b> responder cuánto pagaría en dos situaciones del simulador. Mido si acierta, usando preguntas como las del estudio de Loewenstein.</li>
+        <li><b>Confianza:</b> pregunto si confiaría en el número y por qué, antes y después de ver la cita.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Qué contaría como éxito</h3>
+      <ul class="tight"><li>El broker encuentra el dato erróneo sin ayuda.</li><li>La mayoría de los empleados calcula bien su costo en el simulador.</li><li>Las personas entienden qué significa "78% sure" sin explicación; si no, cambio el formato.</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="entrega">
+  <div class="wrap">
+    <span class="step">Paso 8 · Entrega</span>
+    <h2>Qué queda listo para desarrollo</h2>
+    <div class="grid3" style="margin-top:18px">
+      <div class="card"><h3>Mapa de componentes</h3><p style="margin:0">Una página de handoff relaciona cada componente de Figma con su componente de Chakra en código.</p></div>
+      <div class="card"><h3>Tema en código</h3><p style="margin:0">Las paletas y radios están escritos como un tema de Chakra, listo para pegar en el proyecto.</p></div>
+      <div class="card"><h3>Prototipo navegable</h3><p style="margin:0">Cuatro puntos de inicio: broker y empleado, en claro y en oscuro. Confirmar, decidir y enviar el recordatorio cambian de estado como en el producto.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="iterar">
+  <div class="wrap grid2">
+    <div>
+      <span class="step">Iterar</span>
+      <h2>Lo que ya cambié y lo que mejoraría</h2>
+      <h3 style="margin-top:14px">Ya cambié</h3>
+      <ul class="tight"><li>Simplifiqué las 9 pantallas y dejé una acción principal en cada una.</li><li>Pasé de una serif fina a Bricolage Grotesque y rehice el logo.</li><li>Cambié pantallas dibujadas a mano por componentes reales del kit.</li><li>Agregué el modo oscuro y corregí 3 problemas de contraste.</li><li>Hice que cada acción del broker deje un estado a la vista: Done, la nota con sus páginas y el aviso de recordatorio enviado.</li><li>Sumé dos situaciones al simulador y la tarjeta del plan.</li><li>Subí el contraste de las etiquetas verdes y de la tarjeta del plan, oscurecí el borde de los chips y las tarjetas del simulador, y marqué la pestaña activa con negrita y una raya.</li></ul>
+    </div>
+    <div>
+      <h3 style="margin-top:14px">Mejoraría</h3>
+      <ul class="tight"><li>Probar si "78% sure" se entiende o si conviene "Alta, media, baja", como sugiere la guía de Google.</li><li>Suavizar el café de las filas resaltadas en oscuro.</li><li>Diseñar los estados vacíos, de error y de PDF ilegible.</li><li>Probar la guía con lector de pantalla y en español completo.</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="fuentes">
+  <div class="wrap">
+    <h2>Fuentes</h2>
+    <ol class="refs">
+      <li>Loewenstein, G. y otros (2013). Consumers' misunderstanding of health insurance. Journal of Health Economics. Resumen de Carnegie Mellon University: <a href="https://www.cmu.edu/news/stories/archives/2013/august/aug1_understandinghealthinsurance.html">cmu.edu</a></li>
+      <li>Departamento del Trabajo de EE.UU. Plantilla del resumen de beneficios y cobertura (SBC), con sus ejemplos de costo: <a href="https://www.dol.gov/agencies/ebsa/laws-and-regulations/laws/affordable-care-act/for-employers-and-advisers/sbc-template-3">dol.gov</a></li>
+      <li>Google PAIR. People + AI Guidebook, capítulo Explainability + Trust: <a href="https://pair.withgoogle.com/chapter/explainability-trust/">pair.withgoogle.com</a></li>
+      <li>Interaction Design Foundation. El proceso de diseño UX en 8 pasos, el mismo marco que uso en mis otros casos.</li>
+      <li>Nielsen Norman Group. 10 heurísticas de usabilidad, la primera es la visibilidad del estado del sistema: <a href="https://www.nngroup.com/articles/ten-usability-heuristics/">nngroup.com</a></li>
+      <li>Chakra UI v3. Kit oficial para Figma y tokens semánticos; contraste según WCAG 2.1, criterio 1.4.3.</li>
+    </ol>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <p><b>Plain Sight</b> · Caso de estudio conceptual de Patricio Bustamante Eguía</p>
+    <p class="muted" style="color:#CBD2DD">Todas las empresas, planes, personas y cifras son ficticios.</p>
+  </div>
+</footer>
+
+<script>
+{
+const car=document.getElementById('car');
+const go=d=>{const f=car.querySelector('figure');const w=f.getBoundingClientRect().width+22;car.scrollBy({left:d*w,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>go(-1));
+document.getElementById('next').addEventListener('click',()=>go(1));
+car.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+}
+</script>
+</body>
+</html>

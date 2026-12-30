@@ -128,6 +128,8 @@ const translations = {
         "projects.p5_desc": "App de voz para cocinar con lo que tienes: guía paso a paso, muestra qué hace la IA y ofrece otra salida cuando no entiende.",
         "projects.p6_tag": "Proyecto propio · SaaS de IA",
         "projects.p6_desc": "SaaS de IA para diseñadores UX/UI: del briefing a la investigación, la arquitectura, el design system y un dossier para presentar.",
+        "projects.p7_tag": "Concepto propio · IA",
+        "projects.p7_desc": "Un agente de IA lee el PDF de un plan de salud, cita la página de cada dato y arma una guía clara para cada empleado.",
         "projects.open_case": "Ver caso de estudio",
         "projects.open_label": "Ver caso",
         "projects.pdf_btn": "Descargar PDF",
@@ -323,6 +325,8 @@ const translations = {
         "projects.p5_desc": "Voice app for cooking with what you have: step-by-step guidance, visible AI status and a way out when it does not understand.",
         "projects.p6_tag": "Personal project · AI SaaS",
         "projects.p6_desc": "AI SaaS for UX/UI designers: from the brief to research, information architecture, a design system and a dossier to present.",
+        "projects.p7_tag": "Personal concept · AI",
+        "projects.p7_desc": "An AI agent reads a health plan PDF, cites the page behind every value and builds a clear guide for each employee.",
         "projects.open_case": "View case study (ES)",
         "projects.open_label": "View case",
         "projects.pdf_btn": "Download PDF",
@@ -1068,6 +1072,10 @@ if (!prefersReducedMotion) {
     //   shots: imágenes de casos/<caso>/img/ (steps y slide usan 3), o page: una página HTML viva del caso
     //   ar: proporción de la pantalla del celular (ancho / alto)
     const covers = {
+        'plain-sight': [
+            { kind: 'laptop', motion: 'steps', shots: ['01', '03', '04'] },
+            { kind: 'phone', motion: 'slide', ar: '456 / 987', shots: ['m-inicio', 'm-simulador', 'm-preguntar'] }
+        ],
         '8brains': [{ kind: 'laptop', motion: 'scroll', shots: ['inicio', 'proyectos', 'mapa'] }],
         'nonna-ia': [{ kind: 'phone', motion: 'slide', ar: '731 / 1582', shots: ['1-inicio', '2-escuchando', '4-receta'] }],
         'dressup': [
