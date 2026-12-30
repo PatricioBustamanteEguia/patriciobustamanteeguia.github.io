@@ -142,6 +142,12 @@ button.proj:hover{border-color:#C9CCD8;box-shadow:var(--shadow)}
 .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .shots img{width:100%;height:220px;object-fit:cover;object-position:top;border-radius:10px;border:1px solid var(--line);background:#fff}
 @media (max-width:640px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.shots img{height:180px}}
+.wf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:520px}
+.wf figure{margin:0}
+.wf figcaption{font-size:13px;color:var(--soft);margin-top:6px;text-align:center}
+.ph{aspect-ratio:9/16;border:1px solid var(--line);border-radius:14px;background:#fff;padding:12px;display:flex;flex-direction:column;gap:8px}
+.ph i{display:block;border-radius:6px;background:#EDE6DE}
+.ph .h{height:12%;background:#6B3F1D}.ph .b{height:16%}.ph .i{height:28%}.ph .l{height:6%}.ph .s{height:22%;background:#E3F0E8}.ph .c{height:9%;margin-top:auto;background:#B4541A;border-radius:99px}
 .check{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .check li{display:flex;gap:10px;align-items:flex-start}
 .check i{flex:none;font-style:normal;font-weight:700;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:13px}
@@ -211,7 +217,7 @@ dialog h2{margin-bottom:8px}
     <button class="btn btn-lime" data-new>+ Nuevo caso</button>
     <nav aria-label="Principal">
       <button data-go="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</button>
-      <button data-go="caso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18"/></svg><span>Caso en curso<small id="sideCase">DressUp</small></span></button>
+      <button data-go="caso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18"/></svg><span>Caso en curso<small id="sideCase">Café de barrio</small></span></button>
       <button data-go="proyectos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Proyectos</button>
       <button data-notes><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>Notas del caso</button>
     </nav>
@@ -260,50 +266,47 @@ const ico=id=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 
 /* Datos de ejemplo */
 const projects=[
-  {id:'dressup',name:'DressUp',kind:'App móvil',who:'Jóvenes que buscan un vestido de fiesta y dueñas que arriendan los suyos',problem:'Comprar un vestido para una sola fiesta es caro, y quien tiene vestidos guardados no tiene un lugar confiable para arrendarlos.',done:3,notes:[],sample:true,date:'29 dic'},
-  {id:'tutor',name:'TutorAhora',kind:'App móvil',who:'Estudiantes de enseñanza media, sus apoderados y tutores',problem:'Las familias no encuentran tutores confiables y los tutores coordinan horarios y pagos por chat.',done:5,notes:[],sample:true,date:'23 dic'},
-  {id:'cuadra',name:'Cuadra',kind:'Web responsive',who:'Vecinos de un barrio que comparten herramientas',problem:'Las herramientas pasan la mayor parte del tiempo guardadas y nadie sabe quién tiene qué.',done:5,notes:[],sample:true,date:'22 dic'},
-  {id:'nomade',name:'NómadeCare',kind:'Web responsive',who:'Personas que viajan por trabajo y necesitan atención de salud',problem:'Encontrar atención confiable en otra ciudad toma tiempo y genera desconfianza.',done:5,notes:[],sample:true,date:'19 dic'},
-  {id:'reviste',name:'Reviste',kind:'App móvil',who:'Personas que venden ropa usada',problem:'Publicar ropa usada toma mucho tiempo y las fotos no ayudan a vender.',done:5,notes:[],sample:true,date:'18 dic'}
+  {id:'muestra',name:'Café de barrio',kind:'App móvil',who:'Clientes de una cafetería de barrio y quienes atienden el mesón',problem:'En la hora punta la fila es larga y quienes van apurados se van sin comprar.',done:3,notes:[],date:'Ejemplo'}
 ];
-let current='dressup', view='inicio', openStage=null, busy=false;
+let current='muestra', view='inicio', openStage=null, busy=false;
 const P=()=>projects.find(p=>p.id===current);
 
-/* Resultados de ejemplo para DressUp */
+/* Resultados de ejemplo: los mismos para el caso de muestra y para un caso nuevo */
 function resultHTML(p,st){
   const n=esc(p.name);
-  const dress=p.id==='dressup';
   if(st==='brief') return `<div class="box brief"><dl>
     <dt>Proyecto</dt><dd>${n}</dd><dt>Tipo</dt><dd>${esc(p.kind)}</dd><dt>Para quién</dt><dd>${esc(p.who)}</dd><dt>Problema</dt><dd>${esc(p.problem)}</dd></dl></div>`;
   if(st==='res') return `<div class="result">
     <div class="box"><h3>Contexto</h3><ul>
-      ${dress?`<li>Muchas de quienes arriendan son menores de edad y necesitan la autorización de un adulto.</li><li>El depósito de garantía es lo que más desconfianza genera, en ambos lados.</li><li>Las dueñas temen que el vestido vuelva dañado y no saber cómo cobrarlo.</li>`:`<li>El problema se repite en varias ciudades y hoy se resuelve por chat y de forma informal.</li><li>La confianza es lo que más pesa al decidir.</li>`}
+      <li>Hoy el problema se resuelve a mano, sin un canal pensado para eso.</li>
+      <li>Quienes lo viven valoran sobre todo ahorrar tiempo y saber qué esperar.</li>
+      <li>Un dato que conviene validar con usuarios: cuántos lo usarían cada semana.</li>
     </ul></div>
-    <div class="box"><h3>Persona principal</h3><div class="persona"><span class="av" aria-hidden="true">${dress?'C':'S'}</span><div><b>${dress?'Camila, 17 años':'Sofía, 16 años'}</b><p class="muted" style="margin:2px 0 0">${dress?'Tiene su graduación en un mes y no quiere gastar en un vestido que usará una vez. Su mamá paga y quiere saber a quién le arrienda.':'Necesita apoyo para subir sus notas y quiere elegir un tutor sin depender del chat de sus padres.'}</p></div></div></div>
+    <div class="box"><h3>Persona principal</h3><div class="persona"><span class="av" aria-hidden="true">A</span><div><b>Andrea, 32 años</b><p class="muted" style="margin:2px 0 0">Tiene poco tiempo entre una tarea y otra. Quiere resolver ${n} en pocos pasos y sin sorpresas.</p></div></div></div>
     <div class="box"><h3>Oportunidades priorizadas</h3><ul>
-      ${dress?`<li><b>Alta:</b> un paso claro para que el apoderado autorice el arriendo.</li><li><b>Alta:</b> explicar el depósito y cuándo se devuelve, antes de pagar.</li><li><b>Media:</b> calendario de disponibilidad para la dueña, con días de tintorería.</li>`:`<li><b>Alta:</b> perfiles verificados para generar confianza.</li><li><b>Media:</b> coordinar horario y pago en un solo lugar.</li>`}
+      <li><b>Alta:</b> resolver lo principal en tres pasos o menos.</li>
+      <li><b>Alta:</b> mostrar el estado en todo momento.</li>
+      <li><b>Media:</b> recordar las preferencias de la última vez.</li>
     </ul></div></div>`;
   if(st==='arq') return `<div class="result">
     <div class="box"><h3>Mapa del sitio</h3><ul class="tree">
-      ${dress?`<li>Explorar<ul><li>Detalle del vestido<ul><li>Depósito y términos</li><li>Autorización del apoderado</li><li>Pago</li><li>Confirmación y chat</li></ul></li></ul></li><li>Mis arriendos</li><li>Mis vestidos (dueña)<ul><li>Calendario de disponibilidad</li><li>Gestión de arriendos y garantías</li></ul></li><li>Perfil</li>`:`<li>Inicio<ul><li>Buscar</li><li>Detalle</li><li>Reservar</li></ul></li><li>Mis reservas</li><li>Perfil</li>`}
+      <li>Inicio<ul><li>Elegir<ul><li>Detalle</li><li>Confirmar</li></ul></li><li>Estado en curso</li></ul></li><li>Historial</li><li>Perfil</li>
     </ul></div>
-    <div class="box"><h3>Flujo principal</h3><p class="muted" style="margin:0">${dress?'Explorar → Elegir vestido y fechas → Ver depósito → Autorización del apoderado → Pagar → Reserva confirmada con chat → Devolver → Inspección y devolución del depósito':'Buscar → Ver detalle → Reservar → Pagar → Confirmación'}</p></div></div>`;
+    <div class="box"><h3>Flujo principal</h3><p class="muted" style="margin:0">Inicio → Elegir → Ver detalle → Confirmar → Seguir el estado → Listo</p></div></div>`;
   if(st==='dis') return `<div class="result">
     <div class="box"><h3>Colores por rol</h3><div class="sw">
-      ${dress?`<div><u style="background:#BF6BED"></u><b>Principal</b><span>#BF6BED · 3,2:1, solo fondos y adornos</span></div><div><u style="background:#C2007E"></u><b>Texto de acento</b><span>#C2007E · 5,8:1 con blanco</span></div><div><u style="background:#1A0329"></u><b>Texto</b><span>#1A0329</span></div><div><u style="background:#595959"></u><b>Texto secundario</b><span>#595959 · 7:1</span></div><div><u style="background:#FAFAFA"></u><b>Fondo</b><span>#FAFAFA</span></div><div><u style="background:#13891F"></u><b>Éxito</b><span>#13891F · 4,5:1</span></div>`:`<div><u style="background:#3F45E6"></u><b>Principal</b><span>#3F45E6</span></div><div><u style="background:#0F1220"></u><b>Texto</b><span>#0F1220</span></div><div><u style="background:#F5F6FA"></u><b>Fondo</b><span>#F5F6FA</span></div>`}
+      <div><u style="background:#6B3F1D"></u><b>Principal</b><span>#6B3F1D · 8,9:1 con blanco</span></div><div><u style="background:#B4541A"></u><b>Acento</b><span>#B4541A · 5:1 con blanco</span></div><div><u style="background:#1F1A17"></u><b>Texto</b><span>#1F1A17</span></div><div><u style="background:#5E5650"></u><b>Texto secundario</b><span>#5E5650 · 7,2:1</span></div><div><u style="background:#FBF7F2"></u><b>Fondo</b><span>#FBF7F2</span></div><div><u style="background:#2E7D4F"></u><b>Éxito</b><span>#2E7D4F · 5:1</span></div>
     </div></div>
-    <div class="box"><h3>Tipografía</h3><div class="type">${dress?`<span class="a">Vestidos para tu noche</span><span class="b">Arrienda por días, con depósito protegido</span><span class="hint">Títulos con una serif elegante y textos con una sans redonda, tomadas de la marca.</span>`:`<span class="a" style="font-family:'Space Grotesk',sans-serif">Encuentra tu tutor</span><span class="b">Clases con horario y pago en un solo lugar</span>`}</div></div>
-    ${dress?`<div class="box"><h3>Pantallas</h3><div class="shots">
-      <img src="../img/v14-despues-explorar.webp" alt="Explorar vestidos con filtros por ocasión y talla" loading="lazy">
-      <img src="../img/v14-autorizacion-parental.webp" alt="Autorización del apoderado" loading="lazy">
-      <img src="../img/v14-confirmacion-y-chat.webp" alt="Reserva confirmada con chat" loading="lazy">
-    </div><p class="hint" style="margin:10px 0 0">Estas tres son capturas de la versión 1.4.</p></div>`:''}</div>`;
+    <div class="box"><h3>Tipografía</h3><div class="type"><span class="a">Tu café, sin fila</span><span class="b">Elige, confirma y retira cuando esté listo</span><span class="hint">Títulos con una serif con carácter y textos con una sans clara.</span></div></div>
+    <div class="box"><h3>Pantallas</h3><div class="wf">
+      ${[['Inicio',['h','b','b','c']],['Detalle',['i','h','l','l','c']],['Estado',['h','s','l','c']]].map(([t,rows])=>`<figure><div class="ph" aria-hidden="true">${rows.map(r=>`<i class="${r}"></i>`).join('')}</div><figcaption>${t}</figcaption></figure>`).join('')}
+    </div><p class="hint" style="margin:10px 0 0">Bocetos de ejemplo.</p></div></div>`;
   if(st==='dos') return `<div class="result">
-    <div class="box"><span class="chip ok">Coherente</span><h3 style="margin-top:10px">Resumen</h3><p style="margin:0">${dress?'El diseño responde a lo que encontró la investigación: la autorización del apoderado y el depósito tienen su propio paso. Falta validar con dueñas reales cómo inspeccionan la prenda.':'El diseño responde al problema del briefing. Falta validar los supuestos con usuarios.'}</p></div>
+    <div class="box"><span class="chip ok">Coherente</span><h3 style="margin-top:10px">Resumen</h3><p style="margin:0">El diseño responde al problema del briefing: el camino principal tiene tres pasos y el estado se ve en todo momento. Falta validar con usuarios cuántos lo usarían cada semana.</p></div>
     <div class="box"><h3>Revisión de coherencia</h3><ul class="check">
       <li><i class="y" aria-hidden="true">✓</i><span><span class="sr">Calza: </span>Cada oportunidad alta tiene una pantalla.</span></li>
       <li><i class="y" aria-hidden="true">✓</i><span><span class="sr">Calza: </span>El flujo del mapa del sitio coincide con las pantallas.</span></li>
-      <li><i class="n" aria-hidden="true">!</i><span><span class="sr">Por revisar: </span>${dress?'La pantalla de pago menciona un medio de pago que el briefing no nombra.':'Un supuesto de la investigación no viene del briefing.'}</span></li>
+      <li><i class="n" aria-hidden="true">!</i><span><span class="sr">Por revisar: </span>Un supuesto de la investigación no viene del briefing.</span></li>
     </ul></div></div>`;
   return '';
 }
@@ -323,7 +326,7 @@ function render(){
 }
 function bars(p){return `<div class="bars" aria-hidden="true">${STAGES.map((s,i)=>`<span class="${i<p.done?'on':''}" style="--c:${s.c}"></span>`).join('')}</div>`}
 function inicio(){
-  const p=P(), h=new Date().getHours(), hi=h<12?'Buenos días':h<20?'Buenas tardes':'Buenas noches';
+  const p=P(), h=new Date().getHours(), hi=h<5?'Buenas noches':h<12?'Buenos días':h<20?'Buenas tardes':'Buenas noches';
   const done=projects.filter(x=>x.done===5).length;
   return `<div class="container grid">
     <div class="full head"><div><p class="kicker">${hi}</p><h1>Tu estudio de 8Brains</h1><p class="muted" style="margin:6px 0 0">Prepara la investigación, el design system y el dossier de tu proyecto antes de abrir Figma.</p></div>
@@ -337,9 +340,9 @@ function inicio(){
     </section>
     <section class="card s4 tfull" aria-labelledby="resumen">
       <p class="kicker" id="resumen">Tus proyectos</p>
-      <p style="margin:10px 0 0"><span class="big">${projects.length}</span> <span class="muted">guardados</span></p>
+      <p style="margin:10px 0 0"><span class="big">${projects.length}</span> <span class="muted">${projects.length===1?'guardado':'guardados'}</span></p>
       <div class="dots" aria-hidden="true">${projects.map(x=>`<i class="${x.done===5?'on':''}"></i>`).join('')}</div>
-      <p class="muted" style="margin:10px 0 0;font-size:14px">${done} con el dossier listo.</p>
+      <p class="muted" style="margin:10px 0 0;font-size:14px">${done===0?'Ninguno con el dossier listo todavía.':done===1?'1 con el dossier listo.':done+' con el dossier listo.'}</p>
       <button class="btn btn-ghost" data-go="proyectos" style="margin-top:14px;width:100%">Ver proyectos</button>
     </section>
     <h2 class="full" style="margin-top:8px">Etapas de este caso</h2>
